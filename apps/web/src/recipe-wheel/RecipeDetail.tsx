@@ -16,7 +16,7 @@ export function RecipeDetail({
       aria-modal="true"
       aria-label={recipe.title}
     >
-      <div className="modal card" onClick={(event) => event.stopPropagation()}>
+      <div className="modal" onClick={(event) => event.stopPropagation()}>
         <div className="recipe-head">
           <span className="recipe-emoji">{recipe.emoji}</span>
           <div>
@@ -60,7 +60,7 @@ export function RecipeDetail({
           </>
         )}
 
-        <button type="button" onClick={onClose} className="btn-primary" style={{ marginTop: "1.4rem" }}>
+        <button type="button" onClick={onClose} className="btn-dark">
           Fertig
         </button>
       </div>

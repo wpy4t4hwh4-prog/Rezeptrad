@@ -18,7 +18,7 @@ const Home = () => {
   const [spinning, setSpinning] = useState(false);
   const [frozenItems, setFrozenItems] = useState<Recipe[]>([]);
   const [result, setResult] = useState<Recipe | null>(null);
-  const [won, setWon] = useState(false);
+  const [wonIndex, setWonIndex] = useState<number | null>(null);
   const [editing, setEditing] = useState<Recipe | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [showList, setShowList] = useState(false);
@@ -39,18 +39,19 @@ const Home = () => {
     setFrozenItems(items);
     setSpinning(true);
     setResult(null);
-    setWon(false);
+    setWonIndex(null);
 
     const count = items.length;
     const extraTurns = (5 + Math.floor(Math.random() * 4)) * 360;
     const target = rotation + extraTurns + Math.random() * 360;
-    const winner = items[winnerIndex(target, count)];
+    const winIdx = winnerIndex(target, count);
+    const winner = items[winIdx];
 
     setRotation(target);
 
     window.setTimeout(() => {
       setSpinning(false);
-      setWon(true);
+      setWonIndex(winIdx);
       if (winner) setResult(winner);
       if (typeof navigator !== "undefined" && "vibrate" in navigator) {
         navigator.vibrate(60);
@@ -62,15 +63,14 @@ const Home = () => {
 
   return (
     <main className="app-shell">
-      <div className="bg-scene" aria-hidden="true" />
-
-      <header>
-        <h1 className="brand">
-          Speiserad<span className="brand-dot">.</span>
-        </h1>
+      <header className="masthead">
+        <h1 className="brand">Speiserad</h1>
+        <p className="meta">
+          {filtered.length} Rezepte · {SOURCE_LABELS[source]}
+        </p>
       </header>
 
-      <div className="segmented glass" role="tablist" aria-label="Rezeptquelle">
+      <div className="tabs-minimal" role="tablist" aria-label="Rezeptquelle">
         {(["own", "external"] as RecipeSource[]).map((option) => (
           <button
             key={option}
@@ -85,27 +85,28 @@ const Home = () => {
         ))}
       </div>
 
-      <div className="wheel-stage card">
-        <Wheel items={wheelItems} rotation={rotation} spinning={spinning} />
-        <div className={`win-orb${won ? " show" : ""}`} aria-hidden="true" />
+      <div className="wheel-stage">
+        <Wheel
+          items={wheelItems}
+          rotation={rotation}
+          spinning={spinning}
+          winIndex={wonIndex}
+        />
+        <div className={`win-ring${wonIndex !== null ? " show" : ""}`} aria-hidden="true" />
       </div>
 
       <button
         type="button"
         onClick={spin}
         disabled={filtered.length === 0 || spinning}
-        className="btn-primary"
+        className="btn-orb"
       >
-        {spinning ? "Dreht …" : "Drehen!"}
+        {spinning ? "…" : "Drehen!"}
       </button>
 
-      <p className="hint">
-        Quelle: {SOURCE_LABELS[source]} – {filtered.length} Rezepte
-      </p>
-
       <div className="actions">
-        <button type="button" onClick={() => setShowList(true)} className="btn-glass">
-          📋 Rezepte verwalten
+        <button type="button" onClick={() => setShowList(true)} className="btn-text">
+          Rezepte verwalten
         </button>
         <button
           type="button"
@@ -114,7 +115,7 @@ const Home = () => {
             setShowForm(true);
           }}
           disabled={source !== "own"}
-          className="btn-glass"
+          className="btn-text"
         >
           ＋ Neues Rezept
         </button>
@@ -125,7 +126,7 @@ const Home = () => {
           recipe={result}
           onClose={() => {
             setResult(null);
-            setWon(false);
+            setWonIndex(null);
           }}
         />
       )}
@@ -160,17 +161,14 @@ const Home = () => {
           aria-modal="true"
           aria-label="Rezeptliste"
         >
-          <div
-            className="modal card"
-            onClick={(event) => event.stopPropagation()}
-          >
+          <div className="modal" onClick={(event) => event.stopPropagation()}>
             <h2>{SOURCE_LABELS[source]}</h2>
             {listItems.length === 0 ? (
               <p className="empty-note">
                 Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.
               </p>
             ) : (
-              <ul style={{ marginTop: "0.5rem" }}>
+              <ul style={{ marginTop: "0.6rem" }}>
                 {listItems.map((recipe) => (
                   <li key={recipe.id} className="list-item">
                     <span className="em">{recipe.emoji}</span>
@@ -209,7 +207,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={() => setShowList(false)}
-                className="btn-glass"
+                className="btn-dark inverse"
               >
                 Schließen
               </button>

@@ -9,21 +9,16 @@
 
 :root {
   color-scheme: light;
-  --bg: #f5f5f7;
+  --bg: #ffffff;
   --card: #ffffff;
-  --text: #1d1d1f;
-  --muted: #86868b;
-  --accent: #0a84ff;
-  --accent-2: #2f9bff;
-  --border: rgba(0, 0, 0, 0.08);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.1);
-  --radius: 18px;
-  --radius-lg: 22px;
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass-strong: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-hi: rgba(255, 255, 255, 0.55);
+  --text: #0a0a0a;
+  --muted: #8a8a8e;
+  --border: rgba(0, 0, 0, 0.1);
+  --red: #ff3b30;
+  --orange: #f97316;
+  --blue: #1e40af;
+  --violet: #312e81;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.08);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 0.28s;
@@ -33,18 +28,11 @@
   :root {
     color-scheme: dark;
     --bg: #000000;
-    --card: #1c1c1e;
+    --card: #141416;
     --text: #f5f5f7;
     --muted: #98989d;
-    --accent: #0a84ff;
-    --accent-2: #3ba3ff;
-    --border: rgba(255, 255, 255, 0.12);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.5), 0 20px 48px rgba(0, 0, 0, 0.55);
-    --glass: rgba(28, 28, 30, 0.55);
-    --glass-strong: rgba(28, 28, 30, 0.74);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-hi: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.14);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.5);
   }
 }
 
@@ -66,43 +54,7 @@
   }
 }
 
-/* Dezentes macOS-ähnliches Ambiente: weiche Gradient-Orbs */
-.bg-scene {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(55% 42% at 12% 0%, rgba(30, 64, 175, 0.12), transparent 70%),
-    radial-gradient(48% 38% at 88% 8%, rgba(249, 115, 22, 0.12), transparent 70%),
-    radial-gradient(65% 55% at 50% 105%, rgba(59, 130, 246, 0.08), transparent 70%);
-}
-
-@media (prefers-color-scheme: dark) {
-  .bg-scene {
-    background:
-      radial-gradient(55% 42% at 12% 0%, rgba(59, 130, 246, 0.2), transparent 70%),
-      radial-gradient(48% 38% at 88% 8%, rgba(249, 115, 22, 0.18), transparent 70%),
-      radial-gradient(65% 55% at 50% 105%, rgba(30, 64, 175, 0.14), transparent 70%);
-  }
-}
-
-/* Glas nur auf Steuerelementen (HIG) */
-.glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow);
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-}
-
+/* Poster-Layout: viel Weißraum, linksbündiger Textblock */
 .app-shell {
   min-height: 100%;
   width: 100%;
@@ -110,171 +62,172 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 2rem 1rem 2.5rem;
+  padding: 2.2rem 1.4rem 2.5rem;
+}
+
+.masthead {
+  margin-bottom: 1.6rem;
 }
 
 .brand {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
   color: var(--text);
+  line-height: 1.05;
 }
 
-.brand-dot {
-  color: #ff3b30;
+.meta {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
-/* Segmented control: schwebende Glas-Kapsel */
-.segmented {
+/* Minimale Text-Tabs mit roter aktiver Unterstreichung */
+.tabs-minimal {
   display: flex;
-  gap: 4px;
-  width: 100%;
-  padding: 4px;
-  border-radius: 999px;
+  gap: 1.4rem;
+  margin-bottom: 1.4rem;
 }
 
-.segmented button {
-  flex: 1;
+.tabs-minimal button {
   border: 0;
-  border-radius: 999px;
-  padding: 0.55rem 0;
-  font-size: 0.85rem;
+  background: none;
+  padding: 0 0 0.35rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--muted);
-  background: transparent;
   cursor: pointer;
-  transition: all var(--dur) var(--ease-out);
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
 }
 
-.segmented button.active {
-  color: var(--accent);
-  background: var(--card);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+.tabs-minimal button.active {
+  color: var(--text);
+  border-bottom-color: var(--red);
 }
 
-/* Rad auf weißer Karte */
+.tabs-minimal button:focus-visible,
+.btn-orb:focus-visible,
+.btn-dark:focus-visible,
+.btn-text:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Die große Scheibe: weicher Rand wie im Poster */
 .wheel-stage {
   position: relative;
-  border-radius: 9999px;
-  padding: 14px;
+  align-self: center;
+  width: min(86vw, 340px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 18px 44px rgba(30, 64, 175, 0.28));
 }
 
-/* Gewinner-Orb: leuchtender Gradient-Orb am Zeiger nach dem Dreh */
-.win-orb {
+@media (prefers-color-scheme: dark) {
+  .wheel-stage {
+    filter: drop-shadow(0 18px 48px rgba(59, 130, 246, 0.3));
+  }
+}
+
+/* Gewinner-Markierung: roter Ring am Zeiger */
+.win-ring {
   position: absolute;
-  top: -6px;
+  top: -10px;
   left: 50%;
-  width: 56px;
-  height: 56px;
-  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border: 3px solid var(--red);
   border-radius: 9999px;
-  background: radial-gradient(
-    circle at 32% 28%,
-    #ffffff 0%,
-    #fdba74 30%,
-    #f97316 62%,
-    #c2410c 100%
-  );
-  box-shadow: 0 0 24px 6px rgba(249, 115, 22, 0.55), 0 0 60px 18px rgba(249, 115, 22, 0.28),
-    inset 0 1px 2px rgba(255, 255, 255, 0.8);
   opacity: 0;
   pointer-events: none;
   z-index: 3;
 }
 
-.win-orb.show {
-  animation: orb-pop 0.9s var(--ease-spring) forwards;
+.win-ring.show {
+  animation: ring-pop 1s var(--ease-spring) forwards;
 }
 
-@keyframes orb-pop {
+@keyframes ring-pop {
   0% {
     opacity: 0;
-    transform: translateX(-50%) scale(0.3);
+    transform: scale(0.4);
   }
-  60% {
+  55% {
     opacity: 1;
-    transform: translateX(-50%) scale(1.15);
+    transform: scale(1.12);
   }
   100% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+    transform: scale(1);
   }
 }
 
-/* Primär-CTA: Kapsel mit Akzent-Gradient */
-.btn-primary {
-  width: 100%;
+/* CTA: orangener Kreis wie das Akzent-Element im Poster */
+.btn-orb {
+  align-self: center;
+  margin-top: 1.8rem;
+  width: 128px;
+  height: 128px;
   border: 0;
-  border-radius: 999px;
-  padding: 0.95rem 0;
-  font-size: 1.05rem;
-  font-weight: 650;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #fdba74 0%, var(--orange) 55%, #c2410c 100%);
   color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 45%, #f97316 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 10px rgba(249, 115, 22, 0.35);
-  transition: transform 0.18s var(--ease-spring), box-shadow var(--dur) var(--ease-out),
+  box-shadow: 0 14px 34px rgba(249, 115, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s var(--ease-spring), box-shadow var(--dur) var(--ease-out),
     opacity var(--dur) ease;
 }
 
-.btn-primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 16px rgba(249, 115, 22, 0.5);
+.btn-orb:hover:not(:disabled) {
+  box-shadow: 0 18px 44px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-.btn-primary:active:not(:disabled) {
-  transform: scale(0.97);
+.btn-orb:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
-.btn-primary:disabled {
-  opacity: 0.45;
+.btn-orb:disabled {
+  opacity: 0.35;
   box-shadow: none;
 }
 
-.btn-primary:focus-visible,
-.btn-glass:focus-visible,
-.btn-small:focus-visible,
-.segmented button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Sekundäre Aktionen als dezente Text-Links */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  margin-top: 1.4rem;
 }
 
-/* Sekundäre Buttons: dezente Kapseln */
-.btn-glass {
-  flex: 1;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.75rem 0;
-  font-size: 0.85rem;
+.btn-text {
+  border: 0;
+  background: none;
+  padding: 0 0 0.2rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
-  background: var(--card);
-  box-shadow: var(--shadow);
-  transition: transform 0.18s var(--ease-spring), opacity var(--dur) ease;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--dur) var(--ease-out), opacity var(--dur) ease;
 }
 
-.btn-glass:active:not(:disabled) {
-  transform: scale(0.96);
+.btn-text:hover:not(:disabled) {
+  border-bottom-color: var(--red);
 }
 
-.btn-glass:disabled {
-  opacity: 0.4;
+.btn-text:disabled {
+  opacity: 0.35;
 }
 
-.actions {
-  display: flex;
-  gap: 0.6rem;
-  width: 100%;
-}
-
-.hint {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-/* Modal: abdunkelnder, weichgezeichneter Hintergrund + Hero-Card */
+/* Modal: weiße Karte, große schwarze Typo, rote Akzente */
 .modal-bg {
   position: fixed;
   inset: 0;
@@ -282,9 +235,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
-  backdrop-filter: blur(8px) saturate(140%);
+  background: rgba(0, 0, 0, 0.32);
   animation: fade-in var(--dur) ease;
 }
 
@@ -303,52 +254,94 @@
 .modal {
   width: 100%;
   max-width: 26rem;
-  max-height: 85vh;
+  max-height: 86vh;
   overflow-y: auto;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  padding: 1.5rem;
-  animation: sheet-up 0.4s var(--ease-spring);
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  padding: 1.8rem 1.5rem 1.6rem;
+  box-shadow: var(--shadow);
+  animation: sheet-up 0.42s var(--ease-spring);
 }
 
 @media (min-width: 640px) {
   .modal {
-    border-radius: var(--radius-lg);
+    border-radius: 24px;
   }
 }
 
 @keyframes sheet-up {
   from {
-    transform: translateY(28px);
+    transform: translateY(30px);
     opacity: 0;
   }
 }
 
 .modal h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.modal h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  background: var(--red);
+  margin-top: 0.55rem;
+  border-radius: 2px;
 }
 
 .modal h3 {
-  font-size: 0.72rem;
-  font-weight: 650;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   color: var(--muted);
-  margin: 1.15rem 0 0.5rem;
+  margin: 1.3rem 0 0.5rem;
 }
 
-/* Dezente Formularfelder */
+/* Schwarze Kapsel als Primär-Button in Sheets */
+.btn-dark {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 0;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--text);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-spring), opacity var(--dur) ease;
+}
+
+.btn-dark:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-dark:disabled {
+  opacity: 0.35;
+}
+
+.btn-dark.inverse {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Dezente Felder */
 .field {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.65rem 0.85rem;
+  padding: 0.7rem 0.9rem;
   font: inherit;
   font-size: 0.92rem;
   color: var(--text);
   background: var(--bg);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
 }
 
 .field::placeholder {
@@ -356,7 +349,7 @@
 }
 
 .field:focus {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--red) 55%, transparent);
   outline-offset: 1px;
 }
 
@@ -367,16 +360,18 @@ textarea.field {
 
 .field-label {
   display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
   color: var(--muted);
-  margin: 0 0 0.3rem 0.15rem;
+  margin: 0 0 0.35rem 0.1rem;
 }
 
-/* Hero-Card: Rezept-Detail */
+/* Hero-Card: Rezept-Detail im Poster-Stil */
 .recipe-head {
   display: flex;
-  gap: 1rem;
+  gap: 1.1rem;
   align-items: center;
 }
 
@@ -386,36 +381,37 @@ textarea.field {
 }
 
 .recipe-title {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .recipe-cat {
   font-size: 0.85rem;
   color: var(--muted);
+  margin-top: 0.15rem;
 }
 
 .badge {
   display: inline-block;
-  margin-top: 0.35rem;
-  padding: 2px 9px;
+  margin-top: 0.45rem;
+  padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--bg);
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 650;
   color: var(--muted);
 }
 
 .ingredient-list li,
 .step-list li {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.65rem;
   align-items: flex-start;
-  font-size: 0.92rem;
-  padding: 0.25rem 0;
-  line-height: 1.45;
+  font-size: 0.94rem;
+  padding: 0.28rem 0;
+  line-height: 1.5;
 }
 
 .ingredient-list .dot {
@@ -423,14 +419,14 @@ textarea.field {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: var(--accent);
-  margin-top: 0.5rem;
+  background: var(--red);
+  margin-top: 0.55rem;
 }
 
 .step-list .num {
   flex: none;
-  font-weight: 650;
-  color: var(--accent);
+  font-weight: 800;
+  color: var(--red);
   min-width: 1.1em;
 }
 
@@ -438,8 +434,8 @@ textarea.field {
 .list-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -454,11 +450,12 @@ textarea.field {
 .list-item .meta {
   flex: 1;
   min-width: 0;
+  margin: 0;
 }
 
 .list-item .t {
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.94rem;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -472,11 +469,11 @@ textarea.field {
 .btn-small {
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.42rem 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 650;
   cursor: pointer;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   transition: transform 0.15s var(--ease-spring);
 }
@@ -486,62 +483,48 @@ textarea.field {
 }
 
 .btn-small.danger {
-  background: rgba(255, 69, 58, 0.1);
-  border-color: rgba(255, 69, 58, 0.3);
-  color: #ff453a;
+  border-color: rgba(255, 59, 48, 0.4);
+  color: var(--red);
 }
 
 .btn-row {
   display: flex;
-  gap: 0.6rem;
-  margin-top: 1.2rem;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
 }
 
-.btn-row .btn-glass,
-.btn-row .btn-primary {
+.btn-row .btn-dark,
+.btn-row .btn-text {
   flex: 1;
   width: auto;
+  margin-top: 0;
 }
 
 .empty-note {
-  margin-top: 1rem;
-  font-size: 0.88rem;
+  margin-top: 1.1rem;
+  font-size: 0.9rem;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .win-orb.show,
+  .win-ring.show,
   .modal,
   .modal-bg {
     animation: none;
   }
 
-  .win-orb.show {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
+  .win-ring.show {
+    opacity: 0.9;
+    transform: scale(1);
   }
 
-  .btn-primary,
-  .btn-glass,
+  .btn-orb,
+  .btn-dark,
+  .btn-text,
   .btn-small,
-  .segmented button {
+  .tabs-minimal button {
     transition: none;
-  }
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .glass {
-    background: var(--glass-strong);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .modal-bg {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: var(--card);
   }
 }
 
@@ -550,40 +533,32 @@ textarea.field {
 <body>
 <div class="bg-scene" aria-hidden="true"></div>
 <main class="app-shell">
-  <header><h1 class="brand">Speiserad<span class="brand-dot">.</span></h1></header>
-  <div class="segmented glass" role="tablist">
+  <header class="masthead">
+    <h1 class="brand">Speiserad</h1>
+    <p class="meta" id="count"></p>
+  </header>
+  <div class="tabs-minimal" role="tablist">
     <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
     <button id="tab-external" role="tab">Fremde Gerichte</button>
   </div>
-  <div class="wheel-stage card" id="wheel-stage"><div class="win-orb" id="win-orb" aria-hidden="true"></div>
-    <div class="wheel-wrap">
-      <svg class="pointer" width="30" height="24" viewBox="0 0 30 24">
-        <defs><linearGradient id="pointerGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#dc2626"/>
-        </linearGradient></defs>
-        <polygon points="15,24 0,0 30,0" fill="url(#pointerGrad)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
-      </svg>
-      <svg id="wheel" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Speiserad"></svg>
-    </div>
+  <div class="wheel-stage" id="wheel-stage">
+    <div class="win-ring" id="win-ring" aria-hidden="true"></div>
+    <svg class="pointer" style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 3px 8px rgba(255,59,48,.55));z-index:2" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true">
+      <polygon points="13,20 0,0 26,0" fill="#ff3b30"/>
+    </svg>
+    <svg id="wheel" viewBox="0 0 340 340" width="100%" height="100%" role="img" aria-label="Speiserad" style="display:block"></svg>
   </div>
-  <button id="spin" class="btn-primary" disabled>Drehen!</button>
-  <p class="hint" id="count"></p>
+  <button id="spin" class="btn-orb" disabled>Drehen!</button>
   <div class="actions">
-    <button id="btn-list" class="btn-glass">📋 Rezepte verwalten</button>
-    <button id="btn-add" class="btn-glass">＋ Neues Rezept</button>
+    <button id="btn-list" class="btn-text">Rezepte verwalten</button>
+    <button id="btn-add" class="btn-text">＋ Neues Rezept</button>
   </div>
 </main>
 <div id="modal-root"></div>
 
 <script>
-function mixHex(a, b, t) {
-  const pa = [1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
-  const pb = [1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
-  const c = pa.map((v,i)=>Math.round(v+(pb[i]-v)*t));
-  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
-}
-const PALETTE = Array.from({length:12},(_,i)=>mixHex("#1e40af","#f97316",i/11));
-const R = 150, LABEL_R = R - 52, SPIN_MS = 4500;
+
+const R = 170, LABEL_R = R - 56, SPIN_MS = 4500;
 const CATEGORIES = ["Hauptgericht","Suppe","Salat","Beilage","Frühstück","Dessert","Snack","Sonstiges"];
 
 const OWN_SEEDS = [
@@ -623,7 +598,7 @@ function saveOwn(r) { localStorage.setItem(KEY, JSON.stringify(r)); }
 
 let own = loadOwn();
 let source = "own";
-let rotation = 0, spinning = false, frozen = [], won = false;
+let rotation = 0, spinning = false, frozen = [], wonIndex = null;
 
 const $ = (id) => document.getElementById(id);
 const polar = (deg, rad) => { const a = deg*Math.PI/180; return [R+rad*Math.cos(a), R+rad*Math.sin(a)]; };
@@ -641,62 +616,67 @@ const wheelItems = () => spinning ? frozen : filtered();
 function drawWheel() {
   const items = wheelItems(), n = items.length;
   const svg = $("wheel");
-  svg.classList.toggle("spinning", spinning);
   svg.style.transform = `rotate(${rotation}deg)`;
   svg.style.transformOrigin = `${R}px ${R}px`;
-  $("win-orb").classList.toggle("show", won);
+  svg.style.transition = spinning ? "transform 4.5s cubic-bezier(.12,.8,.2,1)" : "none";
+  $("win-ring").classList.toggle("show", wonIndex !== null);
   if (!n) {
-    svg.innerHTML = `<circle cx="${R}" cy="${R}" r="${R-4}" style="fill:var(--bg)"/>
-      <text x="${R}" y="${R-10}" text-anchor="middle" font-size="30">🍽️</text>
-      <text x="${R}" y="${R+16}" text-anchor="middle" font-size="13" style="fill:var(--muted)">Noch keine Rezepte</text>
-      <text x="${R}" y="${R+34}" text-anchor="middle" font-size="11" style="fill:var(--muted)">„＋ Neues Rezept“ tippen</text>`;
+    svg.innerHTML = `<circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#discGrad)" opacity=".25"/>
+      <defs><radialGradient id="discGrad" cx="38%" cy="32%" r="85%">
+        <stop offset="0%" stop-color="#312e81"/><stop offset="45%" stop-color="#1e40af"/>
+        <stop offset="80%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#93c5fd"/>
+      </radialGradient></defs>
+      <text x="${R}" y="${R-8}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">Noch keine Rezepte</text>
+      <text x="${R}" y="${R+14}" text-anchor="middle" font-size="12" style="fill:var(--muted)">„＋ Neues Rezept“ tippen</text>`;
   } else {
-    let g = `<defs>
-      <linearGradient id="gloss" x1="0" y1="0" x2=".6" y2="1">
-        <stop offset="0%" stop-color="#fff" stop-opacity=".22"/><stop offset="38%" stop-color="#fff" stop-opacity=".05"/>
-        <stop offset="60%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".12"/>
-      </linearGradient>
-      <radialGradient id="edgeShade" cx="50%" cy="50%" r="50%">
-        <stop offset="72%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/>
+    let defs = `<defs>
+      <radialGradient id="discGrad" cx="38%" cy="32%" r="85%">
+        <stop offset="0%" stop-color="#312e81"/><stop offset="45%" stop-color="#1e40af"/>
+        <stop offset="80%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#93c5fd"/>
       </radialGradient>
-      <radialGradient id="orbGrad" cx="32%" cy="26%" r="85%">
-        <stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#93c5fd"/>
-        <stop offset="65%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#f97316"/>
-      </radialGradient></defs><g>`;
+      <radialGradient id="softEdge" cx="50%" cy="50%" r="50%">
+        <stop offset="76%" style="stop-color:var(--bg)" stop-opacity="0"/>
+        <stop offset="97%" style="stop-color:var(--bg)" stop-opacity=".55"/>
+        <stop offset="100%" style="stop-color:var(--bg)" stop-opacity="1"/>
+      </radialGradient></defs>`;
+    let base = `<circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#discGrad)"/>`;
+    let g = `<g>`;
     items.forEach((item, i) => {
       const s = segAngle(n), a0 = i*s, a1 = a0+s, mid = a0+s/2;
       const large = s > 180 ? 1 : 0;
-      const [x0,y0] = polar(a0, R-4), [x1,y1] = polar(a1, R-4);
+      const [x0,y0] = polar(a0, R-2), [x1,y1] = polar(a1, R-2);
       const [tx,ty] = polar(mid, LABEL_R);
-      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-4} ${R-4} 0 ${large} 1 ${x1} ${y1} Z" fill="${PALETTE[i%PALETTE.length]}" fill-opacity=".92" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+      const isWin = wonIndex === i;
+      const op = isWin ? .34 : (i % 2 === 0 ? .1 : .2);
+      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-2} ${R-2} 0 ${large} 1 ${x1} ${y1} Z" fill="#fff" fill-opacity="${op}" stroke="#fff" stroke-opacity=".65" stroke-width="1" style="transition:fill-opacity .4s ease"/>
         <g transform="translate(${tx} ${ty}) rotate(${mid+90})">
-          <text text-anchor="middle" dominant-baseline="middle" font-size="22" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))">${item.emoji}</text>
+          <text text-anchor="middle" dominant-baseline="middle" font-size="21" fill="#fff" fill-opacity=".95" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))">${item.emoji}</text>
         </g>`;
     });
-    g += `<circle cx="${R}" cy="${R}" r="${R-4}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
-      <circle cx="${R}" cy="${R}" r="30" fill="url(#orbGrad)" stroke="rgba(255,255,255,.85)" stroke-width="1.5" style="filter:drop-shadow(0 3px 10px rgba(249,115,22,.4))"/>
-      <text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="20">🍀</text></g>
-      <circle cx="${R}" cy="${R}" r="${R-4}" fill="url(#edgeShade)"/>
-      <circle cx="${R}" cy="${R}" r="${R-4}" fill="url(#gloss)" style="mix-blend-mode:overlay"/>`;
-    svg.innerHTML = g;
+    g += `</g>`;
+    svg.innerHTML = defs + base + g +
+      `<circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#softEdge)"/>
+       <circle cx="${R}" cy="${R}" r="34" fill="#fff" stroke="rgba(0,0,0,.08)" style="filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))"/>
+       <text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="800" fill="#ff3b30">S.</text>`;
   }
   $("spin").disabled = n === 0 || spinning;
-  $("spin").textContent = spinning ? "Dreht …" : "Drehen!";
-  $("count").textContent = `Quelle: ${source==="own"?"Meine Rezepte":"Fremde Gerichte"} – ${filtered().length} Rezepte`;
+  $("spin").textContent = spinning ? "…" : "Drehen!";
+  $("count").textContent = `${filtered().length} Rezepte · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
   $("btn-add").disabled = source !== "own";
 }
 
 function spin() {
   const items = filtered();
   if (!items.length || spinning) return;
-  frozen = items; spinning = true; won = false;
+  frozen = items; spinning = true; wonIndex = null;
   const n = items.length;
   const target = rotation + (5 + Math.floor(Math.random()*4))*360 + Math.random()*360;
-  const winner = items[winnerIndex(target, n)];
+  const winIdx = winnerIndex(target, n);
+  const winner = items[winIdx];
   rotation = target;
   drawWheel();
   setTimeout(() => {
-    spinning = false; won = true;
+    spinning = false; wonIndex = winIdx;
     if (navigator.vibrate) navigator.vibrate(60);
     drawWheel();
     showDetail(winner);
@@ -704,9 +684,9 @@ function spin() {
 }
 
 function modal(html) {
-  $("modal-root").innerHTML = `<div class="modal-bg" onclick="closeModal()"><div class="modal card" onclick="event.stopPropagation()">${html}</div></div>`;
+  $("modal-root").innerHTML = `<div class="modal-bg" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;
 }
-function closeModal() { $("modal-root").innerHTML = ""; won = false; drawWheel(); }
+function closeModal() { $("modal-root").innerHTML = ""; wonIndex = null; drawWheel(); }
 
 function showDetail(r) {
   const ing = r.ingredients.length ? `<h3>Zutaten</h3><ul class="ingredient-list">${r.ingredients.map(i=>`<li><span class="dot"></span>${i}</li>`).join("")}</ul>` : "";
@@ -715,7 +695,7 @@ function showDetail(r) {
       <div><h2 class="recipe-title">${r.title}</h2><p class="recipe-cat">${r.category}</p>
       <span class="badge">${r.source==="own"?"Meine Rezepte":"Fremde Gerichte"}</span></div></div>
     ${r.summary?`<p style="margin-top:.9rem;font-size:.9rem;color:var(--ink-dim)">${r.summary}</p>`:""}${ing}${st}
-    <button class="btn-primary" style="margin-top:1.4rem" onclick="closeModal()">Fertig</button>`);
+    <button class="btn-dark" onclick="closeModal()">Fertig</button>`);
 }
 
 function showList() {
@@ -728,7 +708,7 @@ function showList() {
     </div>`).join("")
     : `<p class="empty-note">Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.</p>`;
   modal(`<h2>${source==="own"?"Meine Rezepte":"Fremde Gerichte"}</h2>${rows}
-    <div class="btn-row"><button class="btn-glass" onclick="closeModal()">Schließen</button></div>`);
+    <div class="btn-row"><button class="btn-dark inverse" onclick="closeModal()">Schließen</button></div>`);
 }
 
 function showForm(id) {
@@ -746,8 +726,8 @@ function showForm(id) {
     <textarea id="f-steps" class="field" style="min-height:8rem">${r?r.steps.join("\n"):""}</textarea>
     </div>
     <div class="btn-row">
-      <button class="btn-glass" onclick="closeModal()">Abbrechen</button>
-      <button class="btn-primary" onclick="saveForm('${r?r.id:""}')">Sichern</button>
+      <button class="btn-dark inverse" onclick="closeModal()">Abbrechen</button>
+      <button class="btn-dark" onclick="saveForm('${r?r.id:""}')">Sichern</button>
     </div>`);
   $("f-title").focus();
 }

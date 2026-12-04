@@ -114,9 +114,9 @@ describe("the root screens", () => {
   test("the home page renders the recipe wheel with its spin button", async () => {
     renderRoot(home(), french(), { locale: "fr" });
 
-    await screen.findByRole("heading", { name: "Speiserad." });
+    await screen.findByRole("heading", { name: "Speiserad" });
     expect(screen.getByRole("button", { name: "Drehen!" })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "Glücksrad" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Speiserad" })).toBeTruthy();
   });
 
   test("with no locale on the root route, they ask for English and never resolve one", async () => {
@@ -140,6 +140,6 @@ describe("the root screens", () => {
 
     cleanup();
     renderRoot(home(), source, { locale: "fr" });
-    await screen.findByRole("heading", { name: "Speiserad." });
+    await screen.findByRole("heading", { name: "Speiserad" });
   });
 });

@@ -50,7 +50,7 @@ export function RecipeForm({
       aria-modal="true"
       aria-label={existing ? "Rezept bearbeiten" : "Neues Rezept"}
     >
-      <div className="modal card" onClick={(event) => event.stopPropagation()}>
+      <div className="modal" onClick={(event) => event.stopPropagation()}>
         <h2>{existing ? "Rezept bearbeiten" : "Neues Rezept"}</h2>
 
         <div style={{ marginTop: "1rem" }}>
@@ -100,14 +100,14 @@ export function RecipeForm({
         </div>
 
         <div className="btn-row">
-          <button type="button" onClick={onClose} className="btn-glass">
+          <button type="button" onClick={onClose} className="btn-dark inverse">
             Abbrechen
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={!canSave}
-            className="btn-primary"
+            className="btn-dark"
           >
             Sichern
           </button>
