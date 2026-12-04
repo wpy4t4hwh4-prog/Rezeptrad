@@ -58,49 +58,51 @@ const Home = () => {
   const listItems = source === "own" ? ownRecipes : EXTERNAL_RECIPES;
 
   return (
-    <main className="mx-auto flex min-h-full max-w-md flex-col items-center gap-5 p-4 pb-10">
-      <header className="pt-2 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Glücksrad 🍀</h1>
+    <main className="app-shell">
+      <div className="bg-scene" aria-hidden="true">
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
+      </div>
+
+      <header>
+        <h1 className="brand">Glücksrad 🍀</h1>
       </header>
 
-      <div className="flex w-full rounded-xl bg-gray-100 p-1" role="tablist" aria-label="Rezeptquelle">
+      <div className="segmented glass" role="tablist" aria-label="Rezeptquelle">
         {(["own", "external"] as RecipeSource[]).map((option) => (
           <button
             key={option}
             type="button"
             role="tab"
             aria-selected={source === option}
+            className={source === option ? "active" : ""}
             onClick={() => setSource(option)}
-            className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-colors ${
-              source === option ? "bg-white text-gray-900 shadow" : "text-gray-500"
-            }`}
           >
             {SOURCE_LABELS[option]}
           </button>
         ))}
       </div>
 
-      <Wheel items={wheelItems} rotation={rotation} spinning={spinning} />
+      <div className="wheel-stage glass">
+        <Wheel items={wheelItems} rotation={rotation} spinning={spinning} />
+      </div>
 
       <button
         type="button"
         onClick={spin}
         disabled={filtered.length === 0 || spinning}
-        className="w-full rounded-xl bg-blue-600 py-4 text-lg font-bold text-white shadow active:bg-blue-700 disabled:opacity-40"
+        className="btn-primary"
       >
         {spinning ? "Dreht …" : "Drehen!"}
       </button>
 
-      <p className="text-xs text-gray-500">
+      <p className="hint">
         Quelle: {SOURCE_LABELS[source]} – {filtered.length} Rezepte
       </p>
 
-      <div className="flex w-full gap-3">
-        <button
-          type="button"
-          onClick={() => setShowList(true)}
-          className="flex-1 rounded-xl bg-gray-100 py-3 text-sm font-semibold text-gray-800 active:bg-gray-200"
-        >
+      <div className="actions">
+        <button type="button" onClick={() => setShowList(true)} className="btn-glass">
           📋 Rezepte verwalten
         </button>
         <button
@@ -110,7 +112,7 @@ const Home = () => {
             setShowForm(true);
           }}
           disabled={source !== "own"}
-          className="flex-1 rounded-xl bg-gray-100 py-3 text-sm font-semibold text-gray-800 active:bg-gray-200 disabled:opacity-40"
+          className="btn-glass"
         >
           ＋ Neues Rezept
         </button>
@@ -142,31 +144,29 @@ const Home = () => {
 
       {showList && (
         <div
-          className="fixed inset-0 z-40 flex items-end justify-center bg-black/50 sm:items-center"
+          className="modal-bg"
           onClick={() => setShowList(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Rezeptliste"
         >
           <div
-            className="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl"
+            className="modal glass"
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 className="text-lg font-bold text-gray-900">{SOURCE_LABELS[source]}</h2>
+            <h2>{SOURCE_LABELS[source]}</h2>
             {listItems.length === 0 ? (
-              <p className="mt-4 text-sm text-gray-500">
+              <p className="empty-note">
                 Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-gray-100">
+              <ul style={{ marginTop: "0.5rem" }}>
                 {listItems.map((recipe) => (
-                  <li key={recipe.id} className="flex items-center gap-3 py-2.5">
-                    <span className="text-2xl">{recipe.emoji}</span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-gray-900">
-                        {recipe.title}
-                      </p>
-                      <p className="text-xs text-gray-500">{recipe.category}</p>
+                  <li key={recipe.id} className="list-item">
+                    <span className="em">{recipe.emoji}</span>
+                    <div className="meta">
+                      <p className="t">{recipe.title}</p>
+                      <p className="c">{recipe.category}</p>
                     </div>
                     {source === "own" && (
                       <>
@@ -177,7 +177,7 @@ const Home = () => {
                             setShowList(false);
                             setEditing(recipe);
                           }}
-                          className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 active:bg-gray-200"
+                          className="btn-small"
                         >
                           Bearbeiten
                         </button>
@@ -185,7 +185,7 @@ const Home = () => {
                           type="button"
                           aria-label={`${recipe.title} löschen`}
                           onClick={() => deleteRecipe(recipe.id)}
-                          className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 active:bg-red-100"
+                          className="btn-small danger"
                         >
                           Löschen
                         </button>
@@ -195,13 +195,15 @@ const Home = () => {
                 ))}
               </ul>
             )}
-            <button
-              type="button"
-              onClick={() => setShowList(false)}
-              className="mt-5 w-full rounded-xl bg-gray-100 py-3 text-sm font-semibold text-gray-800 active:bg-gray-200"
-            >
-              Schließen
-            </button>
+            <div className="btn-row">
+              <button
+                type="button"
+                onClick={() => setShowList(false)}
+                className="btn-glass"
+              >
+                Schließen
+              </button>
+            </div>
           </div>
         </div>
       )}

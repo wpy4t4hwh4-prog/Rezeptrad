@@ -6,106 +6,165 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Glücksrad 🍀</title>
 <style>
+  :root {
+    --ink: #f4f4fb;
+    --ink-dim: rgba(244,244,251,.62);
+    --glass-border: rgba(255,255,255,.22);
+    --glass-hi: rgba(255,255,255,.28);
+    --spring: cubic-bezier(.22,1,.36,1);
+    --pop: cubic-bezier(.34,1.4,.44,1);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
   body {
-    font-family: -apple-system, system-ui, sans-serif;
-    background: #f3f4f6; color: #111827;
-    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-    padding: 16px 12px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: #08081a; color: var(--ink);
+    min-height: 100vh; overflow-x: hidden;
   }
-  h1 { font-size: 1.5rem; margin: 8px 0 12px; }
-  .tabs { display: flex; width: 100%; max-width: 400px; background: #e5e7eb; border-radius: 12px; padding: 4px; gap: 4px; }
-  .tabs button {
-    flex: 1; border: 0; border-radius: 9px; padding: 8px 0; font-size: 0.85rem; font-weight: 600;
-    background: transparent; color: #6b7280; cursor: pointer;
+  .bg-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #141432 0%, #08081a 55%); }
+  .blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .5;
+    will-change: transform; animation: drift 22s ease-in-out infinite alternate; }
+  .blob-1 { width: 62vmax; height: 62vmax; top: -24vmax; left: -18vmax;
+    background: radial-gradient(circle at 35% 35%, #7c3aed 0%, transparent 62%); }
+  .blob-2 { width: 55vmax; height: 55vmax; right: -20vmax; bottom: -18vmax;
+    background: radial-gradient(circle at 60% 60%, #ec4899 0%, transparent 62%);
+    animation-delay: -7s; animation-duration: 26s; }
+  .blob-3 { width: 42vmax; height: 42vmax; left: 22vw; top: 38vh; opacity: .35;
+    background: radial-gradient(circle at 50% 50%, #06b6d4 0%, transparent 60%);
+    animation-delay: -13s; animation-duration: 30s; }
+  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); }
+    to { transform: translate3d(5vmax,-4vmax,0) scale(1.14); } }
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.05) 100%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 40px rgba(0,0,0,.38), inset 0 1px 0 var(--glass-hi);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
   }
-  .tabs button.active { background: #fff; color: #111827; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
-  .wheel-wrap { position: relative; width: 320px; height: 320px; margin: 18px 0 8px; }
-  #wheel { transition: none; }
-  #wheel.spinning { transition: transform 4.5s cubic-bezier(0.12, 0.8, 0.2, 1); }
-  .pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); z-index: 2; }
-  #spin {
-    width: 100%; max-width: 400px; border: 0; border-radius: 14px; padding: 16px 0;
-    background: #2563eb; color: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  .app-shell { min-height: 100%; width: 100%; max-width: 30rem; margin-inline: auto;
+    display: flex; flex-direction: column; align-items: center; gap: 1.15rem; padding: 1.25rem 1rem 2.5rem; }
+  .brand { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; margin-top: .5rem;
+    background: linear-gradient(120deg, #fff 20%, #c7d2fe 55%, #f9a8d4 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(124,58,237,.45)); }
+  .segmented { display: flex; gap: .25rem; width: 100%; padding: .3rem; border-radius: 999px; }
+  .segmented button { flex: 1; border: 0; border-radius: 999px; padding: .55rem 0; font-size: .85rem;
+    font-weight: 700; color: var(--ink-dim); background: transparent; cursor: pointer;
+    transition: all .3s var(--spring); }
+  .segmented button.active { color: #0b0b1e;
+    background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.75));
+    box-shadow: 0 4px 16px rgba(0,0,0,.35), inset 0 1px 0 #fff; }
+  .wheel-stage { position: relative; border-radius: 9999px; padding: 14px; animation: halo 5s ease-in-out infinite; }
+  @keyframes halo {
+    0%,100% { box-shadow: 0 12px 40px rgba(0,0,0,.38), 0 0 0 0 rgba(236,72,153,0), inset 0 1px 0 var(--glass-hi); }
+    50% { box-shadow: 0 12px 40px rgba(0,0,0,.38), 0 0 44px 2px rgba(139,92,246,.35), inset 0 1px 0 var(--glass-hi); }
   }
-  #spin:disabled { opacity: .4; }
-  #spin:active { background: #1d4ed8; }
-  .hint { font-size: 0.75rem; color: #6b7280; margin-top: 6px; }
-  .actions { display: flex; gap: 10px; width: 100%; max-width: 400px; margin-top: 14px; }
-  .actions button {
-    flex: 1; border: 0; border-radius: 12px; padding: 12px 0; font-size: 0.85rem; font-weight: 600;
-    background: #e5e7eb; color: #1f2937; cursor: pointer;
-  }
-  .actions button:disabled { opacity: .4; }
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 10;
-    display: flex; align-items: flex-end; justify-content: center;
-  }
+  .wheel-wrap { position: relative; width: 300px; height: 300px; }
+  #wheel { transition: none; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+  #wheel.spinning { transition: transform 4.5s cubic-bezier(.12,.8,.2,1); }
+  .pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 2;
+    filter: drop-shadow(0 4px 10px rgba(220,38,38,.6)); }
+  .btn-primary { width: 100%; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 1rem 0;
+    font-size: 1.12rem; font-weight: 800; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 45%, #ec4899 100%);
+    box-shadow: 0 10px 30px rgba(168,85,247,.45), inset 0 1px 0 rgba(255,255,255,.45);
+    text-shadow: 0 1px 2px rgba(0,0,0,.25);
+    transition: transform .18s var(--spring), box-shadow .25s ease, opacity .2s ease; }
+  .btn-primary:hover { box-shadow: 0 14px 38px rgba(168,85,247,.6), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-primary:active { transform: scale(.965); }
+  .btn-primary:disabled { opacity: .45; box-shadow: none; }
+  .btn-glass { flex: 1; border: 1px solid var(--glass-border); border-radius: 999px; padding: .8rem 0;
+    font-size: .85rem; font-weight: 700; color: var(--ink); cursor: pointer;
+    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    box-shadow: 0 8px 24px rgba(0,0,0,.3), inset 0 1px 0 var(--glass-hi);
+    backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    transition: transform .18s var(--spring), background .25s ease, opacity .2s ease; }
+  .btn-glass:active { transform: scale(.96); }
+  .btn-glass:disabled { opacity: .4; }
+  .actions { display: flex; gap: .7rem; width: 100%; }
+  .hint { font-size: .75rem; color: var(--ink-dim); }
+  .modal-bg { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(5,5,18,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    animation: fade-in .25s ease; }
   @media (min-width: 640px) { .modal-bg { align-items: center; } }
-  .modal {
-    background: #fff; width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto;
-    border-radius: 18px 18px 0 0; padding: 22px;
+  @keyframes fade-in { from { opacity: 0; } }
+  .modal { width: 100%; max-width: 28rem; max-height: 85vh; overflow-y: auto; border-radius: 1.75rem 1.75rem 0 0;
+    padding: 1.5rem; animation: sheet-up .38s var(--pop); }
+  @media (min-width: 640px) { .modal { border-radius: 1.75rem; } }
+  @keyframes sheet-up { from { transform: translateY(28px) scale(.98); opacity: 0; } }
+  .modal h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
+  .modal h3 { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-dim); margin: 1.1rem 0 .5rem; }
+  .field { width: 100%; border: 1px solid var(--glass-border); border-radius: .85rem; padding: .7rem .9rem;
+    font-size: .9rem; color: var(--ink); background: rgba(255,255,255,.08);
+    box-shadow: inset 0 1px 4px rgba(0,0,0,.25); margin-bottom: .7rem; font-family: inherit; }
+  .field::placeholder { color: rgba(244,244,251,.4); }
+  .field:focus { outline: 2px solid rgba(168,85,247,.7); outline-offset: 1px; }
+  textarea.field { min-height: 6.5rem; resize: vertical; }
+  .field-label { display: block; font-size: .7rem; font-weight: 700; color: var(--ink-dim); margin: 0 0 .3rem .15rem; }
+  .recipe-head { display: flex; gap: 1rem; align-items: flex-start; }
+  .recipe-emoji { font-size: 3.2rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+  .recipe-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
+  .recipe-cat { font-size: .85rem; color: var(--ink-dim); }
+  .badge { display: inline-block; margin-top: .3rem; padding: .15rem .6rem; border-radius: 999px;
+    border: 1px solid var(--glass-border); background: rgba(255,255,255,.1); font-size: .7rem; font-weight: 600; color: var(--ink-dim); }
+  .ingredient-list li, .step-list li { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; padding: .2rem 0; }
+  .ingredient-list .dot { flex: none; width: 6px; height: 6px; border-radius: 9999px; margin-top: .45rem;
+    background: linear-gradient(135deg, #a855f7, #ec4899); }
+  .step-list .num { flex: none; font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .list-item { display: flex; align-items: center; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .list-item .em { font-size: 1.5rem; }
+  .list-item .meta { flex: 1; min-width: 0; }
+  .list-item .t { font-size: .9rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list-item .c { font-size: .72rem; color: var(--ink-dim); }
+  .btn-small { border: 1px solid var(--glass-border); border-radius: .6rem; padding: .45rem .75rem; font-size: .72rem;
+    font-weight: 700; cursor: pointer; background: rgba(255,255,255,.1); color: var(--ink); transition: transform .15s var(--spring); }
+  .btn-small:active { transform: scale(.94); }
+  .btn-small.danger { background: rgba(220,38,38,.18); border-color: rgba(248,113,113,.4); color: #fca5a5; }
+  .btn-row { display: flex; gap: .7rem; margin-top: 1.2rem; }
+  .btn-row .btn-glass, .btn-row .btn-primary { flex: 1; width: auto; }
+  .empty-note { margin-top: 1rem; font-size: .85rem; color: var(--ink-dim); }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .wheel-stage, .modal, .modal-bg { animation: none; }
+    .btn-primary, .btn-glass, .btn-small, .segmented button { transition: none; }
   }
-  @media (min-width: 640px) { .modal { border-radius: 18px; } }
-  .modal h2 { font-size: 1.1rem; margin-bottom: 12px; }
-  .modal .row { display: flex; gap: 10px; align-items: flex-start; }
-  .big-emoji { font-size: 3rem; }
-  .cat { font-size: 0.85rem; color: #6b7280; }
-  .badge {
-    display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
-    background: #f3f4f6; font-size: 0.7rem; color: #4b5563;
-  }
-  h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 8px; }
-  ul, ol { padding-left: 4px; list-style: none; }
-  li { font-size: 0.9rem; padding: 3px 0; display: flex; gap: 8px; }
-  li .dot { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; margin-top: 7px; flex: none; }
-  li .num { color: #9ca3af; font-weight: 600; flex: none; }
-  .btn {
-    width: 100%; border: 0; border-radius: 12px; padding: 13px 0; margin-top: 18px;
-    font-size: 0.95rem; font-weight: 700; cursor: pointer;
-  }
-  .btn.primary { background: #2563eb; color: #fff; }
-  .btn.secondary { background: #e5e7eb; color: #1f2937; }
-  .btn.danger { background: #fee2e2; color: #dc2626; width: auto; padding: 7px 12px; margin: 0; font-size: 0.75rem; }
-  .btn.edit { background: #e5e7eb; color: #1f2937; width: auto; padding: 7px 12px; margin: 0; font-size: 0.75rem; }
-  .btn:disabled { opacity: .4; }
-  input, select, textarea {
-    width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 10px 12px;
-    font-size: 0.9rem; margin-bottom: 10px; font-family: inherit; color: #111827; background: #fff;
-  }
-  textarea { min-height: 90px; resize: vertical; }
-  label.lbl { display: block; font-size: 0.7rem; font-weight: 600; color: #6b7280; margin: 0 0 4px 2px; }
-  .list-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
-  .list-item .t { font-size: 0.9rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .list-item .c { font-size: 0.72rem; color: #6b7280; }
-  .list-item .spacer { flex: 1; min-width: 0; }
-  .list-item .em { font-size: 1.4rem; }
-  .empty { color: #6b7280; font-size: 0.85rem; margin-top: 12px; }
-  .two { display: flex; gap: 10px; }
-  .two .btn { flex: 1; }
 </style>
 </head>
 <body>
-<h1>Glücksrad 🍀</h1>
-<div class="tabs" role="tablist">
-  <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
-  <button id="tab-external" role="tab">Fremde Gerichte</button>
+<div class="bg-scene" aria-hidden="true">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
 </div>
-<div class="wheel-wrap">
-  <svg class="pointer" width="28" height="22" viewBox="0 0 28 22"><polygon points="14,22 0,0 28,0" fill="#dc2626"/></svg>
-  <svg id="wheel" viewBox="0 0 320 320" width="320" height="320"></svg>
-</div>
-<button id="spin" disabled>Drehen!</button>
-<p class="hint" id="count"></p>
-<div class="actions">
-  <button id="btn-list">📋 Rezepte verwalten</button>
-  <button id="btn-add">＋ Neues Rezept</button>
-</div>
+<main class="app-shell">
+  <header><h1 class="brand">Glücksrad 🍀</h1></header>
+  <div class="segmented glass" role="tablist">
+    <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
+    <button id="tab-external" role="tab">Fremde Gerichte</button>
+  </div>
+  <div class="wheel-stage glass">
+    <div class="wheel-wrap">
+      <svg class="pointer" width="30" height="24" viewBox="0 0 30 24">
+        <defs><linearGradient id="pointerGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#dc2626"/>
+        </linearGradient></defs>
+        <polygon points="15,24 0,0 30,0" fill="url(#pointerGrad)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
+      </svg>
+      <svg id="wheel" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Glücksrad"></svg>
+    </div>
+  </div>
+  <button id="spin" class="btn-primary" disabled>Drehen!</button>
+  <p class="hint" id="count"></p>
+  <div class="actions">
+    <button id="btn-list" class="btn-glass">📋 Rezepte verwalten</button>
+    <button id="btn-add" class="btn-glass">＋ Neues Rezept</button>
+  </div>
+</main>
 <div id="modal-root"></div>
 
 <script>
-const PALETTE = ["#ef4444","#f97316","#eab308","#22c55e","#34d399","#2dd4bf","#22d3ee","#3b82f6","#6366f1","#a855f7","#ec4899","#92400e"];
-const R = 160, LABEL_R = R - 55, SPIN_MS = 4500;
+const PALETTE = ["#f43f5e","#f97316","#facc15","#22c55e","#34d399","#2dd4bf","#22d3ee","#3b82f6","#6366f1","#a855f7","#ec4899","#fb7185"];
+const R = 150, LABEL_R = R - 52, SPIN_MS = 4500;
 const CATEGORIES = ["Hauptgericht","Suppe","Salat","Beilage","Frühstück","Dessert","Snack","Sonstiges"];
 
 const OWN_SEEDS = [
@@ -145,7 +204,7 @@ function saveOwn(r) { localStorage.setItem(KEY, JSON.stringify(r)); }
 
 let own = loadOwn();
 let source = "own";
-let rotation = 0, spinning = false, frozen = [], result = null;
+let rotation = 0, spinning = false, frozen = [];
 
 const $ = (id) => document.getElementById(id);
 const polar = (deg, rad) => { const a = deg*Math.PI/180; return [R+rad*Math.cos(a), R+rad*Math.sin(a)]; };
@@ -167,25 +226,26 @@ function drawWheel() {
   svg.style.transform = `rotate(${rotation}deg)`;
   svg.style.transformOrigin = `${R}px ${R}px`;
   if (!n) {
-    svg.innerHTML = `<circle cx="${R}" cy="${R}" r="${R-2}" fill="#e5e7eb"/>
-      <text x="${R}" y="${R-12}" text-anchor="middle" font-size="30">🍽️</text>
-      <text x="${R}" y="${R+14}" text-anchor="middle" font-size="13" fill="#6b7280">Noch keine Rezepte</text>
-      <text x="${R}" y="${R+32}" text-anchor="middle" font-size="11" fill="#9ca3af">„＋ Neues Rezept“ tippen</text>`;
+    svg.innerHTML = `<circle cx="${R}" cy="${R}" r="${R-4}" fill="rgba(255,255,255,.06)"/>
+      <text x="${R}" y="${R-10}" text-anchor="middle" font-size="30">🍽️</text>
+      <text x="${R}" y="${R+16}" text-anchor="middle" font-size="13" fill="rgba(244,244,251,.62)">Noch keine Rezepte</text>
+      <text x="${R}" y="${R+34}" text-anchor="middle" font-size="11" fill="rgba(244,244,251,.4)">„＋ Neues Rezept“ tippen</text>`;
   } else {
     let g = `<g>`;
     items.forEach((item, i) => {
       const s = segAngle(n), a0 = i*s, a1 = a0+s, mid = a0+s/2;
       const large = s > 180 ? 1 : 0;
-      const [x0,y0] = polar(a0, R-2), [x1,y1] = polar(a1, R-2);
+      const [x0,y0] = polar(a0, R-4), [x1,y1] = polar(a1, R-4);
       const [tx,ty] = polar(mid, LABEL_R);
       const label = item.title.length > 14 ? item.title.slice(0,13)+"…" : item.title;
-      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-2} ${R-2} 0 ${large} 1 ${x1} ${y1} Z" fill="${PALETTE[i%PALETTE.length]}" fill-opacity="0.88" stroke="#fff" stroke-width="2"/>
+      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-4} ${R-4} 0 ${large} 1 ${x1} ${y1} Z" fill="${PALETTE[i%PALETTE.length]}" fill-opacity=".92" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
         <g transform="translate(${tx} ${ty}) rotate(${mid+90})">
-          <text text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#fff">${item.emoji}</text>
-          <text y="16" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#fff">${label}</text>
+          <text text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#fff" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))">${item.emoji}</text>
+          <text y="16" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="2.5" paint-order="stroke">${label}</text>
         </g>`;
     });
-    g += `<circle cx="${R}" cy="${R}" r="32" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>
+    g += `<circle cx="${R}" cy="${R}" r="${R-4}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+      <circle cx="${R}" cy="${R}" r="30" fill="rgba(8,8,26,.55)" stroke="rgba(255,255,255,.5)" stroke-width="1.5" style="backdrop-filter:blur(10px)"/>
       <text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="22">🍀</text></g>`;
     svg.innerHTML = g;
   }
@@ -198,7 +258,7 @@ function drawWheel() {
 function spin() {
   const items = filtered();
   if (!items.length || spinning) return;
-  frozen = items; spinning = true; result = null;
+  frozen = items; spinning = true;
   const n = items.length;
   const target = rotation + (5 + Math.floor(Math.random()*4))*360 + Math.random()*360;
   const winner = items[winnerIndex(target, n)];
@@ -213,48 +273,50 @@ function spin() {
 }
 
 function modal(html) {
-  $("modal-root").innerHTML = `<div class="modal-bg" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;
+  $("modal-root").innerHTML = `<div class="modal-bg" onclick="closeModal()"><div class="modal glass" onclick="event.stopPropagation()">${html}</div></div>`;
 }
 function closeModal() { $("modal-root").innerHTML = ""; }
 
 function showDetail(r) {
-  const ing = r.ingredients.length ? `<h3>Zutaten</h3><ul>${r.ingredients.map(i=>`<li><span class="dot"></span>${i}</li>`).join("")}</ul>` : "";
-  const st = r.steps.length ? `<h3>Zubereitung</h3><ol>${r.steps.map((s,i)=>`<li><span class="num">${i+1}.</span>${s}</li>`).join("")}</ol>` : "";
-  modal(`<div class="row"><span class="big-emoji">${r.emoji}</span>
-      <div><h2>${r.title}</h2><p class="cat">${r.category}</p>
+  const ing = r.ingredients.length ? `<h3>Zutaten</h3><ul class="ingredient-list">${r.ingredients.map(i=>`<li><span class="dot"></span>${i}</li>`).join("")}</ul>` : "";
+  const st = r.steps.length ? `<h3>Zubereitung</h3><ol class="step-list">${r.steps.map((s,i)=>`<li><span class="num">${i+1}.</span>${s}</li>`).join("")}</ol>` : "";
+  modal(`<div class="recipe-head"><span class="recipe-emoji">${r.emoji}</span>
+      <div><h2 class="recipe-title">${r.title}</h2><p class="recipe-cat">${r.category}</p>
       <span class="badge">${r.source==="own"?"Meine Rezepte":"Fremde Gerichte"}</span></div></div>
-    ${r.summary?`<p style="margin-top:12px;font-size:.9rem">${r.summary}</p>`:""}${ing}${st}
-    <button class="btn primary" onclick="closeModal()">Fertig</button>`);
+    ${r.summary?`<p style="margin-top:.9rem;font-size:.9rem;color:var(--ink-dim)">${r.summary}</p>`:""}${ing}${st}
+    <button class="btn-primary" style="margin-top:1.4rem" onclick="closeModal()">Fertig</button>`);
 }
 
 function showList() {
   const items = source==="own" ? own : EXT_SEEDS;
   const rows = items.length ? items.slice().sort((a,b)=>a.title.localeCompare(b.title,"de")).map(r=>`
     <div class="list-item"><span class="em">${r.emoji}</span>
-      <div class="spacer"><p class="t">${r.title}</p><p class="c">${r.category}</p></div>
-      ${source==="own"?`<button class="btn edit" onclick="showForm('${r.id}')">Bearbeiten</button>
-      <button class="btn danger" onclick="delRecipe('${r.id}')">Löschen</button>`:""}
+      <div class="meta"><p class="t">${r.title}</p><p class="c">${r.category}</p></div>
+      ${source==="own"?`<button class="btn-small" onclick="showForm('${r.id}')">Bearbeiten</button>
+      <button class="btn-small danger" onclick="delRecipe('${r.id}')">Löschen</button>`:""}
     </div>`).join("")
-    : `<p class="empty">Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.</p>`;
+    : `<p class="empty-note">Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.</p>`;
   modal(`<h2>${source==="own"?"Meine Rezepte":"Fremde Gerichte"}</h2>${rows}
-    <button class="btn secondary" onclick="closeModal()">Schließen</button>`);
+    <div class="btn-row"><button class="btn-glass" onclick="closeModal()">Schließen</button></div>`);
 }
 
 function showForm(id) {
   const r = id ? own.find(x=>x.id===id) : null;
   const opts = CATEGORIES.map(c=>`<option ${r&&r.category===c?"selected":""} value="${c}">${c}</option>`).join("");
   modal(`<h2>${r?"Rezept bearbeiten":"Neues Rezept"}</h2>
-    <input id="f-title" placeholder="Titel" value="${r?r.title:""}">
-    <input id="f-emoji" placeholder="Emoji" maxlength="2" value="${r?r.emoji:"🍽️"}">
-    <select id="f-cat">${opts}</select>
-    <input id="f-summary" placeholder="Kurzbeschreibung" value="${r?r.summary:""}">
-    <label class="lbl">Zutaten (eine pro Zeile)</label>
-    <textarea id="f-ing">${r?r.ingredients.join("\n"):""}</textarea>
-    <label class="lbl">Zubereitung (ein Schritt pro Zeile)</label>
-    <textarea id="f-steps" style="min-height:120px">${r?r.steps.join("\n"):""}</textarea>
-    <div class="two">
-      <button class="btn secondary" onclick="closeModal()">Abbrechen</button>
-      <button class="btn primary" ${r?"":""} onclick="saveForm('${r?r.id:""}')">Sichern</button>
+    <div style="margin-top:1rem">
+    <input id="f-title" class="field" placeholder="Titel" value="${r?r.title:""}">
+    <input id="f-emoji" class="field" placeholder="Emoji" maxlength="2" value="${r?r.emoji:"🍽️"}">
+    <select id="f-cat" class="field" style="color:var(--ink)">${opts}</select>
+    <input id="f-summary" class="field" placeholder="Kurzbeschreibung" value="${r?r.summary:""}">
+    <label class="field-label">Zutaten (eine pro Zeile)</label>
+    <textarea id="f-ing" class="field">${r?r.ingredients.join("\n"):""}</textarea>
+    <label class="field-label">Zubereitung (ein Schritt pro Zeile)</label>
+    <textarea id="f-steps" class="field" style="min-height:8rem">${r?r.steps.join("\n"):""}</textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-glass" onclick="closeModal()">Abbrechen</button>
+      <button class="btn-primary" onclick="saveForm('${r?r.id:""}')">Sichern</button>
     </div>`);
   $("f-title").focus();
 }

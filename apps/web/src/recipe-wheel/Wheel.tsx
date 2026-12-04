@@ -2,13 +2,13 @@ import type { Recipe } from "./types";
 import { segmentAngle } from "./types";
 
 const PALETTE = [
-  "#ef4444", "#f97316", "#eab308", "#22c55e", "#34d399", "#2dd4bf",
-  "#22d3ee", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#92400e",
+  "#f43f5e", "#f97316", "#facc15", "#22c55e", "#34d399", "#2dd4bf",
+  "#22d3ee", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#fb7185",
 ];
 
-const SIZE = 320;
+const SIZE = 300;
 const RADIUS = SIZE / 2;
-const LABEL_RADIUS = RADIUS - 55;
+const LABEL_RADIUS = RADIUS - 52;
 
 function polar(angleDeg: number, radius: number): [number, number] {
   const rad = (angleDeg * Math.PI) / 180;
@@ -20,9 +20,9 @@ function wedgePath(index: number, count: number): string {
   const start = index * segment;
   const end = start + segment;
   const largeArc = segment > 180 ? 1 : 0;
-  const [x0, y0] = polar(start, RADIUS - 2);
-  const [x1, y1] = polar(end, RADIUS - 2);
-  return `M ${RADIUS} ${RADIUS} L ${x0} ${y0} A ${RADIUS - 2} ${RADIUS - 2} 0 ${largeArc} 1 ${x1} ${y1} Z`;
+  const [x0, y0] = polar(start, RADIUS - 4);
+  const [x1, y1] = polar(end, RADIUS - 4);
+  return `M ${RADIUS} ${RADIUS} L ${x0} ${y0} A ${RADIUS - 4} ${RADIUS - 4} 0 ${largeArc} 1 ${x1} ${y1} Z`;
 }
 
 export interface WheelProps {
@@ -42,9 +42,17 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
         height={SIZE}
         role="img"
         aria-label="Glücksrad"
+        style={{ filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.45))" }}
       >
+        <defs>
+          <linearGradient id="pointerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fb7185" />
+            <stop offset="100%" stopColor="#dc2626" />
+          </linearGradient>
+        </defs>
+
         {count === 0 ? (
-          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 2} fill="#e5e7eb" />
+          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 4} fill="rgba(255,255,255,0.06)" />
         ) : (
           <g
             style={{
@@ -64,16 +72,17 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
                   <path
                     d={wedgePath(index, count)}
                     fill={PALETTE[index % PALETTE.length]}
-                    fillOpacity={0.88}
-                    stroke="#ffffff"
+                    fillOpacity={0.92}
+                    stroke="rgba(255,255,255,0.85)"
                     strokeWidth={2}
                   />
                   <g transform={`translate(${tx} ${ty}) rotate(${mid + 90})`}>
                     <text
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fontSize={item.emoji.length > 0 ? 18 : 12}
+                      fontSize={18}
                       fill="#ffffff"
+                      style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4))" }}
                     >
                       {item.emoji}
                     </text>
@@ -82,8 +91,11 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
                       textAnchor="middle"
                       dominantBaseline="middle"
                       fontSize={10}
-                      fontWeight={700}
+                      fontWeight={800}
                       fill="#ffffff"
+                      stroke="rgba(0,0,0,0.25)"
+                      strokeWidth={2.5}
+                      paintOrder="stroke"
                     >
                       {item.title.length > 14 ? `${item.title.slice(0, 13)}…` : item.title}
                     </text>
@@ -91,28 +103,68 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
                 </g>
               );
             })}
-            <circle cx={RADIUS} cy={RADIUS} r={32} fill="#ffffff" stroke="#e5e7eb" strokeWidth={2} />
-            <text x={RADIUS} y={RADIUS} textAnchor="middle" dominantBaseline="central" fontSize={22}>
+
+            <circle
+              cx={RADIUS}
+              cy={RADIUS}
+              r={RADIUS - 4}
+              fill="none"
+              stroke="rgba(255,255,255,0.35)"
+              strokeWidth={3}
+            />
+
+            <circle
+              cx={RADIUS}
+              cy={RADIUS}
+              r={30}
+              fill="rgba(8,8,26,0.55)"
+              stroke="rgba(255,255,255,0.5)"
+              strokeWidth={1.5}
+              style={{ backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+            />
+            <text
+              x={RADIUS}
+              y={RADIUS}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize={22}
+            >
               🍀
             </text>
           </g>
         )}
       </svg>
+
       <svg
         className="absolute"
-        style={{ top: -8, left: "50%", transform: "translateX(-50%)" }}
-        width={28}
-        height={22}
-        viewBox="0 0 28 22"
+        style={{
+          top: -10,
+          left: "50%",
+          transform: "translateX(-50%)",
+          filter: "drop-shadow(0 4px 10px rgba(220,38,38,0.6))",
+        }}
+        width={30}
+        height={24}
+        viewBox="0 0 30 24"
         aria-hidden="true"
       >
-        <polygon points="14,22 0,0 28,0" fill="#dc2626" />
+        <polygon
+          points="15,24 0,0 30,0"
+          fill="url(#pointerGrad)"
+          stroke="rgba(255,255,255,0.7)"
+          strokeWidth={1}
+        />
       </svg>
+
       {count === 0 && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-10 text-center">
-          <span className="text-3xl">🍽️</span>
-          <p className="text-sm font-medium text-gray-600">Noch keine Rezepte</p>
-          <p className="text-xs text-gray-500">Tippe auf „+“, um eines hinzuzufügen.</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-10 text-center">
+          <span style={{ fontSize: 30 }}>🍽️</span>
+          <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-dim)" }}>
+            Noch keine Rezepte
+          </p>
+          <p style={{ fontSize: 11, color: "rgba(244,244,251,0.4)" }}>
+            Tippe auf „＋ Neues Rezept“
+          </p>
         </div>
       )}
     </div>

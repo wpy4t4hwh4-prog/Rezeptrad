@@ -42,91 +42,72 @@ export function RecipeForm({
     });
   };
 
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none";
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center"
+      className="modal-bg"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={existing ? "Rezept bearbeiten" : "Neues Rezept"}
     >
-      <div
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <h2 className="text-lg font-bold text-gray-900">
-          {existing ? "Rezept bearbeiten" : "Neues Rezept"}
-        </h2>
+      <div className="modal glass" onClick={(event) => event.stopPropagation()}>
+        <h2>{existing ? "Rezept bearbeiten" : "Neues Rezept"}</h2>
 
-        <div className="mt-4 space-y-3">
+        <div style={{ marginTop: "1rem" }}>
           <input
-            className={inputClass}
+            className="field"
             placeholder="Titel"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
           <input
-            className={inputClass}
+            className="field"
             placeholder="Emoji"
             value={emoji}
             maxLength={2}
             onChange={(event) => setEmoji(event.target.value)}
           />
           <select
-            className={inputClass}
+            className="field"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
           >
             {CATEGORIES.map((option) => (
-              <option key={option} value={option}>
+              <option key={option} value={option} style={{ color: "#111827" }}>
                 {option}
               </option>
             ))}
           </select>
           <input
-            className={inputClass}
+            className="field"
             placeholder="Kurzbeschreibung"
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
           />
-          <div>
-            <label className="mb-1 block text-xs font-medium text-gray-500">
-              Zutaten (eine pro Zeile)
-            </label>
-            <textarea
-              className={`${inputClass} min-h-24`}
-              value={ingredientsText}
-              onChange={(event) => setIngredientsText(event.target.value)}
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-gray-500">
-              Zubereitung (ein Schritt pro Zeile)
-            </label>
-            <textarea
-              className={`${inputClass} min-h-32`}
-              value={stepsText}
-              onChange={(event) => setStepsText(event.target.value)}
-            />
-          </div>
+          <label className="field-label">Zutaten (eine pro Zeile)</label>
+          <textarea
+            className="field"
+            value={ingredientsText}
+            onChange={(event) => setIngredientsText(event.target.value)}
+          />
+          <label className="field-label">Zubereitung (ein Schritt pro Zeile)</label>
+          <textarea
+            className="field"
+            style={{ minHeight: "8rem" }}
+            value={stepsText}
+            onChange={(event) => setStepsText(event.target.value)}
+          />
         </div>
 
-        <div className="mt-5 flex gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 rounded-xl bg-gray-100 py-3 text-sm font-semibold text-gray-800 active:bg-gray-200"
-          >
+        <div className="btn-row">
+          <button type="button" onClick={onClose} className="btn-glass">
             Abbrechen
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={!canSave}
-            className="flex-1 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white active:bg-blue-700 disabled:opacity-40"
+            className="btn-primary"
           >
             Sichern
           </button>
