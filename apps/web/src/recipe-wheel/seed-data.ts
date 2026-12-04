@@ -108,9 +108,37 @@ const SEEDS: SeedData[] = [
   },
 ];
 
+const OWN_SEEDS: SeedData[] = [
+  { title: "Linsendahl", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍛" },
+  { title: "Shakshuka", summary: "", ingredients: [], steps: [], category: "Frühstück", emoji: "🍳" },
+  { title: "Flammkuchen", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🥨" },
+  { title: "Pizza", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍕" },
+  { title: "Melanzani-Burger", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍔" },
+  { title: "Thailändische Kokossuppe", summary: "", ingredients: [], steps: [], category: "Suppe", emoji: "🥥" },
+  { title: "Topfennockerl", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🥟" },
+  { title: "Parmigiana", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍆" },
+  { title: "Blattspinatsalat mit Erdbeeren und Feta", summary: "", ingredients: [], steps: [], category: "Salat", emoji: "🥗" },
+  { title: "Thunfisch mit Crème fraîche", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🐟" },
+  { title: "Tomatenrisotto", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍅" },
+  { title: "Halloumi-Burger", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍔" },
+  { title: "Schmortopf divers", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🍲" },
+  { title: "Salat mit Ziegenkäse", summary: "", ingredients: [], steps: [], category: "Salat", emoji: "🐐" },
+  { title: "Tarte", summary: "", ingredients: [], steps: [], category: "Dessert", emoji: "🥧" },
+  { title: "Gnocchi mit Rucolabutter", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🥬" },
+  { title: "Risotto mit Zucchini und Walnüssen", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🥜" },
+  { title: "Gnocchi-Auflauf", summary: "", ingredients: [], steps: [], category: "Hauptgericht", emoji: "🧀" },
+];
+
 export const EXTERNAL_RECIPES: Recipe[] = SEEDS.map((seed, index) => ({
   id: `external-${index}`,
   source: "external",
+  createdAt: 0,
+  ...seed,
+}));
+
+export const OWN_SEED_RECIPES: Recipe[] = OWN_SEEDS.map((seed, index) => ({
+  id: `seed-own-${index}`,
+  source: "own",
   createdAt: 0,
   ...seed,
 }));
