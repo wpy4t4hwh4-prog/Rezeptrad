@@ -65,7 +65,9 @@ const Home = () => {
       <div className="bg-scene" aria-hidden="true" />
 
       <header>
-        <h1 className="brand">Glücksrad 🍀</h1>
+        <h1 className="brand">
+          Speiserad<span className="brand-dot">.</span>
+        </h1>
       </header>
 
       <div className="segmented glass" role="tablist" aria-label="Rezeptquelle">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Glücksrad 🍀</title>
+<title>Speiserad</title>
 <style>
 
 :root {
@@ -73,17 +73,17 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(55% 42% at 12% 0%, rgba(10, 132, 255, 0.1), transparent 70%),
-    radial-gradient(48% 38% at 88% 8%, rgba(191, 90, 242, 0.08), transparent 70%),
-    radial-gradient(65% 55% at 50% 105%, rgba(48, 209, 88, 0.07), transparent 70%);
+    radial-gradient(55% 42% at 12% 0%, rgba(30, 64, 175, 0.12), transparent 70%),
+    radial-gradient(48% 38% at 88% 8%, rgba(249, 115, 22, 0.12), transparent 70%),
+    radial-gradient(65% 55% at 50% 105%, rgba(59, 130, 246, 0.08), transparent 70%);
 }
 
 @media (prefers-color-scheme: dark) {
   .bg-scene {
     background:
-      radial-gradient(55% 42% at 12% 0%, rgba(10, 132, 255, 0.17), transparent 70%),
-      radial-gradient(48% 38% at 88% 8%, rgba(191, 90, 242, 0.13), transparent 70%),
-      radial-gradient(65% 55% at 50% 105%, rgba(48, 209, 88, 0.08), transparent 70%);
+      radial-gradient(55% 42% at 12% 0%, rgba(59, 130, 246, 0.2), transparent 70%),
+      radial-gradient(48% 38% at 88% 8%, rgba(249, 115, 22, 0.18), transparent 70%),
+      radial-gradient(65% 55% at 50% 105%, rgba(30, 64, 175, 0.14), transparent 70%);
   }
 }
 
@@ -120,6 +120,10 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.brand-dot {
+  color: #ff3b30;
 }
 
 /* Segmented control: schwebende Glas-Kapsel */
@@ -169,11 +173,11 @@
   background: radial-gradient(
     circle at 32% 28%,
     #ffffff 0%,
-    #ffd60a 28%,
-    #ff9f0a 55%,
-    #ff453a 100%
+    #fdba74 30%,
+    #f97316 62%,
+    #c2410c 100%
   );
-  box-shadow: 0 0 24px 6px rgba(255, 159, 10, 0.55), 0 0 60px 18px rgba(255, 69, 58, 0.25),
+  box-shadow: 0 0 24px 6px rgba(249, 115, 22, 0.55), 0 0 60px 18px rgba(249, 115, 22, 0.28),
     inset 0 1px 2px rgba(255, 255, 255, 0.8);
   opacity: 0;
   pointer-events: none;
@@ -209,14 +213,14 @@
   font-weight: 650;
   color: #fff;
   cursor: pointer;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(10, 132, 255, 0.35);
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 45%, #f97316 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 10px rgba(249, 115, 22, 0.35);
   transition: transform 0.18s var(--ease-spring), box-shadow var(--dur) var(--ease-out),
     opacity var(--dur) ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px rgba(10, 132, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 16px rgba(249, 115, 22, 0.5);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -546,7 +550,7 @@ textarea.field {
 <body>
 <div class="bg-scene" aria-hidden="true"></div>
 <main class="app-shell">
-  <header><h1 class="brand">Glücksrad 🍀</h1></header>
+  <header><h1 class="brand">Speiserad<span class="brand-dot">.</span></h1></header>
   <div class="segmented glass" role="tablist">
     <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
     <button id="tab-external" role="tab">Fremde Gerichte</button>
@@ -559,7 +563,7 @@ textarea.field {
         </linearGradient></defs>
         <polygon points="15,24 0,0 30,0" fill="url(#pointerGrad)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>
       </svg>
-      <svg id="wheel" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Glücksrad"></svg>
+      <svg id="wheel" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Speiserad"></svg>
     </div>
   </div>
   <button id="spin" class="btn-primary" disabled>Drehen!</button>
@@ -572,7 +576,13 @@ textarea.field {
 <div id="modal-root"></div>
 
 <script>
-const PALETTE = ["#f43f5e","#f97316","#facc15","#22c55e","#34d399","#2dd4bf","#22d3ee","#3b82f6","#6366f1","#a855f7","#ec4899","#fb7185"];
+function mixHex(a, b, t) {
+  const pa = [1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+  const pb = [1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  const c = pa.map((v,i)=>Math.round(v+(pb[i]-v)*t));
+  return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+const PALETTE = Array.from({length:12},(_,i)=>mixHex("#1e40af","#f97316",i/11));
 const R = 150, LABEL_R = R - 52, SPIN_MS = 4500;
 const CATEGORIES = ["Hauptgericht","Suppe","Salat","Beilage","Frühstück","Dessert","Snack","Sonstiges"];
 
@@ -649,24 +659,22 @@ function drawWheel() {
       <radialGradient id="edgeShade" cx="50%" cy="50%" r="50%">
         <stop offset="72%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/>
       </radialGradient>
-      <radialGradient id="orbGrad" cx="34%" cy="28%" r="80%">
-        <stop offset="0%" stop-color="#fff"/><stop offset="30%" stop-color="#c4b5fd"/>
-        <stop offset="62%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#5b21b6"/>
+      <radialGradient id="orbGrad" cx="32%" cy="26%" r="85%">
+        <stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#93c5fd"/>
+        <stop offset="65%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#f97316"/>
       </radialGradient></defs><g>`;
     items.forEach((item, i) => {
       const s = segAngle(n), a0 = i*s, a1 = a0+s, mid = a0+s/2;
       const large = s > 180 ? 1 : 0;
       const [x0,y0] = polar(a0, R-4), [x1,y1] = polar(a1, R-4);
       const [tx,ty] = polar(mid, LABEL_R);
-      const label = item.title.length > 14 ? item.title.slice(0,13)+"…" : item.title;
       g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-4} ${R-4} 0 ${large} 1 ${x1} ${y1} Z" fill="${PALETTE[i%PALETTE.length]}" fill-opacity=".92" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
         <g transform="translate(${tx} ${ty}) rotate(${mid+90})">
-          <text text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#fff" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))">${item.emoji}</text>
-          <text y="16" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="2.5" paint-order="stroke">${label}</text>
+          <text text-anchor="middle" dominant-baseline="middle" font-size="22" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))">${item.emoji}</text>
         </g>`;
     });
     g += `<circle cx="${R}" cy="${R}" r="${R-4}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
-      <circle cx="${R}" cy="${R}" r="30" fill="url(#orbGrad)" stroke="rgba(255,255,255,.85)" stroke-width="1.5" style="filter:drop-shadow(0 3px 8px rgba(91,33,182,.45))"/>
+      <circle cx="${R}" cy="${R}" r="30" fill="url(#orbGrad)" stroke="rgba(255,255,255,.85)" stroke-width="1.5" style="filter:drop-shadow(0 3px 10px rgba(249,115,22,.4))"/>
       <text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="20">🍀</text></g>
       <circle cx="${R}" cy="${R}" r="${R-4}" fill="url(#edgeShade)"/>
       <circle cx="${R}" cy="${R}" r="${R-4}" fill="url(#gloss)" style="mix-blend-mode:overlay"/>`;

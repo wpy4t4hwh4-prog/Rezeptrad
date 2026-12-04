@@ -1,10 +1,16 @@
 import type { Recipe } from "./types";
 import { segmentAngle } from "./types";
 
-const PALETTE = [
-  "#f43f5e", "#f97316", "#facc15", "#22c55e", "#34d399", "#2dd4bf",
-  "#22d3ee", "#3b82f6", "#6366f1", "#a855f7", "#ec4899", "#fb7185",
-];
+function mixHex(a: string, b: string, t: number): string {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  const c = pa.map((v, i) => Math.round(v + ((pb[i] ?? v) - v) * t));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+const PALETTE = Array.from({ length: 12 }, (_, i) =>
+  mixHex("#1e40af", "#f97316", i / 11),
+);
 
 const SIZE = 300;
 const RADIUS = SIZE / 2;
@@ -59,11 +65,11 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
             <stop offset="72%" stopColor="#000000" stopOpacity="0" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0.3" />
           </radialGradient>
-          <radialGradient id="orbGrad" cx="34%" cy="28%" r="80%">
+          <radialGradient id="orbGrad" cx="32%" cy="26%" r="85%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="30%" stopColor="#c4b5fd" />
-            <stop offset="62%" stopColor="#8b5cf6" />
-            <stop offset="100%" stopColor="#5b21b6" />
+            <stop offset="35%" stopColor="#93c5fd" />
+            <stop offset="65%" stopColor="#3b82f6" />
+            <stop offset="100%" stopColor="#f97316" />
           </radialGradient>
         </defs>
 
@@ -96,24 +102,10 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
                     <text
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fontSize={18}
-                      fill="#ffffff"
-                      style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.4))" }}
+                      fontSize={22}
+                      style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.35))" }}
                     >
                       {item.emoji}
-                    </text>
-                    <text
-                      y={16}
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      fontSize={10}
-                      fontWeight={800}
-                      fill="#ffffff"
-                      stroke="rgba(0,0,0,0.25)"
-                      strokeWidth={2.5}
-                      paintOrder="stroke"
-                    >
-                      {item.title.length > 14 ? `${item.title.slice(0, 13)}…` : item.title}
                     </text>
                   </g>
                 </g>
@@ -136,7 +128,7 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
               fill="url(#orbGrad)"
               stroke="rgba(255,255,255,0.85)"
               strokeWidth={1.5}
-              style={{ filter: "drop-shadow(0 3px 8px rgba(91,33,182,0.45))" }}
+              style={{ filter: "drop-shadow(0 3px 10px rgba(249,115,22,0.4))" }}
             />
             <text
               x={RADIUS}

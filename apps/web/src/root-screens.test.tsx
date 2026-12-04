@@ -114,7 +114,7 @@ describe("the root screens", () => {
   test("the home page renders the recipe wheel with its spin button", async () => {
     renderRoot(home(), french(), { locale: "fr" });
 
-    await screen.findByRole("heading", { name: "Glücksrad 🍀" });
+    await screen.findByRole("heading", { name: "Speiserad." });
     expect(screen.getByRole("button", { name: "Drehen!" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "Glücksrad" })).toBeTruthy();
   });
@@ -140,6 +140,6 @@ describe("the root screens", () => {
 
     cleanup();
     renderRoot(home(), source, { locale: "fr" });
-    await screen.findByRole("heading", { name: "Glücksrad 🍀" });
+    await screen.findByRole("heading", { name: "Speiserad." });
   });
 });
