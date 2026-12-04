@@ -16,7 +16,7 @@ export function RecipeDetail({
       aria-modal="true"
       aria-label={recipe.title}
     >
-      <div className="modal glass" onClick={(event) => event.stopPropagation()}>
+      <div className="modal card" onClick={(event) => event.stopPropagation()}>
         <div className="recipe-head">
           <span className="recipe-emoji">{recipe.emoji}</span>
           <div>
@@ -27,7 +27,7 @@ export function RecipeDetail({
         </div>
 
         {recipe.summary && (
-          <p style={{ marginTop: "0.9rem", fontSize: "0.9rem", color: "var(--ink-dim)" }}>
+          <p style={{ marginTop: "0.9rem", fontSize: "0.92rem", color: "var(--muted)", lineHeight: 1.5 }}>
             {recipe.summary}
           </p>
         )}

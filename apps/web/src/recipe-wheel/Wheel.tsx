@@ -59,10 +59,16 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
             <stop offset="72%" stopColor="#000000" stopOpacity="0" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0.3" />
           </radialGradient>
+          <radialGradient id="orbGrad" cx="34%" cy="28%" r="80%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="30%" stopColor="#c4b5fd" />
+            <stop offset="62%" stopColor="#8b5cf6" />
+            <stop offset="100%" stopColor="#5b21b6" />
+          </radialGradient>
         </defs>
 
         {count === 0 ? (
-          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 4} fill="rgba(255,255,255,0.06)" />
+          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 4} style={{ fill: "var(--bg)" }} />
         ) : (
           <g
             style={{
@@ -127,17 +133,17 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
               cx={RADIUS}
               cy={RADIUS}
               r={30}
-              fill="rgba(8,8,26,0.55)"
-              stroke="rgba(255,255,255,0.5)"
+              fill="url(#orbGrad)"
+              stroke="rgba(255,255,255,0.85)"
               strokeWidth={1.5}
-              style={{ backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+              style={{ filter: "drop-shadow(0 3px 8px rgba(91,33,182,0.45))" }}
             />
             <text
               x={RADIUS}
               y={RADIUS}
               textAnchor="middle"
               dominantBaseline="central"
-              fontSize={22}
+              fontSize={20}
             >
               🍀
             </text>
@@ -183,10 +189,10 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
       {count === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-10 text-center">
           <span style={{ fontSize: 30 }}>🍽️</span>
-          <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink-dim)" }}>
+          <p style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>
             Noch keine Rezepte
           </p>
-          <p style={{ fontSize: 11, color: "rgba(244,244,251,0.4)" }}>
+          <p style={{ fontSize: 11, color: "var(--muted)" }}>
             Tippe auf „＋ Neues Rezept“
           </p>
         </div>

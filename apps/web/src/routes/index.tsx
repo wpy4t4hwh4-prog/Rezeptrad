@@ -62,12 +62,7 @@ const Home = () => {
 
   return (
     <main className="app-shell">
-      <div className="bg-scene" aria-hidden="true">
-        <div className="blob blob-1" />
-        <div className="blob blob-2" />
-        <div className="blob blob-3" />
-      </div>
-      <div className="grain" aria-hidden="true" />
+      <div className="bg-scene" aria-hidden="true" />
 
       <header>
         <h1 className="brand">Glücksrad 🍀</h1>
@@ -88,8 +83,9 @@ const Home = () => {
         ))}
       </div>
 
-      <div className={`wheel-stage glass${won ? " won" : ""}`}>
+      <div className="wheel-stage card">
         <Wheel items={wheelItems} rotation={rotation} spinning={spinning} />
+        <div className={`win-orb${won ? " show" : ""}`} aria-hidden="true" />
       </div>
 
       <button
@@ -163,7 +159,7 @@ const Home = () => {
           aria-label="Rezeptliste"
         >
           <div
-            className="modal glass"
+            className="modal card"
             onClick={(event) => event.stopPropagation()}
           >
             <h2>{SOURCE_LABELS[source]}</h2>

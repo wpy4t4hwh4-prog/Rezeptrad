@@ -50,7 +50,7 @@ export function RecipeForm({
       aria-modal="true"
       aria-label={existing ? "Rezept bearbeiten" : "Neues Rezept"}
     >
-      <div className="modal glass" onClick={(event) => event.stopPropagation()}>
+      <div className="modal card" onClick={(event) => event.stopPropagation()}>
         <h2>{existing ? "Rezept bearbeiten" : "Neues Rezept"}</h2>
 
         <div style={{ marginTop: "1rem" }}>
@@ -73,7 +73,7 @@ export function RecipeForm({
             onChange={(event) => setCategory(event.target.value)}
           >
             {CATEGORIES.map((option) => (
-              <option key={option} value={option} style={{ color: "#111827" }}>
+              <option key={option} value={option}>
                 {option}
               </option>
             ))}
