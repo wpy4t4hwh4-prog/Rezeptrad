@@ -49,6 +49,16 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
             <stop offset="0%" stopColor="#fb7185" />
             <stop offset="100%" stopColor="#dc2626" />
           </linearGradient>
+          <linearGradient id="gloss" x1="0" y1="0" x2="0.6" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="38%" stopColor="#ffffff" stopOpacity="0.05" />
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.12" />
+          </linearGradient>
+          <radialGradient id="edgeShade" cx="50%" cy="50%" r="50%">
+            <stop offset="72%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.3" />
+          </radialGradient>
         </defs>
 
         {count === 0 ? (
@@ -132,6 +142,20 @@ export function Wheel({ items, rotation, spinning }: WheelProps) {
               🍀
             </text>
           </g>
+        )}
+
+        {count > 0 && (
+          <>
+            <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 4} fill="url(#edgeShade)" pointerEvents="none" />
+            <circle
+              cx={RADIUS}
+              cy={RADIUS}
+              r={RADIUS - 4}
+              fill="url(#gloss)"
+              pointerEvents="none"
+              style={{ mixBlendMode: "overlay" }}
+            />
+          </>
         )}
       </svg>
 

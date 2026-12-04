@@ -18,6 +18,7 @@ const Home = () => {
   const [spinning, setSpinning] = useState(false);
   const [frozenItems, setFrozenItems] = useState<Recipe[]>([]);
   const [result, setResult] = useState<Recipe | null>(null);
+  const [won, setWon] = useState(false);
   const [editing, setEditing] = useState<Recipe | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [showList, setShowList] = useState(false);
@@ -38,6 +39,7 @@ const Home = () => {
     setFrozenItems(items);
     setSpinning(true);
     setResult(null);
+    setWon(false);
 
     const count = items.length;
     const extraTurns = (5 + Math.floor(Math.random() * 4)) * 360;
@@ -48,6 +50,7 @@ const Home = () => {
 
     window.setTimeout(() => {
       setSpinning(false);
+      setWon(true);
       if (winner) setResult(winner);
       if (typeof navigator !== "undefined" && "vibrate" in navigator) {
         navigator.vibrate(60);
@@ -64,6 +67,7 @@ const Home = () => {
         <div className="blob blob-2" />
         <div className="blob blob-3" />
       </div>
+      <div className="grain" aria-hidden="true" />
 
       <header>
         <h1 className="brand">Glücksrad 🍀</h1>
@@ -84,7 +88,7 @@ const Home = () => {
         ))}
       </div>
 
-      <div className="wheel-stage glass">
+      <div className={`wheel-stage glass${won ? " won" : ""}`}>
         <Wheel items={wheelItems} rotation={rotation} spinning={spinning} />
       </div>
 
@@ -118,7 +122,15 @@ const Home = () => {
         </button>
       </div>
 
-      {result && <RecipeDetail recipe={result} onClose={() => setResult(null)} />}
+      {result && (
+        <RecipeDetail
+          recipe={result}
+          onClose={() => {
+            setResult(null);
+            setWon(false);
+          }}
+        />
+      )}
 
       {showForm && (
         <RecipeForm
