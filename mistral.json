@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "kind": "app",
+  "name": "recipe-wheel-app",
+  "deployment": {
+    "organizationId": "c94325af-993a-4829-a0fd-8630f285b0fe",
+    "workspaceId": "344b3a80-acd2-41e0-8a9a-7601295c2b9f",
+    "appId": "01a24209-22bf-7035-8c7a-3fecbc9e4876"
+  },
+  "modules": [
+    {
+      "type": "app",
+      "name": "web",
+      "path": "apps/web",
+      "routes": [
+        {
+          "path": "/"
+        }
+      ],
+      "port": 3001,
+      "serve": "static",
+      "runtime": "node",
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.web",
+        "target": "runtime"
+      },
+      "dev": {
+        "startCommand": "bun run dev"
+      },
+      "deploy": {
+        "startCommand": "node .output/server/index.mjs"
+      }
+    }
+  ]
+}
