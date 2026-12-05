@@ -249,7 +249,7 @@
 
 /* Weicher Rand des Rads: eigene SVG-Ebene, per CSS geblurrt (Safari-sicher) */
 .wheel-blur {
-  filter: blur(18px);
+  filter: blur(10px);
   pointer-events: none;
 }
 
