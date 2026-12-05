@@ -9,8 +9,8 @@ const BASE_R = 152;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
-const WOB_A = [4, -3, 5, -3, 3, -5, 4, -2, 5, -3, 3, -4];
-const WOB_B = [-3, 4, -4, 3, -5, 4, -3, 5, -4, 3, -5, 3];
+const WOB_A = [7, -6, 9, -5, 6, -9, 7, -4, 9, -5, 6, -7];
+const WOB_B = [-5, 7, -7, 6, -9, 7, -6, 9, -7, 5, -9, 6];
 
 const WARM_PALETTES: string[][] = [
   ["#7c2d12", "#c2410c", "#f97316", "#fdba74"],
@@ -138,7 +138,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             cy={RADIUS}
             r={152}
           >
-            <stop offset="0%" stopColor="#7c2d12" ref={(el) => { stopRefs.current[0] = el; }} />
+            <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { stopRefs.current[0] = el; }} />
             <stop offset="40%" stopColor="#c2410c" ref={(el) => { stopRefs.current[1] = el; }} />
             <stop offset="68%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
             <stop offset="84%" stopColor="#fdba74" ref={(el) => { stopRefs.current[3] = el; }} />
