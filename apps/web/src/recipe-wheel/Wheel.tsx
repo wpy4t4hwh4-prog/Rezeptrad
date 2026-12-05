@@ -95,6 +95,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const tintRef = useRef<SVGGElement>(null);
   const gradRef = useRef<SVGRadialGradientElement>(null);
   const stopRefs = useRef<Array<SVGStopElement | null>>([]);
+  const gradBlurRef = useRef<SVGRadialGradientElement>(null);
+  const blurStopRefs = useRef<Array<SVGStopElement | null>>([]);
 
   useEffect(() => {
     if (!spinning) return;
@@ -112,7 +114,14 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         gradRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
         gradRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
       }
+      if (gradBlurRef.current) {
+        gradBlurRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
+        gradBlurRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
+      }
       stopRefs.current.forEach((stop, i) => {
+        if (stop) stop.setAttribute("stop-color", warmColor(p, i));
+      });
+      blurStopRefs.current.forEach((stop, i) => {
         if (stop) stop.setAttribute("stop-color", warmColor(p, i));
       });
       if (p < 1) raf = requestAnimationFrame(tick);
@@ -130,6 +139,34 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       >
         <defs>
           <radialGradient
+            ref={gradBlurRef}
+            id="discGradBlur"
+            gradientUnits="userSpaceOnUse"
+            cx={RADIUS}
+            cy={RADIUS}
+            r={152}
+          >
+            <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { blurStopRefs.current[0] = el; }} />
+            <stop offset="40%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[1] = el; }} />
+            <stop offset="68%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[2] = el; }} />
+            <stop offset="84%" stopColor="#fdba74" ref={(el) => { blurStopRefs.current[3] = el; }} />
+            <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
+            <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
+          </radialGradient>
+          <clipPath id="blobClip">
+            <path d={BLOB_CLIP} />
+          </clipPath>
+        </defs>
+        <path ref={blurRef} d={BLOB_A} fill="url(#discGradBlur)" stroke="#f97316" strokeWidth={24} />
+      </svg>
+      <svg
+        className="wheel-layer"
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        role="img"
+        aria-label="Speiserad"
+      >
+        <defs>
+          <radialGradient
             ref={gradRef}
             id="discGrad"
             gradientUnits="userSpaceOnUse"
@@ -144,18 +181,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
             <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
           </radialGradient>
-          <clipPath id="blobClip">
-            <path d={BLOB_CLIP} />
-          </clipPath>
         </defs>
-        <path ref={blurRef} d={BLOB_A} fill="url(#discGrad)" stroke="#f97316" strokeWidth={24} />
-      </svg>
-      <svg
-        className="wheel-layer"
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        role="img"
-        aria-label="Speiserad"
-      >
         {count === 0 ? (
           <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} />
         ) : (
