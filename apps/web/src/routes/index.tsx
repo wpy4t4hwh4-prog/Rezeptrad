@@ -22,6 +22,7 @@ const Home = () => {
   const [editing, setEditing] = useState<Recipe | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [showList, setShowList] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
 
   const filtered = useMemo(
     () =>
@@ -63,21 +64,19 @@ const Home = () => {
 
   return (
     <main className="app-shell">
-      <p className="meta">Speiserad — Rezepte per Zufall</p>
-
-      <div className="tabs-minimal" role="tablist" aria-label="Rezeptquelle">
-        {(["own", "external"] as RecipeSource[]).map((option) => (
-          <button
-            key={option}
-            type="button"
-            role="tab"
-            aria-selected={source === option}
-            className={source === option ? "active" : ""}
-            onClick={() => setSource(option)}
-          >
-            {SOURCE_LABELS[option]}
-          </button>
-        ))}
+      <div className="topbar">
+        <button
+          type="button"
+          className="burger"
+          aria-label="Menü öffnen"
+          aria-expanded={showMenu}
+          onClick={() => setShowMenu(true)}
+        >
+          <i />
+          <i />
+          <i />
+        </button>
+        <span className="brand-top">Speiserad</span>
       </div>
 
       <button
@@ -108,22 +107,54 @@ const Home = () => {
         </p>
       </div>
 
-      <div className="actions">
-        <button type="button" onClick={() => setShowList(true)} className="btn-line">
-          Rezepte verwalten
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(null);
-            setShowForm(true);
-          }}
-          disabled={source !== "own"}
-          className="btn-line"
+      {showMenu && (
+        <div
+          className="modal-bg menu-bg"
+          onClick={() => setShowMenu(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menü"
         >
-          ＋ Neues Rezept
-        </button>
-      </div>
+          <div className="modal menu" onClick={(event) => event.stopPropagation()}>
+            {(["own", "external"] as RecipeSource[]).map((option) => (
+              <button
+                key={option}
+                type="button"
+                className="menu-item"
+                onClick={() => {
+                  setSource(option);
+                  setShowMenu(false);
+                }}
+              >
+                {SOURCE_LABELS[option]}
+                {source === option && <span className="state">aktiv</span>}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="menu-item"
+              onClick={() => {
+                setShowMenu(false);
+                setShowList(true);
+              }}
+            >
+              Rezepte verwalten
+            </button>
+            <button
+              type="button"
+              className="menu-item"
+              disabled={source !== "own"}
+              onClick={() => {
+                setShowMenu(false);
+                setEditing(null);
+                setShowForm(true);
+              }}
+            >
+              ＋ Neues Rezept
+            </button>
+          </div>
+        </div>
+      )}
 
       {result && (
         <RecipeDetail

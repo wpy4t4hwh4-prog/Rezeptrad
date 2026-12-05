@@ -48,7 +48,114 @@
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 48px;
+  padding: 16px 24px 48px;
+}
+
+/* Top-Bar: Hamburger links, Wortmarke zentriert */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 28px;
+}
+
+.burger {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.burger i {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--line);
+  border-radius: 1px;
+}
+
+.burger:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.brand-top {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Menü-Sheet von oben */
+.menu-bg {
+  align-items: flex-start;
+}
+
+.menu {
+  border-radius: 0 0 24px 24px;
+  padding: 20px 24px 24px;
+  animation: sheet-down 0.4s var(--ease-spring);
+}
+
+@keyframes sheet-down {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 18%, transparent);
+  background: none;
+  padding: 14px 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.menu-item:last-of-type {
+  border-bottom: 0;
+}
+
+.menu-item .state {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.menu-item:disabled {
+  opacity: 0.35;
+}
+
+.menu-item:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 
 /* kleine Meta-Zeile oben links, wie die Datumszeile im Poster */

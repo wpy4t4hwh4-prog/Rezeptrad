@@ -9,14 +9,16 @@ const BASE_R = 146;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
-const WOB_A = [6, -4, 8, -6, 4, -8, 5, -3];
-const WOB_B = [-5, 7, -7, 5, -6, 6, -4, 8];
+const WOB_A = [16, -10, 20, -15, 11, -20, 13, -8];
+const WOB_B = [-12, 15, -18, 12, -14, 17, -9, 19];
 
 function blobPath(cx: number, cy: number, r: number, wob: number[]): string {
   const n = wob.length;
+  const rx = r * 1.04;
+  const ry = r * 0.94;
   const pts: ReadonlyArray<readonly [number, number]> = wob.map((w, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    return [cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a)] as const;
+    return [cx + (rx + w) * Math.cos(a), cy + (ry + w * 0.8) * Math.sin(a)] as const;
   });
   const at = (i: number): readonly [number, number] => pts[((i % n) + n) % n] ?? [cx, cy];
   const f = (v: number) => v.toFixed(2);
@@ -79,7 +81,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
       if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
       if (glowRef.current)
-        glowRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R + 22, wob));
+        glowRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R + 30, wob));
       if (tintRef.current)
         tintRef.current.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
       if (gradRef.current) {
@@ -110,6 +112,11 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <stop offset="92%" stopColor="#fdba74" />
             <stop offset="100%" stopColor="#ef4444" stopOpacity="0.5" />
           </radialGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fb923c" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#fdba74" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#fdba74" stopOpacity="0" />
+          </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
@@ -121,10 +128,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
           <>
             <path
               ref={glowRef}
-              d={blobPath(RADIUS, RADIUS, BASE_R + 22, WOB_A)}
-              fill="url(#discGrad)"
-              opacity={0.65}
-              style={{ filter: "blur(26px)" }}
+              d={blobPath(RADIUS, RADIUS, BASE_R + 30, WOB_A)}
+              fill="url(#glowGrad)"
+              opacity={0.9}
+              style={{ filter: "blur(30px)" }}
             />
             <g ref={tintRef}>
               <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" />
