@@ -171,6 +171,15 @@
   outline-offset: 2px;
 }
 
+.menu-foot {
+  margin: 18px 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* kleine Meta-Zeile oben links, wie die Datumszeile im Poster */
 .meta {
   font-size: 0.78rem;
@@ -713,6 +722,7 @@ function warmColor(p, i) {
 const BLOB_A = blobPath(R, R, BASE_R, WOB_A);
 const BLOB_CLIP = blobPath(R, R, BASE_R - 6, WOB_A);
 const CATEGORIES = ["Hauptgericht","Suppe","Salat","Beilage","Frühstück","Dessert","Snack","Sonstiges"];
+const VERSION = "stand 2026-12-05 · build 2";
 
 const OWN_SEEDS = [
   {title:"Linsendahl",summary:"Cremiges indisches Linsencurry mit aromatischem Tadka aus Ghee, Senfsamen und Kreuzkümmel.",ingredients:["250 g rote Linsen", "750 ml Wasser", "1 TL Kurkumapulver", "Salz", "1 Zwiebel", "2 Knoblauchzehen", "1 Stück Ingwer", "1 Tomate", "2 EL Ghee (oder Öl)", "1 TL Senfsamen", "1 TL Kreuzkümmelsamen", "1 getrocknete Chili", "Curryblätter", "Koriander"],steps:["Linsen gründlich waschen, mit Wasser, Kurkuma und Salz aufkochen, Schaum abschöpfen.", "15–20 Min. bei kleiner Hitze köcheln lassen, bis sie zerfallen; cremig rühren.", "Zwiebel, Knoblauch, Ingwer und Tomate fein würfeln und in Ghee goldgelb anbraten, unter die Linsen mischen.", "Für das Tadka Ghee erhitzen, Senfsamen und Kreuzkümmel rösten, bis die Samen springen, Chili und Curryblätter zugeben.", "Heißes Tadka über das Dal gießen, mit Koriander und Reis servieren."],category:"Hauptgericht",emoji:"🍛"},
@@ -987,7 +997,8 @@ function delRecipe(id) {
 
 function showMenu() {
   modal(`<button class="menu-item" onclick="closeModal();showList()">Rezepte verwalten</button>
-    <button class="menu-item" ${source!=="own"?"disabled":""} onclick="closeModal();showForm(null)">＋ Neues Rezept</button>`);
+    <button class="menu-item" ${source!=="own"?"disabled":""} onclick="closeModal();showForm(null)">＋ Neues Rezept</button>
+    <p class="menu-foot">speiserad · ${VERSION}</p>`);
   document.querySelector(".modal").classList.add("menu");
   document.querySelector(".modal-bg").classList.add("menu-bg");
 }
