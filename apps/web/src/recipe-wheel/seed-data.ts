@@ -15,7 +15,7 @@ const SEEDS: SeedData[] = [
     summary: "Zart geröstete Auberginenhälften mit cremigem Tahini-Joghurt und süß-saurer Granatapfel-Note.",
     ingredients: ["Auberginen", "griechischer Joghurt", "Tahini", "Granatapfel", "Knoblauch", "Zitrone"],
     steps: ["Auberginen halbieren, salzen, 30 Min. ziehen lassen.", "Mit Olivenöl bei 200 °C rösten, bis sie innen weich sind.", "Joghurt mit Tahini, Knoblauch und Zitronensaft verrühren.", "Auberginen mit Sauce und Granatapfelkernen servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -23,7 +23,7 @@ const SEEDS: SeedData[] = [
     summary: "Karamellisierter Blumenkohl mit scharfer Harissa und frischer Minze.",
     ingredients: ["Blumenkohl", "Harissa", "Olivenöl", "Honig", "Minze", "Joghurt"],
     steps: ["Blumenkohl in Röschen teilen, mit Harissa und Öl vermengen.", "30 Min. bei 200 °C rösten, bis die Ränder dunkel sind.", "Mit Honig beträufeln, mit Minze und Joghurt servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🥦",
   },
   {
@@ -31,7 +31,7 @@ const SEEDS: SeedData[] = [
     summary: "Süße Ofenkarotten mit orientalischem Za'atar und salzigem Feta.",
     ingredients: ["Karotten", "Za'atar", "Feta", "Olivenöl", "Honig", "Petersilie"],
     steps: ["Karotten längs halbieren, mit Öl, Honig und Za'atar mischen.", "25 Min. bei 200 °C rösten.", "Mit zerbröseltem Feta und Petersilie bestreuen.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🥕",
   },
   {
@@ -39,7 +39,7 @@ const SEEDS: SeedData[] = [
     summary: "Würzige Kichererbsen mit Spinat, Tomate und weich pochiertem Ei.",
     ingredients: ["Kichererbsen (Dose)", "Blattspinat", "Tomaten", "Eier", "Zwiebel", "Kreuzkümmel", "Paprika"],
     steps: ["Zwiebel würfeln, Tomaten und Gewürze anschwitzen.", "Kichererbsen und Spinat zugeben, 10 Min. schmoren.", "Eier in Mulden pochieren, mit Brot servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍳",
   },
   {
@@ -47,7 +47,7 @@ const SEEDS: SeedData[] = [
     summary: "Rauchiger Freekeh mit viel Kräutern, Pistazien und Zitronendressing.",
     ingredients: ["Freekeh", "Minze", "Petersilie", "Pistazien", "Zitrone", "Olivenöl", "Gurke"],
     steps: ["Freekeh kochen und abkühlen lassen.", "Kräuter grob hacken, Gurke würfeln.", "Alles mit Zitronensaft und Olivenöl vermengen.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🌾",
   },
   {
@@ -55,7 +55,7 @@ const SEEDS: SeedData[] = [
     summary: "Blattsalat mit gerösteten Fladenbrot-Stücken und säuerlichem Sumach.",
     ingredients: ["Blattsalat", "Fladenbrot", "Tomaten", "Gurke", "Sumach", "Minze", "Olivenöl"],
     steps: ["Fladenbrot rösten und in Stücke brechen.", "Gemüse und Kräuter kleinschneiden.", "Mit Sumach, Öl und Zitronensaft marinieren, Brot darüberstreuen.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🥗",
   },
   {
@@ -63,7 +63,7 @@ const SEEDS: SeedData[] = [
     summary: "Gegrillter Halloumi auf süßer Wassermelone mit Minze und Balsamico.",
     ingredients: ["Halloumi", "Wassermelone", "Minze", "Balsamico-Creme", "Olivenöl", "schwarzer Pfeffer"],
     steps: ["Halloumi in Scheiben schneiden und goldbraun braten.", "Wassermelone in Dreiecke schneiden, mit Minze garnieren.", "Halloumi darauflegen, mit Balsamico und Pfeffer beträufeln.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍉",
   },
   {
@@ -71,7 +71,7 @@ const SEEDS: SeedData[] = [
     summary: "Weiche Ofen-Süßkartoffeln mit nussigem Tahini und Za'atar.",
     ingredients: ["Süßkartoffeln", "Tahini", "Za'atar", "Zitrone", "Knoblauch", "Koriander"],
     steps: ["Süßkartoffeln bei 200 °C weich backen.", "Tahini mit Zitrone, Knoblauch und Wasser cremig rühren.", "Kartoffeln aufschneiden, Sauce und Za'atar darüber, Koriander streuen.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍠",
   },
   {
@@ -79,7 +79,7 @@ const SEEDS: SeedData[] = [
     summary: "Cremiges Dal mit Kokosmilch, Curryblättern und Tomate.",
     ingredients: ["Rote Linsen", "Kokosmilch", "Tomaten", "Zwiebel", "Curryblätter", "Kurkuma", "Ingwer"],
     steps: ["Zwiebel, Ingwer und Gewürze anschwitzen, Tomaten zugeben.", "Linsen und Kokosmilch dazu, 25 Min. köcheln lassen.", "Mit Curryblättern in Öl anbraten, über das Dal geben.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍛",
   },
   {
@@ -87,7 +87,7 @@ const SEEDS: SeedData[] = [
     summary: "Frischer Bulgur-Salat, bei dem die Petersilie die Hauptrolle spielt.",
     ingredients: ["Bulgur", "Petersilie", "Minze", "Tomaten", "Frühlingszwiebel", "Zitrone", "Olivenöl"],
     steps: ["Bulgur mit heißem Wasser übergießen, quellen lassen.", "Petersilie und Minze fein hacken, Gemüse würfeln.", "Alles mit Zitronensaft und reichlich Olivenöl vermengen.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🥬",
   },
   {
@@ -95,7 +95,7 @@ const SEEDS: SeedData[] = [
     summary: "Geschmorte Paprika mit säuerlichen Kapern und gebräuntem Knoblauch.",
     ingredients: ["Paprika", "Kapern", "Knoblauch", "Olivenöl", "Sherryessig", "Petersilie"],
     steps: ["Paprika im Ofen oder auf dem Grill rösten, häuten.", "Knoblauch in Öl goldbraun braten, Kapern zugeben.", "Paprika mit Marinade und Petersilie mischen, ziehen lassen.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🌶️",
   },
   {
@@ -103,7 +103,7 @@ const SEEDS: SeedData[] = [
     summary: "Syrischer Paprika-Walnuss-Dip mit Granatapfelsirup und Kreuzkümmel.",
     ingredients: ["Geröstete Paprika", "Walnüsse", "Granatapfelsirup", "Kreuzkümmel", "Semmelbrösel"],
     steps: ["Paprika rösten, häuten, mit Nüssen und Sirup pürieren.", "Mit Kreuzkümmel und Bröseln abschmecken.", "Mit Olivenöl und Fladenbrot servieren.."],
-    category: "Snack",
+    category: "Vorspeise",
     emoji: "🌶️",
   },
   {
@@ -111,7 +111,7 @@ const SEEDS: SeedData[] = [
     summary: "Knusprige Filo-Rollen mit Spinat, Feta und Dill.",
     ingredients: ["Filo-Teig", "Spinat", "Feta", "Dill", "Zwiebel", "Butter", "Sesam"],
     steps: ["Spinat mit Zwiebel dünsten, mit Feta und Dill mischen.", "Filo buttern, füllen, aufrollen.", "Bei 180 °C goldbraun backen, mit Sesam bestreuen.."],
-    category: "Snack",
+    category: "Vorspeise",
     emoji: "🧀",
   },
   {
@@ -119,7 +119,7 @@ const SEEDS: SeedData[] = [
     summary: "Karamellisierter Fenchel mit Orangensaft, schwarzen Oliven und Thymian.",
     ingredients: ["Fenchel", "Orange", "schwarze Oliven", "Thymian", "Olivenöl"],
     steps: ["Fenchel vierteln, mit Öl und Orangensaft in einer Form schichten.", "40 Min. bei 180 °C schmoren.", "Oliven und Thymian zugeben, warm servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🍊",
   },
   {
@@ -127,7 +127,7 @@ const SEEDS: SeedData[] = [
     summary: "Pastinake, Möhre und Rote Bete, karamellisiert mit Honig und Thymian.",
     ingredients: ["Pastinake", "Möhre", "Rote Bete", "Honig", "Thymian", "Olivenöl", "Balsamico"],
     steps: ["Gemüse in Stücke schneiden, mit Öl, Honig und Thymian mischen.", "35 Min. bei 200 °C rösten.", "Mit Balsamico beträufeln, mit Feta oder Joghurt servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥕",
   },
   {
@@ -135,7 +135,7 @@ const SEEDS: SeedData[] = [
     summary: "Goldener Couscous mit Ofen-Gemüse und frischem Minzjoghurt.",
     ingredients: ["Couscous", "Zucchini", "Aubergine", "Joghurt", "Minze", "Zitrone", "Pinienkerne"],
     steps: ["Gemüse rösten, Couscous mit heißer Brühe quellen lassen.", "Joghurt mit Minze und Zitrone verrühren.", "Couscous mit Gemüse mischen, Joghurt und Kerne darauf.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🍚",
   },
   {
@@ -143,7 +143,7 @@ const SEEDS: SeedData[] = [
     summary: "Würzige Ofen-Falafel mit Sesam-Tahini-Sauce und Salat.",
     ingredients: ["Kichererbsen", "Petersilie", "Koriander", "Kreuzkümmel", "Sesam", "Tahini", "Zitrone"],
     steps: ["Kichererbsen pürieren, mit Kräutern und Gewürzen mischen, Bällchen formen.", "20 Min. bei 200 °C backen.", "Mit Tahini-Zitronen-Sauce und Salat servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🌯",
   },
   {
@@ -151,7 +151,7 @@ const SEEDS: SeedData[] = [
     summary: "Tomaten-Paprika-Sauce mit Spinat, pochierten Eiern und Feta.",
     ingredients: ["Tomaten", "Paprika", "Spinat", "Eier", "Feta", "Zwiebel", "Kreuzkümmel", "Paprika edelsüß"],
     steps: ["Zwiebel und Paprika anschwitzen, Tomaten und Gewürze köcheln lassen.", "Spinat zugeben, Eier in Mulden pochieren.", "Mit Feta bestreuen, mit Brot servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍳",
   },
   {
@@ -159,7 +159,7 @@ const SEEDS: SeedData[] = [
     summary: "Gefüllte Auberginenrollen in Tomatensauce mit Mozzarella überbacken.",
     ingredients: ["Auberginen", "Tomatensauce", "Mozzarella", "Basilikum", "Knoblauch", "Olivenöl"],
     steps: ["Auberginen längs schneiden, salzen, braten.", "Mit Tomatensauce und Mozzarella füllen, rollen.", "Im Ofen überbacken, mit Basilikum servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -167,7 +167,7 @@ const SEEDS: SeedData[] = [
     summary: "Knusprige, würzige Kichererbsen als Snack aus dem Ofen.",
     ingredients: ["Kichererbsen (Dose)", "Paprika edelsüß", "Kreuzkümmel", "Olivenöl", "Salz"],
     steps: ["Kichererbsen abtropfen, mit Gewürzen und Öl mischen.", "25 Min. bei 200 °C rösten, bis sie knusprig sind.", "Abkühlen lassen, als Snack oder Topping verwenden.."],
-    category: "Snack",
+    category: "Vorspeise",
     emoji: "🫘",
   },
   {
@@ -175,7 +175,7 @@ const SEEDS: SeedData[] = [
     summary: "Sizilianischer Auberginen-Salat mit Tomate, Sellerie, Rosinen und Pinienkernen.",
     ingredients: ["Auberginen", "Sellerie", "Tomaten", "Rosinen", "Pinienkerne", "Essig", "Zucker"],
     steps: ["Auberginen würfeln und goldbraun braten.", "Sellerie und Tomaten dazugeben, mit Essig und Zucker einkochen.", "Rosinen und Pinienkerne unterheben, kalt servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -183,7 +183,7 @@ const SEEDS: SeedData[] = [
     summary: "Herzhafter Salat aus Beluga-Linsen, Roter Bete und scharfem Meerrettich.",
     ingredients: ["Beluga-Linsen", "Rote Bete", "Meerrettich", "Petersilie", "Dijon-Senf", "Olivenöl"],
     steps: ["Linsen kochen, Rote Bete rösten und würfeln.", "Senf, Öl und Essig zu einem Dressing rühren.", "Linsen, Bete und Dressing mischen, Meerrettich darüberreiben.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🫘",
   },
   {
@@ -191,7 +191,7 @@ const SEEDS: SeedData[] = [
     summary: "Paprikaschoten mit Kräuterreis, Pinienkernen und Tomatensauce.",
     ingredients: ["Paprika", "Reis", "Pinienkerne", "Tomaten", "Minze", "Zimt", "Olivenöl"],
     steps: ["Reis mit Kräutern, Zimt und Pinienkernen füllen.", "Paprika damit füllen, in Tomatensauce stellen.", "40 Min. schmoren, bis die Paprika weich ist.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🌶️",
   },
   {
@@ -199,7 +199,7 @@ const SEEDS: SeedData[] = [
     summary: "Türkische Joghurt-Suppe mit Kichererbsen, Minze und Paprikabutter.",
     ingredients: ["Joghurt", "Kichererbsen", "Mehl", "Ei", "Brühe", "Minze", "Paprikapulver", "Butter"],
     steps: ["Joghurt mit Mehl und Ei glatt rühren, Brühe langsam zugeben.", "Kichererbsen zugeben, köcheln lassen.", "Mit Minz-Butter und Paprika servieren.."],
-    category: "Suppe",
+    category: "Hauptspeise",
     emoji: "🥣",
   },
   {
@@ -207,7 +207,7 @@ const SEEDS: SeedData[] = [
     summary: "Knusprige Teigrollen mit Lauch, Feta und Dill.",
     ingredients: ["Filo-Teig", "Lauch", "Feta", "Dill", "Butter", "Sesam"],
     steps: ["Lauch in Ringe schneiden, dünsten, mit Feta und Dill mischen.", "Filo buttern, füllen, aufrollen.", "Bei 180 °C goldbraun backen.."],
-    category: "Snack",
+    category: "Vorspeise",
     emoji: "🥟",
   },
   {
@@ -215,7 +215,7 @@ const SEEDS: SeedData[] = [
     summary: "Gerösteter Blumenkohl mit säuerlichen Kapern, Zitrone und Petersilie.",
     ingredients: ["Blumenkohl", "Kapern", "Zitrone", "Petersilie", "Olivenöl", "Chili"],
     steps: ["Blumenkohl rösten, bis er Farbe nimmt.", "Kapern, Chili, Zitronensaft und Öl zugeben.", "Mit Petersilie bestreuen und servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🥦",
   },
   {
@@ -223,7 +223,7 @@ const SEEDS: SeedData[] = [
     summary: "Würziger Pilaw mit Kichererbsen, Zimt, Dill und gerösteten Mandeln.",
     ingredients: ["Bulgur", "Kichererbsen", "Mandeln", "Zwiebel", "Zimt", "Dill", "Brühe"],
     steps: ["Zwiebel anschwitzen, Bulgur und Kichererbsen zugeben.", "Mit Brühe und Zimt köcheln lassen.", "Mit Dill und gerösteten Mandeln servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍚",
   },
   {
@@ -231,7 +231,7 @@ const SEEDS: SeedData[] = [
     summary: "Süß-würzige Tajine mit Kichererbsen, getrockneten Aprikosen und Mandeln.",
     ingredients: ["Kichererbsen", "Kürbis", "Aprikosen", "Mandeln", "Zwiebel", "Zimt", "Safran", "Brühe"],
     steps: ["Gemüse und Zwiebel anschwitzen, Gewürze zugeben.", "Kichererbsen, Aprikosen und Brühe dazu, 40 Min. schmoren.", "Mit Mandeln und Couscous servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍲",
   },
   {
@@ -239,7 +239,7 @@ const SEEDS: SeedData[] = [
     summary: "Knusprige Quiche mit Spinat, Feta, Dill und Filoteig.",
     ingredients: ["Filo-Teig", "Spinat", "Feta", "Eier", "Sahne", "Dill", "Muskat"],
     steps: ["Spinat dünsten, mit Feta, Ei-Sahne-Mischung und Dill mischen.", "Filo buttern, in Form legen, Füllung hineingeben.", "Bei 180 °C goldbraun backen.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥧",
   },
   {
@@ -247,7 +247,7 @@ const SEEDS: SeedData[] = [
     summary: "Geröstete Rote Bete mit cremigem Ziegenkäse, Walnüssen und Thymian.",
     ingredients: ["Rote Bete", "Ziegenkäse", "Walnüsse", "Thymian", "Honig", "Balsamico"],
     steps: ["Rote Bete rösten, schälen, in Scheiben schneiden.", "Mit Honig-Balsamico-Dressing marinieren.", "Mit Ziegenkäse, Walnüssen und Thymian anrichten.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🍠",
   },
   {
@@ -255,7 +255,7 @@ const SEEDS: SeedData[] = [
     summary: "Glasige Miso-Aubergine mit Sesam und Frühlingszwiebel.",
     ingredients: ["Auberginen", "weiße Miso-Paste", "Mirin", "Sojasauce", "Sesam", "Frühlingszwiebel"],
     steps: ["Miso mit Mirin und Sojasauce verrühren.", "Auberginen damit bestreichen, bei 200 °C backen.", "Mit Sesam und Frühlingszwiebel bestreuen.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -263,7 +263,7 @@ const SEEDS: SeedData[] = [
     summary: "Cremiges Curry mit Kichererbsen, Spinat, Tomate und Kokosmilch.",
     ingredients: ["Kichererbsen", "Kokosmilch", "Tomaten", "Spinat", "Zwiebel", "Garam Masala", "Ingwer"],
     steps: ["Zwiebel und Ingwer anschwitzen, Gewürze und Tomaten zugeben.", "Kichererbsen und Kokosmilch dazu, köcheln lassen.", "Spinat zuletzt unterheben, mit Reis servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍛",
   },
   {
@@ -271,7 +271,7 @@ const SEEDS: SeedData[] = [
     summary: "Zucchini-Hälften mit Bulgur, Tomate, Minze und Pinienkernen gefüllt.",
     ingredients: ["Zucchini", "Bulgur", "Tomaten", "Minze", "Pinienkerne", "Zimt", "Olivenöl"],
     steps: ["Zucchini aushöhlen, Fruchtfleisch mit Bulgur und Gewürzen füllen.", "Gefüllte Hälften in Tomatensauce schmoren.", "Mit Minze und Pinienkernen servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥒",
   },
   {
@@ -279,7 +279,7 @@ const SEEDS: SeedData[] = [
     summary: "Orientalischer Reis-Salat mit Granatapfelkernen, Minze und Pistazien.",
     ingredients: ["Reis", "Granatapfel", "Minze", "Petersilie", "Pistazien", "Zitrone", "Olivenöl"],
     steps: ["Reis kochen und abkühlen lassen.", "Kräuter hacken, mit Reis und Kernen mischen.", "Mit Zitronen-Olivenöl-Dressing marinieren.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🍚",
   },
   {
@@ -295,7 +295,7 @@ const SEEDS: SeedData[] = [
     summary: "Grüne Variante mit Spinat, Kräutern, Erbsen und pochiertem Ei.",
     ingredients: ["Spinat", "Erbsen", "Eier", "Frühlingszwiebel", "Dill", "Kreuzkümmel", "Feta"],
     steps: ["Spinat und Erbsen mit Zwiebel und Gewürzen schmoren.", "Eier pochieren, mit Feta und Kräutern servieren.", "Mit Brot servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍳",
   },
   {
@@ -303,7 +303,7 @@ const SEEDS: SeedData[] = [
     summary: "Buntes Blechgemüse mit gebratenem Halloumi und süßem Sirup.",
     ingredients: ["Zucchini", "Paprika", "Aubergine", "Halloumi", "Granatapfelsirup", "Thymian"],
     steps: ["Gemüse rösten, Halloumi separat braten.", "Mit Granatapfelsirup beträufeln, mit Thymian servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥘",
   },
   {
@@ -311,7 +311,7 @@ const SEEDS: SeedData[] = [
     summary: "Französischer Stil: Puy-Linsen mit scharfem Senf-Dressing und Schalotten.",
     ingredients: ["Puy-Linsen", "Schalotten", "Dijon-Senf", "Rotweinessig", "Olivenöl", "Petersilie"],
     steps: ["Linsen kochen, Schalotten fein würfeln.", "Senf, Essig und Öl zu einem Dressing schlagen.", "Linsen warm mit Dressing und Petersilie mischen.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🫘",
   },
   {
@@ -319,7 +319,7 @@ const SEEDS: SeedData[] = [
     summary: "Rauchiges Auberginenpüree mit Tahini, Zitrone und Granatapfelkernen.",
     ingredients: ["Auberginen", "Tahini", "Zitrone", "Knoblauch", "Granatapfel", "Olivenöl"],
     steps: ["Auberginen rösten, Fruchtfleisch auskratzen.", "Mit Tahini, Zitrone und Knoblauch pürieren.", "Mit Granatapfel und Olivenöl servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -327,7 +327,7 @@ const SEEDS: SeedData[] = [
     summary: "Süß-würziger Couscous mit Datteln, Kichererbsen und Zimt.",
     ingredients: ["Couscous", "Datteln", "Kichererbsen", "Zimt", "Zwiebel", "Koriander", "Mandeln"],
     steps: ["Couscous quellen lassen, Kichererbsen rösten.", "Datteln entkernen, alles mit Zimt und Kräutern mischen.", "Mit Mandeln und Koriander servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍚",
   },
   {
@@ -335,7 +335,7 @@ const SEEDS: SeedData[] = [
     summary: "Auberginenhälften mit Kichererbsen-Tomaten-Füllung und Tahini.",
     ingredients: ["Auberginen", "Kichererbsen", "Tomaten", "Tahini", "Zitrone", "Petersilie"],
     steps: ["Auberginen rösten, aushöhlen.", "Fruchtfleisch mit Kichererbsen und Tomate füllen, zurück in die Schalen.", "Mit Tahini-Sauce und Petersilie servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -343,7 +343,7 @@ const SEEDS: SeedData[] = [
     summary: "Klassische Kombination aus Spinat, Kichererbsen, Zitrone und Tahini.",
     ingredients: ["Blattspinat", "Kichererbsen", "Tahini", "Zitrone", "Knoblauch", "Kreuzkümmel"],
     steps: ["Spinat zusammenfallen lassen, Kichererbsen zugeben.", "Mit Zitronensaft und Tahini cremig rühren.", "Mit Reis oder Brot servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🟢",
   },
   {
@@ -351,7 +351,7 @@ const SEEDS: SeedData[] = [
     summary: "Warme mediterrane Variante mit Senf, Kapern und viel Petersilie.",
     ingredients: ["Kartoffeln", "Kapern", "Senf", "Zwiebel", "Petersilie", "Olivenöl", "Brühe"],
     steps: ["Kartoffeln kochen, in Scheiben schneiden.", "Noch warm mit Senf, Kapern und Öl marinieren.", "Mit Petersilie bestreuen.."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🥔",
   },
   {
@@ -359,7 +359,7 @@ const SEEDS: SeedData[] = [
     summary: "Goldener Safran-Couscous mit getrockneten Tomaten und Kichererbsen.",
     ingredients: ["Couscous", "Safran", "getrocknete Tomaten", "Kichererbsen", "Zitrone", "Minze"],
     steps: ["Safran in heißer Brühe einweichen, über Couscous gießen.", "Tomaten und Kichererbsen unterheben, quellen lassen.", "Mit Zitrone und Minze abschmecken.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍅",
   },
   {
@@ -367,7 +367,7 @@ const SEEDS: SeedData[] = [
     summary: "Tomaten-Paprika-Sauce mit pochierten Eiern und zerbröseltem Feta.",
     ingredients: ["Tomaten", "Paprika", "Eier", "Feta", "Zwiebel", "Knoblauch", "Kreuzkümmel", "Paprika"],
     steps: ["Zwiebel, Knoblauch und Paprika anschwitzen, Tomaten köcheln.", "Eier pochieren, mit Feta bestreuen.", "Mit Brot servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍳",
   },
   {
@@ -375,7 +375,7 @@ const SEEDS: SeedData[] = [
     summary: "Weiche Ofen-Tomaten mit Knoblauch, Thymian und geschmolzenem Mozzarella.",
     ingredients: ["Tomaten", "Mozzarella", "Knoblauch", "Thymian", "Olivenöl", "Balsamico"],
     steps: ["Tomaten mit Öl, Knoblauch und Thymian in eine Form legen.", "20 Min. bei 200 °C backen.", "Mozzarella darauf, kurz überbacken, mit Basilikum servieren.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍅",
   },
   {
@@ -383,7 +383,7 @@ const SEEDS: SeedData[] = [
     summary: "Im Ofen gerösteter Brokkoli mit scharfer Chili-Knoblauch-Note.",
     ingredients: ["Brokkoli", "Chili", "Knoblauch", "Zitrone", "Olivenöl", "Parmesan"],
     steps: ["Brokkoli mit Öl, Chili und Knoblauch mischen.", "20 Min. bei 220 °C rösten.", "Mit Zitronensaft und Parmesan servieren.."],
-    category: "Beilage",
+    category: "Hauptspeise",
     emoji: "🥦",
   },
   {
@@ -391,7 +391,7 @@ const SEEDS: SeedData[] = [
     summary: "Cremiges Risotto mit gemischten Pilzen, Thymian und Parmesan.",
     ingredients: ["Risottoreis", "Champignons", "Shiitake", "Zwiebel", "Weißwein", "Parmesan", "Thymian"],
     steps: ["Zwiebel anschwitzen, Reis und Pilze zugeben.", "Mit Wein ablöschen, nach und nach Brühe zugeben.", "Mit Parmesan und Thymian fertigstellen.."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍄",
   },
   {
@@ -399,7 +399,7 @@ const SEEDS: SeedData[] = [
     summary: "Ofen-Feigen mit Ziegenkäse, Honig und Thymian.",
     ingredients: ["Frische Feigen", "Ziegenkäse", "Honig", "Thymian", "Walnüsse"],
     steps: ["Feigen kreuzweise einschneiden, mit Käse füllen.", "10 Min. bei 180 °C backen.", "Mit Honig beträufeln, mit Walnüssen servieren.."],
-    category: "Dessert",
+    category: "Nachspeise",
     emoji: "🍯",
   },
   {
@@ -407,7 +407,7 @@ const SEEDS: SeedData[] = [
     summary: "Marokkanischer Orangen-Salat mit Zimt, Datteln und Pistazien.",
     ingredients: ["Orangen", "Datteln", "Pistazien", "Zimt", "Orangenblütenwasser", "Minze"],
     steps: ["Orangen filetieren, Datteln entsteinen und schneiden.", "Mit Zimt und Orangenblütenwasser marinieren.", "Mit Pistazien und Minze servieren.."],
-    category: "Dessert",
+    category: "Nachspeise",
     emoji: "🍊",
   },
 ];
@@ -418,7 +418,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Cremiges indisches Linsencurry mit aromatischem Tadka aus Ghee, Senfsamen und Kreuzkümmel.",
     ingredients: ["250 g rote Linsen", "750 ml Wasser", "1 TL Kurkumapulver", "Salz", "1 Zwiebel", "2 Knoblauchzehen", "1 Stück Ingwer", "1 Tomate", "2 EL Ghee (oder Öl)", "1 TL Senfsamen", "1 TL Kreuzkümmelsamen", "1 getrocknete Chili", "Curryblätter", "Koriander"],
     steps: ["Linsen gründlich waschen, mit Wasser, Kurkuma und Salz aufkochen, Schaum abschöpfen.", "15–20 Min. bei kleiner Hitze köcheln lassen, bis sie zerfallen; cremig rühren.", "Zwiebel, Knoblauch, Ingwer und Tomate fein würfeln und in Ghee goldgelb anbraten, unter die Linsen mischen.", "Für das Tadka Ghee erhitzen, Senfsamen und Kreuzkümmel rösten, bis die Samen springen, Chili und Curryblätter zugeben.", "Heißes Tadka über das Dal gießen, mit Koriander und Reis servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍛",
   },
   {
@@ -434,7 +434,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Knuspriger elsässischer Flammkuchen mit Crème fraîche und Zwiebeln – der Teig kommt ganz ohne Hefe aus.",
     ingredients: ["300 g Mehl", "150 ml Wasser", "3 EL Olivenöl", "1 TL Salz", "200 g Crème fraîche (oder Schmand)", "2 rote Zwiebeln", "Muskat", "Salz, Pfeffer", "Schnittlauch"],
     steps: ["Mehl, Wasser, Öl und Salz zu einem glatten Teig kneten, abgedeckt 30 Min. ruhen lassen.", "Ofen auf 250 °C Ober-/Unterhitze vorheizen, idealerweise Pizzastein mit vorheizen.", "Teig sehr dünn ausrollen und auf Backpapier legen.", "Crème fraîche dünn streichen, mit Salz, Pfeffer und Muskat würzen, Zwiebelringe darauf verteilen.", "10–12 Min. backen, bis der Rand dunkel und knusprig ist, mit Schnittlauch bestreuen."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🧑‍🍳",
   },
   {
@@ -442,7 +442,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Selbstgemachte Pizza mit luftigem Hefeteig, Tomatensauce und geschmolzenem Mozzarella.",
     ingredients: ["300 g Mehl (Tipo 00)", "180 ml lauwarmes Wasser", "1 TL Trockenhefe", "1 TL Zucker", "1 TL Salz", "2 EL Olivenöl", "150 g passierte Tomaten", "1 Kugel Mozzarella", "Knoblauch, Oregano", "Basilikum", "Salz, Pfeffer"],
     steps: ["Hefe und Zucker im lauwarmen Wasser auflösen, 10 Min. stehen lassen.", "Mehl und Salz zugeben, mit Öl zu einem glatten Teig kneten, zugedeckt 1 Std. gehen lassen.", "Teig dünn ausrollen, mit Tomatensauce (Tomaten, Knoblauch, Oregano, Salz, Pfeffer) bestreichen.", "Mozzarella darauf verteilen, bei 250 °C Ober-/Unterhitze (Pizzastein) 8–10 Min. backen.", "Mit frischem Basilikum servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍕",
   },
   {
@@ -450,7 +450,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Knusprig panierte Auberginenscheiben als Patty im Burger-Bun mit Sauce und Salat.",
     ingredients: ["1 große Aubergine", "Salz", "3 EL Mehl", "1 Ei", "100 g Panko (oder Semmelbrösel)", "Öl zum Braten", "Burger-Buns", "Tomaten", "Rucola oder Blattsalat", "Sauce (z. B. Joghurt-Kräuter oder Sriracha-Mayo)", "Käse (optional)"],
     steps: ["Aubergine in 1 cm dicke Scheiben schneiden, salzen, 20 Min. ziehen lassen und trocken tupfen.", "Scheiben panieren: erst in Mehl wenden, dann in verquirltem Ei, zuletzt in Panko fest drücken.", "In reichlich Öl von beiden Seiten goldbraun und knusprig braten.", "Buns rösten, mit Sauce bestreichen, mit Salat, Tomate und der Auberginen-Patty belegen.", "Optional mit Käsescheibe toppen und sofort servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍔",
   },
   {
@@ -458,7 +458,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Cremige Tom Kha Gai mit Kokosmilch, Galgant, Zitronengras und Kaffirlimettenblättern.",
     ingredients: ["400 ml Kokosmilch", "400 ml Hühnerbrühe", "300 g Hähnchenbrust", "2 Stangen Zitronengras", "1 Stück Galgant (ca. 5 cm)", "5 Kaffirlimettenblätter", "1 rote Chilischote", "200 g Champignons", "2 Tomaten", "3 EL Fischsauce", "2 EL Limettensaft", "Thai-Basilikum", "Frühlingszwiebeln"],
     steps: ["Zitronengras platt klopfen und in 3 cm Stücke schneiden, Galgant in dünne Scheiben schneiden, Kaffirblätter falten und die Rippe entfernen.", "Brühe mit Galgant, Zitronengras, Kaffirlimettenblättern und Chili aufkochen, 10 Min. ziehen lassen.", "Hähnchen in Streifen schneiden, mit Champignons und Tomaten 5–7 Min. gar köcheln.", "Kokosmilch zugeben und nur erwärmen, nicht mehr sprudelnd kochen.", "Mit Fischsauce und Limettensaft abschmecken, mit Thai-Basilikum und Frühlingszwiebeln servieren."],
-    category: "Suppe",
+    category: "Hauptspeise",
     emoji: "🥥",
   },
   {
@@ -466,7 +466,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Luftige österreichische Topfennockerl in karamellisierten Butterbröseln – süß oder pikant.",
     ingredients: ["500 g Topfen (mager)", "2 Eier", "6 EL Mehl", "6 EL Grieß", "1 Prise Salz", "80 g Butter", "100 g Semmelbrösel", "3 EL Zucker", "Zimt", "Vanillezucker"],
     steps: ["Topfen, Eier, Mehl, Grieß und Salz zu einem glatten Teig verrühren, 20 Min. ruhen lassen.", "Großen Topf mit leicht gesalzenem Wasser zum Sieden bringen.", "Mit zwei Esslöffeln Nockerl abstechen und ins siedende Wasser gleiten lassen.", "Bei kleiner Hitze ziehen lassen, bis sie oben schwimmen, dann noch 3 Min. ziehen lassen.", "Butter schmelzen, Brösel und Zucker goldbraun rösten, Nockerl darin wenden, mit Zimt servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥟",
   },
   {
@@ -474,7 +474,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Geschichtete Parmigiana di melanzane mit Tomatensauce, Mozzarella und Parmesan aus dem Ofen.",
     ingredients: ["2 große Auberginen", "Salz", "Mehl zum Wenden", "Olivenöl zum Braten", "500 g Passata (passierte Tomaten)", "2 Kugeln Mozzarella", "100 g Parmesan", "Knoblauch, Basilikum, Oregano", "Salz, Pfeffer"],
     steps: ["Auberginen in 0,5–1 cm dicke Scheiben schneiden, salzen, 30 Min. ziehen lassen und trocken tupfen.", "Scheiben leicht mehlieren und in Olivenöl von beiden Seiten goldbraun braten.", "Passata mit Knoblauch, Basilikum, Oregano, Salz und Pfeffer erwärmen.", "In einer Form schichten: Sauce, Auberginen, Mozzarella, Parmesan – mindestens zwei Lagen.", "Bei 180–200 °C ca. 30 Min. backen, 10 Min. ruhen lassen, dann servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍆",
   },
   {
@@ -482,7 +482,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Frischer Sommersalat mit jungem Blattspinat, süßen Erdbeeren, Feta und gerösteten Nüssen.",
     ingredients: ["200 g junger Blattspinat", "250 g Erdbeeren", "150 g Feta", "50 g Walnüsse oder Pinienkerne", "3 EL Olivenöl", "1 EL Balsamico", "1 TL Honig", "1 TL Dijon-Senf", "Salz, Pfeffer"],
     steps: ["Spinat waschen und trocken schleudern, Erdbeeren putzen und in Scheiben schneiden.", "Nüsse in einer Pfanne ohne Fett rösten und grob hacken.", "Dressing aus Olivenöl, Balsamico, Honig, Senf, Salz und Pfeffer verrühren.", "Spinat mit Erdbeeren und Dressing marinieren, Feta darüber bröseln.", "Mit den gerösteten Nüssen bestreuen und servieren."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🥗",
   },
   {
@@ -490,7 +490,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Schnelle Thunfisch-Pasta mit cremiger Crème-fraîche-Sauce, Zitrone und Kapern.",
     ingredients: ["1 Dose Thunfisch im eigenen Saft (150 g)", "200 g Crème fraîche", "1 Zwiebel", "1 Knoblauchzehe", "250 g Pasta (z. B. Penne)", "Zitronensaft", "Kapern", "Petersilie", "Olivenöl", "Salz, Pfeffer"],
     steps: ["Pasta in Salzwasser bissfest kochen.", "Zwiebel und Knoblauch in Olivenöl anschwitzen, Thunfisch abtropfen lassen und kurz mitbraten.", "Crème fraîche und etwas Nudelwasser zugeben, cremig einkochen lassen.", "Mit Zitronensaft, Kapern, Salz und Pfeffer abschmecken.", "Mit der Pasta vermengen und mit Petersilie bestreuen."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🐟",
   },
   {
@@ -498,7 +498,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Cremiges Risotto mit sonnengereiften Tomaten, Weißwein und Parmesan.",
     ingredients: ["300 g Risottoreis (Arborio)", "400 g reife Tomaten (oder 1 Dose stückige)", "1 Zwiebel", "2 Knoblauchzehen", "100 ml Weißwein", "1 l Gemüsebrühe (warm)", "50 g Parmesan", "2 EL Butter", "Olivenöl", "Basilikum", "Salz, Pfeffer"],
     steps: ["Tomaten häuten, entkernen und würfeln (Dose: abtropfen lassen).", "Zwiebel und Knoblauch in Butter und Öl anschwitzen, Reis zugeben und glasig dünsten.", "Mit Weißwein ablöschen, dann nach und nach warme Brühe zugeben, dabei ständig rühren.", "Tomaten nach 10 Min. zugeben, insgesamt 18–20 Min. köcheln, bis der Reis bissfest und cremig ist.", "Vom Herd nehmen, restliche Butter und Parmesan unterziehen (Mantecatura), mit Basilikum servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍅",
   },
   {
@@ -506,7 +506,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Goldbraun gebratener Halloumi im Bun mit Honig-Senf-Sauce und frischem Gemüse.",
     ingredients: ["250 g Halloumi", "Burger-Buns", "Tomaten", "1 rote Zwiebel", "Gurke", "Rucola", "2 EL Honig", "1 EL Dijon-Senf", "2 EL Mayonnaise", "Zitronensaft", "Olivenöl", "Oregano", "Salz, Pfeffer"],
     steps: ["Honig, Senf, Mayonnaise und Zitronensaft zu einer Sauce verrühren.", "Halloumi in 1 cm dicke Scheiben schneiden, mit Oregano, Salz und Pfeffer würzen.", "In Olivenöl oder auf dem Grill von beiden Seiten je 2–3 Min. goldbraun braten.", "Buns rösten, mit Sauce bestreichen, mit Gemüse und Halloumi belegen.", "Sofort servieren, nach Belieben mit extra Sauce."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍔",
   },
   {
@@ -514,7 +514,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Herzhafter Schmortopf mit Wurzelgemüse, Tomaten und Kräutern – lange bei kleiner Hitze geschmort.",
     ingredients: ["500 g Schmorfleisch (Rind) oder 1 Dose Kichererbsen (vegan)", "2 Möhren", "2 Pastinaken", "1/4 Sellerieknolle", "1 Dose stückige Tomaten (400 g)", "1 Zwiebel", "2 Knoblauchzehen", "500 ml Brühe", "200 ml Rotwein", "2 EL Tomatenmark", "Thymian, Lorbeer, Rosmarin", "Olivenöl", "Salz, Pfeffer"],
     steps: ["Gemüse in grobe Stücke schneiden, Zwiebel und Knoblauch würfeln.", "Fleisch (falls verwendet) scharf anbraten und herausnehmen; Gemüse und Tomatenmark im selben Topf anschwitzen.", "Mit Rotwein und Brühe ablöschen, Tomaten, Kräuter und Lorbeer zugeben.", "Fleisch zurückgeben (oder Kichererbsen zugeben), zugedeckt 2–2,5 Std. bei kleiner Hitze schmoren.", "Mit Salz und Pfeffer abschmecken, mit Brot oder Kartoffelpüree servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🍲",
   },
   {
@@ -522,7 +522,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Blattsalat mit warmem Ziegenkäse, karamellisierten Walnüssen, Honig und Birne.",
     ingredients: ["200 g gemischter Blattsalat", "150 g Ziegenkäse (weich, als Scheiben)", "100 g Walnüsse", "2 EL Honig", "1 Birne (oder Apfel)", "3 EL Olivenöl", "1 EL Balsamico", "1 TL Dijon-Senf", "Thymian", "Salz, Pfeffer"],
     steps: ["Ziegenkäse in Scheiben schneiden, mit Thymian bestreuen und in der Pfanne oder unter dem Grill kurz anbraten.", "Walnüsse mit Honig in einer Pfanne karamellisieren, auf einem Teller abkühlen lassen.", "Birne in Spalten schneiden, Salat damit auf Tellern anrichten.", "Dressing aus Olivenöl, Balsamico, Senf, Salz und Pfeffer darüber träufeln.", "Warmen Ziegenkäse darauflegen und die karamellisierten Walnüsse darüber streuen."],
-    category: "Salat",
+    category: "Vorspeise",
     emoji: "🐐",
   },
   {
@@ -530,7 +530,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Französische Tarte mit Mürbeteig – klassisch süß mit Obst oder herzhaft mit Gemüse.",
     ingredients: ["300 g Mehl", "150 g kalte Butter", "1 Prise Salz", "1 Ei", "3–4 EL eiskaltes Wasser", "Süß: 400 g Obst (Äpfel, Birnen, Beeren), 2 EL Zucker, Zimt", "Herzhaft: 300 g Gemüse (Zucchini, Tomaten), 200 g Crème fraîche, 2 Eier, Käse", "Aprikosenmarmelade (zum Glasieren)"],
     steps: ["Mehl, Salz und Butterwürfel zu Streuseln reiben, Ei und Wasser zugeben und rasch zu einem glatten Teig kneten.", "30 Min. kalt stellen, dann ausrollen und eine gebutterte Tarteform (26 cm) damit auslegen, Rand hochziehen.", "Süß: Obst in Scheiben verteilen, mit Zucker und Zimt bestreuen. Herzhaft: Gemüse anbraten, Crème fraîche mit Eiern verquirlen, darübergießen, Käse streuen.", "Bei 180 °C 35–40 Min. backen, bis der Rand goldbraun ist.", "Süße Tarte noch warm mit Aprikosenmarmelade glasieren und abkühlen lassen."],
-    category: "Dessert",
+    category: "Nachspeise",
     emoji: "🥧",
   },
   {
@@ -538,7 +538,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Gnocchi mit nussiger Rucola-Butter, Pinienkernen und frisch geriebenem Parmesan.",
     ingredients: ["500 g Gnocchi (frisch oder selbstgemacht)", "100 g Rucola", "80 g Butter", "50 g Parmesan", "1 Knoblauchzehe", "30 g Pinienkerne", "Zitronensaft", "Olivenöl", "Salz, Pfeffer"],
     steps: ["Gnocchi in Salzwasser kochen, bis sie oben schwimmen, abschöpfen und etwas Kochwasser auffangen.", "Pinienkerne ohne Fett rösten, Rucola grob hacken.", "Butter in einer großen Pfanne schmelzen, Knoblauch kurz anschwitzen, Rucola zugeben und zusammenfallen lassen.", "Gnocchi und etwas Kochwasser zugeben, mit Zitronensaft, Salz und Pfeffer würzen und schwenken.", "Mit Parmesan und Pinienkernen servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥬",
   },
   {
@@ -546,7 +546,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Cremiges Sommer-Risotto mit Zucchini, Zitrone und gerösteten Walnüssen.",
     ingredients: ["300 g Risottoreis", "2 Zucchini", "1 Zwiebel", "100 ml Weißwein", "1 l Gemüsebrühe (warm)", "80 g Walnüsse", "50 g Parmesan", "2 EL Butter", "Zitrone (Saft und Abrieb)", "Minze", "Olivenöl", "Salz, Pfeffer"],
     steps: ["Zucchini in kleine Würfel schneiden, die Hälfte in Olivenöl goldbraun braten und beiseitestellen.", "Zwiebel anschwitzen, Reis glasig dünsten, mit Weißwein ablöschen.", "Nach und nach warme Brühe zugeben und ca. 18 Min. köcheln lassen, dabei rühren.", "Gebratene Zucchini, Zitronenabrieb und -saft zugeben, Butter und Parmesan unterziehen.", "Mit roher Zucchini, Walnüssen, Minze und Parmesan servieren."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🥜",
   },
   {
@@ -554,7 +554,7 @@ const OWN_SEEDS: SeedData[] = [
     summary: "Überbackener Gnocchi-Auflauf mit Tomatensauce, Spinat, Mozzarella und Parmesan.",
     ingredients: ["500 g Gnocchi", "400 g passierte Tomaten", "1 Zwiebel", "2 Knoblauchzehen", "1 Kugel Mozzarella", "50 g Parmesan", "200 g Spinat (TK oder frisch)", "Olivenöl", "Oregano, Basilikum, Chili", "Salz, Pfeffer"],
     steps: ["Gnocchi 2 Min. in Salzwasser vorkochen und abgießen.", "Zwiebel und Knoblauch in Olivenöl anschwitzen, Tomaten und Gewürze zugeben, 10 Min. köcheln lassen.", "Spinat unter die Sauce rühren, kurz mitziehen lassen.", "Gnocchi mit der Sauce in eine Auflaufform schichten, Mozzarella und Parmesan darauf verteilen.", "Bei 200 °C 20–25 Min. überbacken, bis der Käse goldbraun ist."],
-    category: "Hauptgericht",
+    category: "Hauptspeise",
     emoji: "🧀",
   },
 ];

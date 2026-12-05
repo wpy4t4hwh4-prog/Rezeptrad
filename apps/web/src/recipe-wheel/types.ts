@@ -18,15 +18,28 @@ export const SOURCE_LABELS: Record<RecipeSource, string> = {
 };
 
 export const CATEGORIES = [
-  "Hauptgericht",
-  "Suppe",
-  "Salat",
-  "Beilage",
   "Frühstück",
-  "Dessert",
-  "Snack",
-  "Sonstiges",
+  "Vorspeise",
+  "Hauptspeise",
+  "Nachspeise",
 ];
+
+/** Ordnet jede (auch ältere) Kategorie einem der vier Gänge zu. */
+export function mealTypeOf(category: string): string {
+  switch (category) {
+    case "Frühstück":
+      return "Frühstück";
+    case "Dessert":
+    case "Nachspeise":
+      return "Nachspeise";
+    case "Salat":
+    case "Snack":
+    case "Vorspeise":
+      return "Vorspeise";
+    default:
+      return "Hauptspeise";
+  }
+}
 
 export function segmentAngle(count: number): number {
   return count > 0 ? 360 / count : 0;

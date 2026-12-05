@@ -5,7 +5,7 @@ import { RecipeDetail } from "../recipe-wheel/RecipeDetail";
 import { RecipeForm } from "../recipe-wheel/RecipeForm";
 import { EXTERNAL_RECIPES } from "../recipe-wheel/seed-data";
 import type { Recipe, RecipeSource } from "../recipe-wheel/types";
-import { SOURCE_LABELS, winnerIndex } from "../recipe-wheel/types";
+import { CATEGORIES, SOURCE_LABELS, mealTypeOf, winnerIndex } from "../recipe-wheel/types";
 import { useOwnRecipes } from "../recipe-wheel/use-own-recipes";
 import { Wheel } from "../recipe-wheel/Wheel";
 
@@ -25,13 +25,14 @@ const Home = () => {
   const [showList, setShowList] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [pool, setPool] = useState<Recipe[]>([]);
+  const [meal, setMeal] = useState<string>("all");
 
   const filtered = useMemo(
     () =>
-      [...(source === "own" ? ownRecipes : EXTERNAL_RECIPES)].sort((a, b) =>
-        a.title.localeCompare(b.title, "de"),
-      ),
-    [source, ownRecipes],
+      [...(source === "own" ? ownRecipes : EXTERNAL_RECIPES)]
+        .filter((r) => meal === "all" || mealTypeOf(r.category) === meal)
+        .sort((a, b) => a.title.localeCompare(b.title, "de")),
+    [source, ownRecipes, meal],
   );
 
   useEffect(() => {
@@ -102,6 +103,7 @@ const Home = () => {
           spinning={spinning}
           winIndex={wonIndex}
         />
+        <div className="wheel-pointer" aria-hidden="true" />
       </button>
       <p className="caption">
         {spinning
@@ -120,6 +122,19 @@ const Home = () => {
             onClick={() => setSource(option)}
           >
             {SOURCE_LABELS[option]}
+          </button>
+        ))}
+      </div>
+
+      <div className="filter-chips" role="group" aria-label="Nach Gang filtern">
+        {(["all", ...CATEGORIES] as string[]).map((option) => (
+          <button
+            key={option}
+            type="button"
+            className={meal === option ? "active" : ""}
+            onClick={() => setMeal(option)}
+          >
+            {option === "all" ? "alle" : option.toLowerCase()}
           </button>
         ))}
       </div>
