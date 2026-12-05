@@ -105,8 +105,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
       if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
       if (gradRef.current) {
-        gradRef.current.setAttribute("cx", `${142 + w * 30}`);
-        gradRef.current.setAttribute("cy", `${130 + w * 26}`);
+        gradRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
+        gradRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
       }
       stopRefs.current.forEach((stop, i) => {
         if (stop) stop.setAttribute("stop-color", warmColor(p, i));
@@ -132,8 +132,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             ref={gradRef}
             id="discGrad"
             gradientUnits="userSpaceOnUse"
-            cx={142}
-            cy={130}
+            cx={RADIUS}
+            cy={RADIUS}
             r={152}
           >
             <stop offset="0%" stopColor="#7c2d12" ref={(el) => { stopRefs.current[0] = el; }} />
@@ -154,12 +154,12 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             height="160%"
             colorInterpolationFilters="sRGB"
           >
-            <feGaussianBlur in="SourceGraphic" stdDeviation={10} />
+            <feGaussianBlur in="SourceGraphic" stdDeviation={16} />
           </filter>
         </defs>
 
         {count === 0 ? (
-          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} filter="url(#discBlur)" />
+          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} stroke="#f97316" strokeWidth={20} filter="url(#discBlur)" />
         ) : (
           <>
             <g ref={tintRef}>
@@ -167,6 +167,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                 ref={blobRef}
                 d={BLOB_A}
                 fill="url(#discGrad)"
+                stroke="#f97316"
+                strokeWidth={22}
                 filter="url(#discBlur)"
               />
               <g
