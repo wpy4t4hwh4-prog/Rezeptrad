@@ -123,6 +123,24 @@ const Home = () => {
         ))}
       </div>
 
+      <ul className="pick-list" aria-label="Gerichte direkt auswählen">
+        {[...pool]
+          .sort((a, b) => a.title.localeCompare(b.title, "de"))
+          .map((recipe) => (
+            <li key={recipe.id}>
+              <button
+                type="button"
+                className="pick-row"
+                onClick={() => setResult(recipe)}
+              >
+                <span className="em" aria-hidden="true">{recipe.emoji}</span>
+                <span className="t">{recipe.title}</span>
+                <span className="c">{recipe.category}</span>
+              </button>
+            </li>
+          ))}
+      </ul>
+
       {showMenu && (
         <div
           className="modal-bg menu-bg"

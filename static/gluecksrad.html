@@ -594,6 +594,57 @@ textarea.field {
   margin: 16px 0 0;
 }
 
+/* Schlichte Auswahlliste unter dem Tab-Switch */
+.pick-list {
+  width: 100%;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 18%, transparent);
+  background: none;
+  padding: 12px 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.pick-row:hover {
+  color: var(--red);
+}
+
+.pick-row:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.pick-row .em {
+  font-size: 1.3rem;
+}
+
+.pick-row .t {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-row .c {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 </style>
 </head>
 <body>
@@ -614,6 +665,7 @@ textarea.field {
     <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
     <button id="tab-external" role="tab">Fremde Gerichte</button>
   </div>
+  <ul class="pick-list" id="pick-list" aria-label="Gerichte direkt auswählen"></ul>
 </main>
 <div id="modal-root"></div>
 
@@ -791,6 +843,17 @@ function drawWheel() {
   $("spin").disabled = n === 0 || spinning;
   $("caption").textContent = spinning ? "Dreht …" : `Zum Drehen tippen · ${pool.length} von ${filtered().length} Rezepten · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
   $("btn-add").disabled = source !== "own";
+  const pl = $("pick-list");
+  pl.innerHTML = [...pool].sort((a,b)=>a.title.localeCompare(b.title,"de")).map(r =>
+    `<li><button type="button" class="pick-row" onclick="showDetailById('${r.id}')">
+      <span class="em" aria-hidden="true">${r.emoji}</span>
+      <span class="t">${r.title}</span><span class="c">${r.category}</span>
+    </button></li>`).join("");
+}
+function showDetailById(id) {
+  const all = source === "own" ? own : EXT_SEEDS;
+  const r = all.find(x => x.id === id);
+  if (r) showDetail(r);
 }
 
 function morphDuringSpin() {
