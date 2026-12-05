@@ -14,9 +14,14 @@ const WOB_B = [3, -1, -1, -3, -8, -10, -7, 0, 5, 5, 5, 7, 8, 4, -4, -9, -8, -5, 
 
 const WARM_PALETTES: string[][] = [
   ["#f59e0b", "#f59e0b", "#f472b6", "#ec4899"],
-  ["#7c2d12", "#991b1b", "#fda4af", "#f472b6"],
+  ["#be123c", "#e11d48", "#fda4af", "#f472b6"],
   ["#f47267", "#e53e3e", "#fbcfe8", "#fda4af"],
   ["#06b6d4", "#06b6d4", "#a5f3fc", "#a5f3fc"],
+  ["#047857", "#047857", "#a7f3d0", "#6ee7b7"],
+  ["#84cc16", "#84cc16", "#fef3c7", "#fde68a"],
+  ["#e53e3e", "#e53e3e", "#e6d5b8", "#f5f5f4"],
+  ["#0f172a", "#1e293b", "#a5f3fc", "#67e8f9"],
+  ["#1e1b16", "#44403c", "#e5e7eb", "#d6d3d1"],
 ];
 
 function hexLerp(a: string, b: string, t: number): string {
