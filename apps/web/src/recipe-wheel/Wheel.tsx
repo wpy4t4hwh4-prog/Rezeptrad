@@ -128,14 +128,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         aria-hidden="true"
       >
-        <path ref={blurRef} d={BLOB_A} fill="url(#discGrad)" stroke="#f97316" strokeWidth={24} />
-      </svg>
-      <svg
-        className="wheel-layer"
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        role="img"
-        aria-label="Speiserad"
-      >
         <defs>
           <radialGradient
             ref={gradRef}
@@ -156,7 +148,14 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <path d={BLOB_CLIP} />
           </clipPath>
         </defs>
-
+        <path ref={blurRef} d={BLOB_A} fill="url(#discGrad)" stroke="#f97316" strokeWidth={24} />
+      </svg>
+      <svg
+        className="wheel-layer"
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        role="img"
+        aria-label="Speiserad"
+      >
         {count === 0 ? (
           <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} />
         ) : (
