@@ -5,7 +5,7 @@ import { segmentAngle } from "./types";
 
 const SIZE = 340;
 const RADIUS = SIZE / 2;
-const BASE_R = 146;
+const BASE_R = 152;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
