@@ -1,0 +1,26 @@
+name: Deploy Mistral App
+
+on:
+  push:
+    branches:
+      - vibe/rezeptrad-app-36b2e4
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Mistral CLI
+        run: curl -fsSL https://mistral.ai/cli/install.sh | MISTRAL_NO_MODIFY_PATH=1 bash
+
+      - name: Deploy to Mistral Studio (production)
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          export PATH="$HOME/.mistral/bin:$PATH"
+          mistral deploy --organization e01325817 --workspace "Default Workspace" --json -y
