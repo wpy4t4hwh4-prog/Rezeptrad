@@ -18,6 +18,15 @@ jobs:
       - name: Install Mistral CLI
         run: curl -fsSL https://mistral.ai/cli/install.sh | MISTRAL_NO_MODIFY_PATH=1 bash
 
+      - name: Check MISTRAL_API_KEY secret
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: |
+          if [ -z "$MISTRAL_API_KEY" ]; then
+            echo "::error::Secret MISTRAL_API_KEY is empty/not visible. Create it as a REPOSITORY secret: Settings → Secrets and variables → Actions → Repository secrets → name exactly MISTRAL_API_KEY."
+            exit 1
+          fi
+
       - name: Sign in to Mistral with API key
         env:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
