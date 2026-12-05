@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { RecipeDetail } from "../recipe-wheel/RecipeDetail";
 import { RecipeForm } from "../recipe-wheel/RecipeForm";
@@ -23,6 +23,7 @@ const Home = () => {
   const [showForm, setShowForm] = useState(false);
   const [showList, setShowList] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [pool, setPool] = useState<Recipe[]>([]);
 
   const filtered = useMemo(
     () =>
@@ -32,11 +33,16 @@ const Home = () => {
     [source, ownRecipes],
   );
 
-  const wheelItems = spinning ? frozenItems : filtered;
+  useEffect(() => {
+    const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+    setPool(shuffled.slice(0, 20));
+  }, [filtered]);
+
+  const wheelItems = spinning ? frozenItems : pool;
 
   const spin = () => {
-    if (filtered.length === 0 || spinning) return;
-    const items = filtered;
+    if (pool.length === 0 || spinning) return;
+    const items = pool;
     setFrozenItems(items);
     setSpinning(true);
     setResult(null);
@@ -85,7 +91,7 @@ const Home = () => {
         type="button"
         className="wheel-btn"
         onClick={spin}
-        disabled={filtered.length === 0 || spinning}
+        disabled={pool.length === 0 || spinning}
         aria-label="Drehen!"
       >
         <div className="wheel-halo" aria-hidden="true" />
@@ -99,7 +105,7 @@ const Home = () => {
       <p className="caption">
         {spinning
           ? "Dreht …"
-          : `Zum Drehen tippen · ${filtered.length} Rezepte · ${SOURCE_LABELS[source]}`}
+          : `Zum Drehen tippen · ${pool.length} von ${filtered.length} Rezepten · ${SOURCE_LABELS[source]}`}
       </p>
 
       <div className="tabs-minimal tabs-under-wheel" role="tablist" aria-label="Rezeptquelle">

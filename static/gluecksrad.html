@@ -729,6 +729,11 @@ function saveOwn(r) { localStorage.setItem(KEY, JSON.stringify(r)); }
 let own = loadOwn();
 let source = "own";
 let rotation = 0, spinning = false, frozen = [], wonIndex = null;
+let pool = [];
+function pickPool() {
+  const all = source === "own" ? own : EXT_SEEDS;
+  pool = [...all].sort(() => Math.random() - 0.5).slice(0, 20);
+}
 
 const $ = (id) => document.getElementById(id);
 const polar = (deg, rad) => { const a = deg*Math.PI/180; return [R+rad*Math.cos(a), R+rad*Math.sin(a)]; };
@@ -741,7 +746,7 @@ const winnerIndex = (rot, n) => {
 };
 
 const filtered = () => (source==="own" ? own : EXT_SEEDS).slice().sort((a,b)=>a.title.localeCompare(b.title,"de"));
-const wheelItems = () => spinning ? frozen : filtered();
+const wheelItems = () => spinning ? frozen : pool;
 
 function drawWheel() {
   const items = wheelItems(), n = items.length;
@@ -784,7 +789,7 @@ function drawWheel() {
       <circle cx="${R}" cy="${R}" r="34" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}</g>`;
   }
   $("spin").disabled = n === 0 || spinning;
-  $("caption").textContent = spinning ? "Dreht …" : `Zum Drehen tippen · ${filtered().length} Rezepte · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
+  $("caption").textContent = spinning ? "Dreht …" : `Zum Drehen tippen · ${pool.length} von ${filtered().length} Rezepten · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
   $("btn-add").disabled = source !== "own";
 }
 
@@ -905,9 +910,10 @@ function showMenu() {
 }
 $("burger").onclick = showMenu;
 $("spin").onclick = spin;
-$("tab-own").onclick = () => { source="own"; $("tab-own").classList.add("active"); $("tab-external").classList.remove("active"); drawWheel(); };
-$("tab-external").onclick = () => { source="external"; $("tab-external").classList.add("active"); $("tab-own").classList.remove("active"); drawWheel(); };
+$("tab-own").onclick = () => { source="own"; $("tab-own").classList.add("active"); $("tab-external").classList.remove("active"); pickPool(); drawWheel(); };
+$("tab-external").onclick = () => { source="external"; $("tab-external").classList.add("active"); $("tab-own").classList.remove("active"); pickPool(); drawWheel(); };
 
+pickPool();
 drawWheel();
 </script>
 </body>
