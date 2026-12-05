@@ -25,16 +25,6 @@ function hexLerp(a: string, b: string, t: number): string {
   return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
-function warmColor(p: number, stopIndex: number): string {
-  const seg = p * WARM_PALETTES.length;
-  const idx = Math.floor(seg) % WARM_PALETTES.length;
-  const next = (idx + 1) % WARM_PALETTES.length;
-  const t = seg - Math.floor(seg);
-  const fallback = ["#f97316", "#fdba74", "#f97316", "#fdba74"];
-  const from = WARM_PALETTES[idx] ?? fallback;
-  const to = WARM_PALETTES[next] ?? fallback;
-  return hexLerp(from[stopIndex] ?? "#f97316", to[stopIndex] ?? "#fdba74", t);
-}
 
 function blobPath(cx: number, cy: number, r: number, wob: number[]): string {
   const n = wob.length;
@@ -97,6 +87,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const stopRefs = useRef<Array<SVGStopElement | null>>([]);
   const gradBlurRef = useRef<SVGRadialGradientElement>(null);
   const blurStopRefs = useRef<Array<SVGStopElement | null>>([]);
+  const restPalette = useRef(0);
 
   useEffect(() => {
     if (!spinning) return;
@@ -110,6 +101,9 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const d = blobPath(RADIUS, RADIUS, BASE_R, wob);
       if (blobRef.current) blobRef.current.setAttribute("d", d);
       if (blurRef.current) blurRef.current.setAttribute("d", d);
+      const target = (restPalette.current + 1) % WARM_PALETTES.length;
+      const e = (1 - Math.cos(Math.PI * p)) / 2;
+      if (p >= 1) restPalette.current = target;
       if (gradRef.current) {
         gradRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
         gradRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
@@ -118,11 +112,19 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         gradBlurRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
         gradBlurRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
       }
+      const rest = WARM_PALETTES[restPalette.current] ?? WARM_PALETTES[0]!;
+      const next = WARM_PALETTES[target] ?? WARM_PALETTES[0]!;
+      const colorAt = (i: number) =>
+        hexLerp(
+          rest[i] ?? "#f97316",
+          next[i] ?? "#fdba74",
+          e,
+        );
       stopRefs.current.forEach((stop, i) => {
-        if (stop) stop.setAttribute("stop-color", warmColor(p, i));
+        if (stop) stop.setAttribute("stop-color", colorAt(i));
       });
       blurStopRefs.current.forEach((stop, i) => {
-        if (stop) stop.setAttribute("stop-color", warmColor(p, i));
+        if (stop) stop.setAttribute("stop-color", colorAt(i));
       });
       if (p < 1) raf = requestAnimationFrame(tick);
     };
