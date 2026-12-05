@@ -13,9 +13,9 @@ const WOB_A = [8, 7, 5, 5, 5, 1, -6, -11, -8, -3, -1, 0, 2, 8, 11, 7, 0, -4, -4,
 const WOB_B = [3, -1, -1, -3, -8, -10, -7, 0, 5, 5, 5, 7, 8, 4, -4, -9, -8, -5, -4, -4, 0, 6, 11, 9];
 
 const WARM_PALETTES: string[][] = [
-  ["#7c2d12", "#c2410c", "#f97316", "#fdba74"],
-  ["#7f1d1d", "#b91c1c", "#ef4444", "#fca5a5"],
-  ["#78350f", "#b45309", "#f59e0b", "#fde68a"],
+  ["#7f1d1d", "#c2410c", "#f97316", "#ea580c"],
+  ["#7f1d1d", "#b91c1c", "#ef4444", "#dc2626"],
+  ["#78350f", "#b45309", "#f59e0b", "#d97706"],
 ];
 
 function hexLerp(a: string, b: string, t: number): string {
@@ -126,6 +126,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       blurStopRefs.current.forEach((stop, i) => {
         if (stop) stop.setAttribute("stop-color", colorAt(i));
       });
+      if (blurRef.current) blurRef.current.setAttribute("stroke", colorAt(3));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -149,17 +150,15 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             r={152}
           >
             <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { blurStopRefs.current[0] = el; }} />
-            <stop offset="40%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[1] = el; }} />
-            <stop offset="68%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[2] = el; }} />
-            <stop offset="84%" stopColor="#fdba74" ref={(el) => { blurStopRefs.current[3] = el; }} />
-            <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
-            <stop offset="100%" stopOpacity="0" stopColor="#fb923c" />
+            <stop offset="45%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[1] = el; }} />
+            <stop offset="75%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[2] = el; }} />
+            <stop offset="100%" stopColor="#ea580c" ref={(el) => { blurStopRefs.current[3] = el; }} />
           </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
         </defs>
-        <path ref={blurRef} d={BLOB_A} fill="url(#discGradBlur)" stroke="#f97316" strokeWidth={24} />
+        <path ref={blurRef} d={BLOB_A} fill="url(#discGradBlur)" stroke="#ea580c" strokeWidth={24} />
       </svg>
       <svg
         className="wheel-layer"
@@ -177,11 +176,9 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             r={152}
           >
             <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { stopRefs.current[0] = el; }} />
-            <stop offset="40%" stopColor="#c2410c" ref={(el) => { stopRefs.current[1] = el; }} />
-            <stop offset="68%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
-            <stop offset="84%" stopColor="#fdba74" ref={(el) => { stopRefs.current[3] = el; }} />
-            <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
-            <stop offset="100%" stopOpacity="0" stopColor="#fb923c" />
+            <stop offset="45%" stopColor="#c2410c" ref={(el) => { stopRefs.current[1] = el; }} />
+            <stop offset="75%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
+            <stop offset="100%" stopColor="#ea580c" ref={(el) => { stopRefs.current[3] = el; }} />
           </radialGradient>
         </defs>
         {count === 0 ? (
