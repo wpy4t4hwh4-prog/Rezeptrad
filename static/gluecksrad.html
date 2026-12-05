@@ -620,10 +620,10 @@ textarea.field {
 <script>
 
 const R = 170, BASE_R = 146, LABEL_R = 104, SPIN_MS = 4500;
-const WOB_A = [8,-5,10,-7,6,-9,7,-4,9,-6,5,-8], WOB_B = [-7,9,-9,6,-8,10,-5,8,-6,7,-9,5];
+const WOB_A = [4,-3,5,-3,3,-5,4,-2,5,-3,3,-4], WOB_B = [-3,4,-4,3,-5,4,-3,5,-4,3,-5,3];
 function blobPath(cx, cy, r, wob) {
   const n = wob.length;
-  const rx = r * 1.03, ry = r * 0.96;
+  const rx = r * 1.015, ry = r * 0.985;
   const pts = wob.map((w, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [cx + (rx + w) * Math.cos(a), cy + (ry + w * 0.8) * Math.sin(a)];
@@ -638,6 +638,16 @@ function blobPath(cx, cy, r, wob) {
     d += ` C ${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`;
   }
   return d + " Z";
+}
+const WARM = [["#7c2d12","#c2410c","#f97316","#fdba74"],["#7f1d1d","#b91c1c","#ef4444","#fca5a5"],["#78350f","#b45309","#f59e0b","#fde68a"]];
+function hexLerp(a, b, t) {
+  const pa = [1,3,5].map(i=>parseInt(a.slice(i,i+2),16));
+  const pb = [1,3,5].map(i=>parseInt(b.slice(i,i+2),16));
+  return "#" + pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,"0")).join("");
+}
+function warmColor(p, i) {
+  const seg = p * WARM.length, idx = Math.floor(seg) % WARM.length, next = (idx+1) % WARM.length, t = seg - Math.floor(seg);
+  return hexLerp(WARM[idx][i], WARM[next][i], t);
 }
 const BLOB_A = blobPath(R, R, BASE_R, WOB_A);
 const BLOB_CLIP = blobPath(R, R, BASE_R - 6, WOB_A);
@@ -749,7 +759,7 @@ function morphDuringSpin() {
     const main = document.getElementById("blobMain");
     const tint = document.getElementById("blobTint");
     if (main) main.setAttribute("d", blobPath(R, R, BASE_R, wob));
-    if (tint) tint.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
+    for (let i = 0; i < 4; i++) { const st = document.getElementById("st" + i); if (st) st.setAttribute("stop-color", warmColor(p, i)); }
     const grad = document.getElementById("discGrad");
     if (grad) { grad.setAttribute("cx", 142 + w * 30); grad.setAttribute("cy", 130 + w * 26); }
     if (p < 1) requestAnimationFrame(tick);

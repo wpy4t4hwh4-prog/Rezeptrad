@@ -9,13 +9,37 @@ const BASE_R = 146;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
-const WOB_A = [8, -5, 10, -7, 6, -9, 7, -4, 9, -6, 5, -8];
-const WOB_B = [-7, 9, -9, 6, -8, 10, -5, 8, -6, 7, -9, 5];
+const WOB_A = [4, -3, 5, -3, 3, -5, 4, -2, 5, -3, 3, -4];
+const WOB_B = [-3, 4, -4, 3, -5, 4, -3, 5, -4, 3, -5, 3];
+
+const WARM_PALETTES: string[][] = [
+  ["#7c2d12", "#c2410c", "#f97316", "#fdba74"],
+  ["#7f1d1d", "#b91c1c", "#ef4444", "#fca5a5"],
+  ["#78350f", "#b45309", "#f59e0b", "#fde68a"],
+];
+
+function hexLerp(a: string, b: string, t: number): string {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  const c = pa.map((v, i) => Math.round(v + ((pb[i] ?? v) - v) * t));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function warmColor(p: number, stopIndex: number): string {
+  const seg = p * WARM_PALETTES.length;
+  const idx = Math.floor(seg) % WARM_PALETTES.length;
+  const next = (idx + 1) % WARM_PALETTES.length;
+  const t = seg - Math.floor(seg);
+  const fallback = ["#f97316", "#fdba74", "#f97316", "#fdba74"];
+  const from = WARM_PALETTES[idx] ?? fallback;
+  const to = WARM_PALETTES[next] ?? fallback;
+  return hexLerp(from[stopIndex] ?? "#f97316", to[stopIndex] ?? "#fdba74", t);
+}
 
 function blobPath(cx: number, cy: number, r: number, wob: number[]): string {
   const n = wob.length;
-  const rx = r * 1.03;
-  const ry = r * 0.96;
+  const rx = r * 1.015;
+  const ry = r * 0.985;
   const pts: ReadonlyArray<readonly [number, number]> = wob.map((w, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [cx + (rx + w) * Math.cos(a), cy + (ry + w * 0.8) * Math.sin(a)] as const;
@@ -69,6 +93,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const blobRef = useRef<SVGPathElement>(null);
   const tintRef = useRef<SVGGElement>(null);
   const gradRef = useRef<SVGRadialGradientElement>(null);
+  const stopRefs = useRef<Array<SVGStopElement | null>>([]);
 
   useEffect(() => {
     if (!spinning) return;
@@ -79,12 +104,13 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const w = Math.sin(Math.PI * p);
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
       if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
-      if (tintRef.current)
-        tintRef.current.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
       if (gradRef.current) {
         gradRef.current.setAttribute("cx", `${142 + w * 30}`);
         gradRef.current.setAttribute("cy", `${130 + w * 26}`);
       }
+      stopRefs.current.forEach((stop, i) => {
+        if (stop) stop.setAttribute("stop-color", warmColor(p, i));
+      });
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -110,10 +136,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             cy={130}
             r={152}
           >
-            <stop offset="0%" stopColor="#7c2d12" />
-            <stop offset="40%" stopColor="#c2410c" />
-            <stop offset="68%" stopColor="#f97316" />
-            <stop offset="84%" stopColor="#fdba74" />
+            <stop offset="0%" stopColor="#7c2d12" ref={(el) => { stopRefs.current[0] = el; }} />
+            <stop offset="40%" stopColor="#c2410c" ref={(el) => { stopRefs.current[1] = el; }} />
+            <stop offset="68%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
+            <stop offset="84%" stopColor="#fdba74" ref={(el) => { stopRefs.current[3] = el; }} />
             <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
             <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
           </radialGradient>
