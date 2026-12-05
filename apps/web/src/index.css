@@ -238,6 +238,21 @@
   height: 100%;
 }
 
+.wheel-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Weicher Rand des Rads: eigene SVG-Ebene, per CSS geblurrt (Safari-sicher) */
+.wheel-blur {
+  filter: blur(18px);
+  pointer-events: none;
+}
+
 /* Halo als HTML-Div hinter der SVG-Scheibe – Blur so garantiert sichtbar */
 .wheel-halo {
   position: absolute;

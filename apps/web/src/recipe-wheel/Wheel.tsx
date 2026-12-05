@@ -91,6 +91,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const winner = winIndex !== null ? items[winIndex] : null;
 
   const blobRef = useRef<SVGPathElement>(null);
+  const blurRef = useRef<SVGPathElement>(null);
   const tintRef = useRef<SVGGElement>(null);
   const gradRef = useRef<SVGRadialGradientElement>(null);
   const stopRefs = useRef<Array<SVGStopElement | null>>([]);
@@ -104,7 +105,9 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const p = Math.min((t - start) / SPIN_MS, 1);
       const w = Math.sin(Math.PI * p);
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w * 1.3);
-      if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
+      const d = blobPath(RADIUS, RADIUS, BASE_R, wob);
+      if (blobRef.current) blobRef.current.setAttribute("d", d);
+      if (blurRef.current) blurRef.current.setAttribute("d", d);
       if (gradRef.current) {
         gradRef.current.setAttribute("cx", `${RADIUS + w * 20}`);
         gradRef.current.setAttribute("cy", `${RADIUS + w * 16}`);
@@ -121,12 +124,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   return (
     <div className="wheel-wrap">
       <svg
+        className="wheel-layer"
         viewBox={`0 0 ${SIZE} ${SIZE}`}
-        width="100%"
-        height="100%"
         role="img"
         aria-label="Speiserad"
-        style={{ display: "block", overflow: "visible" }}
       >
         <defs>
           <radialGradient
@@ -147,20 +148,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
-          <filter
-            id="discBlur"
-            x="-30%"
-            y="-30%"
-            width="160%"
-            height="160%"
-            colorInterpolationFilters="sRGB"
-          >
-            <feGaussianBlur in="SourceGraphic" stdDeviation={18} />
-          </filter>
         </defs>
 
         {count === 0 ? (
-          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} stroke="#f97316" strokeWidth={24} filter="url(#discBlur)" />
+          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} />
         ) : (
           <>
             <g ref={tintRef}>
@@ -168,9 +159,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                 ref={blobRef}
                 d={BLOB_A}
                 fill="url(#discGrad)"
-                stroke="#f97316"
-                strokeWidth={26}
-                filter="url(#discBlur)"
               />
               <g
                 clipPath="url(#blobClip)"
@@ -239,6 +227,14 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             </g>
           </>
         )}
+      </svg>
+
+      <svg
+        className="wheel-layer wheel-blur"
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        aria-hidden="true"
+      >
+        <path ref={blurRef} d={BLOB_A} fill="none" stroke="#f97316" strokeWidth={30} />
       </svg>
 
       {count === 0 && (
