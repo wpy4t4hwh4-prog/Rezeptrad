@@ -14,16 +14,23 @@ const WOB_B = [-5, 7, -7, 5, -6, 6, -4, 8];
 
 function blobPath(cx: number, cy: number, r: number, wob: number[]): string {
   const n = wob.length;
-  const pts = wob.map((w, i) => {
+  const pts: ReadonlyArray<readonly [number, number]> = wob.map((w, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a)] as const;
   });
-  const first = pts[0] ?? [cx, cy];
-  let d = `M ${first[0].toFixed(2)} ${first[1].toFixed(2)}`;
+  const at = (i: number): readonly [number, number] => pts[((i % n) + n) % n] ?? [cx, cy];
+  const f = (v: number) => v.toFixed(2);
+  let d = `M ${f(at(0)[0])} ${f(at(0)[1])}`;
   for (let i = 0; i < n; i++) {
-    const p0 = pts[i] ?? first;
-    const p1 = pts[(i + 1) % n] ?? first;
-    d += ` Q ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} ${((p0[0] + p1[0]) / 2).toFixed(2)} ${((p0[1] + p1[1]) / 2).toFixed(2)}`;
+    const p0 = at(i - 1);
+    const p1 = at(i);
+    const p2 = at(i + 1);
+    const p3 = at(i + 2);
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`;
   }
   return `${d} Z`;
 }
@@ -60,6 +67,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const blobRef = useRef<SVGPathElement>(null);
   const glowRef = useRef<SVGPathElement>(null);
   const tintRef = useRef<SVGGElement>(null);
+  const gradRef = useRef<SVGRadialGradientElement>(null);
 
   useEffect(() => {
     if (!spinning) return;
@@ -69,10 +77,15 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const p = Math.min((t - start) / SPIN_MS, 1);
       const w = Math.sin(Math.PI * p);
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
-      const d = blobPath(RADIUS, RADIUS, BASE_R, wob);
-      if (blobRef.current) blobRef.current.setAttribute("d", d);
-      if (glowRef.current) glowRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R + 14, wob));
-      if (tintRef.current) tintRef.current.style.filter = `hue-rotate(${(w * 16).toFixed(2)}deg) saturate(${1 + w * 0.25})`;
+      if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
+      if (glowRef.current)
+        glowRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R + 22, wob));
+      if (tintRef.current)
+        tintRef.current.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
+      if (gradRef.current) {
+        gradRef.current.setAttribute("cx", `${42 + w * 18}%`);
+        gradRef.current.setAttribute("cy", `${38 + w * 16}%`);
+      }
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -90,7 +103,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         style={{ display: "block", overflow: "visible" }}
       >
         <defs>
-          <radialGradient id="discGrad" cx="42%" cy="38%" r="80%">
+          <radialGradient ref={gradRef} id="discGrad" cx="42%" cy="38%" r="80%">
             <stop offset="0%" stopColor="#7c2d12" />
             <stop offset="42%" stopColor="#c2410c" />
             <stop offset="72%" stopColor="#f97316" />
@@ -108,10 +121,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
           <>
             <path
               ref={glowRef}
-              d={blobPath(RADIUS, RADIUS, BASE_R + 14, WOB_A)}
+              d={blobPath(RADIUS, RADIUS, BASE_R + 22, WOB_A)}
               fill="url(#discGrad)"
-              opacity={0.5}
-              style={{ filter: "blur(18px)" }}
+              opacity={0.65}
+              style={{ filter: "blur(26px)" }}
             />
             <g ref={tintRef}>
               <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" />
@@ -156,38 +169,29 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                     </g>
                   );
                 })}
-                <g
-                  stroke="#ffffff"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  opacity={0.9}
-                >
-                  <line x1={RADIUS} y1={RADIUS - 13} x2={RADIUS} y2={RADIUS + 13} />
-                  <line x1={RADIUS - 13} y1={RADIUS} x2={RADIUS + 13} y2={RADIUS} />
-                </g>
+                <circle
+                  cx={RADIUS}
+                  cy={RADIUS}
+                  r={34}
+                  style={{ fill: "var(--bg)", filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.18))" }}
+                />
+                {winner ? (
+                  <text
+                    x={RADIUS}
+                    y={RADIUS}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize={30}
+                  >
+                    {winner.emoji}
+                  </text>
+                ) : (
+                  <g stroke="#e8321e" strokeWidth={2} strokeLinecap="round">
+                    <line x1={RADIUS} y1={RADIUS - 11} x2={RADIUS} y2={RADIUS + 11} />
+                    <line x1={RADIUS - 11} y1={RADIUS} x2={RADIUS + 11} y2={RADIUS} />
+                  </g>
+                )}
               </g>
-              <circle
-                cx={RADIUS}
-                cy={RADIUS}
-                r={34}
-                style={{ fill: "var(--bg)", filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.18))" }}
-              />
-              {winner ? (
-                <text
-                  x={RADIUS}
-                  y={RADIUS}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize={30}
-                >
-                  {winner.emoji}
-                </text>
-              ) : (
-                <g stroke="#e8321e" strokeWidth={2} strokeLinecap="round">
-                  <line x1={RADIUS} y1={RADIUS - 11} x2={RADIUS} y2={RADIUS + 11} />
-                  <line x1={RADIUS - 11} y1={RADIUS} x2={RADIUS + 11} y2={RADIUS} />
-                </g>
-              )}
             </g>
           </>
         )}

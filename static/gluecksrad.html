@@ -501,10 +501,14 @@ function blobPath(cx, cy, r, wob) {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a)];
   });
-  let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+  const at = (i) => pts[((i % n) + n) % n];
+  const f = (v) => v.toFixed(2);
+  let d = `M ${f(at(0)[0])} ${f(at(0)[1])}`;
   for (let i = 0; i < n; i++) {
-    const p0 = pts[i], p1 = pts[(i + 1) % n];
-    d += ` Q ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} ${((p0[0]+p1[0])/2).toFixed(2)} ${((p0[1]+p1[1])/2).toFixed(2)}`;
+    const p0 = at(i-1), p1 = at(i), p2 = at(i+1), p3 = at(i+2);
+    const c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+    const c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+    d += ` C ${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`;
   }
   return d + " Z";
 }
@@ -600,7 +604,7 @@ function drawWheel() {
           <line x1="${R}" y1="${R-11}" x2="${R}" y2="${R+11}"/><line x1="${R-11}" y1="${R}" x2="${R+11}" y2="${R}"/>
         </g>`;
     svg.innerHTML = `<defs>${grad}<clipPath id="blobClip"><path d="${BLOB_CLIP}"/></clipPath></defs>
-      <path id="blobGlow" d="${blobPath(R, R, BASE_R + 14, WOB_A)}" fill="url(#discGrad)" opacity=".5" style="filter:blur(18px)"/>
+      <path id="blobGlow" d="${blobPath(R, R, BASE_R + 22, WOB_A)}" fill="url(#discGrad)" opacity=".65" style="filter:blur(26px)"/>
       <g id="blobTint"><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)"/>${g}
       <circle cx="${R}" cy="${R}" r="34" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}</g>`;
   }
@@ -620,8 +624,10 @@ function morphDuringSpin() {
     const glow = document.getElementById("blobGlow");
     const tint = document.getElementById("blobTint");
     if (main) main.setAttribute("d", blobPath(R, R, BASE_R, wob));
-    if (glow) glow.setAttribute("d", blobPath(R, R, BASE_R + 14, wob));
-    if (tint) tint.style.filter = `hue-rotate(${(w * 16).toFixed(2)}deg) saturate(${(1 + w * 0.25).toFixed(3)})`;
+    if (glow) glow.setAttribute("d", blobPath(R, R, BASE_R + 22, wob));
+    if (tint) tint.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
+    const grad = document.getElementById("discGrad");
+    if (grad) { grad.setAttribute("cx", (42 + w * 18) + "%"); grad.setAttribute("cy", (38 + w * 16) + "%"); }
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
