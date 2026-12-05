@@ -124,6 +124,13 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   return (
     <div className="wheel-wrap">
       <svg
+        className="wheel-layer wheel-blur"
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        aria-hidden="true"
+      >
+        <path ref={blurRef} d={BLOB_A} fill="url(#discGrad)" stroke="#f97316" strokeWidth={24} />
+      </svg>
+      <svg
         className="wheel-layer"
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         role="img"
@@ -155,11 +162,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         ) : (
           <>
             <g ref={tintRef}>
-              <path
-                ref={blobRef}
-                d={BLOB_A}
-                fill="url(#discGrad)"
-              />
               <g
                 clipPath="url(#blobClip)"
                 style={{
@@ -227,14 +229,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             </g>
           </>
         )}
-      </svg>
-
-      <svg
-        className="wheel-layer wheel-blur"
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        aria-hidden="true"
-      >
-        <path ref={blurRef} d={BLOB_A} fill="none" stroke="#f97316" strokeWidth={24} />
       </svg>
 
       {count === 0 && (
