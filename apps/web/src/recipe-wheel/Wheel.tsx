@@ -13,9 +13,8 @@ const WOB_A = [8, 7, 5, 5, 5, 1, -6, -11, -8, -3, -1, 0, 2, 8, 11, 7, 0, -4, -4,
 const WOB_B = [3, -1, -1, -3, -8, -10, -7, 0, 5, 5, 5, 7, 8, 4, -4, -9, -8, -5, -4, -4, 0, 6, 11, 9];
 
 const WARM_PALETTES: string[][] = [
-  ["#7f1d1d", "#c2410c", "#f97316", "#ea580c"],
-  ["#4c0519", "#9f1239", "#e11d48", "#be123c"],
-  ["#2e1065", "#6d28d9", "#8b5cf6", "#7c3aed"],
+  ["#c2410c", "#f97316", "#a855f7", "#7c3aed"],
+  ["#4c0519", "#9f1239", "#f472b6", "#ec4899"],
 ];
 
 function hexLerp(a: string, b: string, t: number): string {
@@ -149,16 +148,16 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             cy={RADIUS}
             r={152}
           >
-            <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { blurStopRefs.current[0] = el; }} />
-            <stop offset="45%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[1] = el; }} />
-            <stop offset="75%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[2] = el; }} />
-            <stop offset="100%" stopColor="#ea580c" ref={(el) => { blurStopRefs.current[3] = el; }} />
+            <stop offset="0%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[0] = el; }} />
+            <stop offset="45%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[1] = el; }} />
+            <stop offset="75%" stopColor="#a855f7" ref={(el) => { blurStopRefs.current[2] = el; }} />
+            <stop offset="100%" stopColor="#7c3aed" ref={(el) => { blurStopRefs.current[3] = el; }} />
           </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
         </defs>
-        <path ref={blurRef} d={BLOB_A} fill="url(#discGradBlur)" stroke="#ea580c" strokeWidth={24} />
+        <path ref={blurRef} d={BLOB_A} fill="url(#discGradBlur)" stroke="#7c3aed" strokeWidth={24} />
       </svg>
       <svg
         className="wheel-layer"
@@ -175,10 +174,10 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             cy={RADIUS}
             r={152}
           >
-            <stop offset="0%" stopColor="#7f1d1d" ref={(el) => { stopRefs.current[0] = el; }} />
-            <stop offset="45%" stopColor="#c2410c" ref={(el) => { stopRefs.current[1] = el; }} />
-            <stop offset="75%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
-            <stop offset="100%" stopColor="#ea580c" ref={(el) => { stopRefs.current[3] = el; }} />
+            <stop offset="0%" stopColor="#c2410c" ref={(el) => { stopRefs.current[0] = el; }} />
+            <stop offset="45%" stopColor="#f97316" ref={(el) => { stopRefs.current[1] = el; }} />
+            <stop offset="75%" stopColor="#a855f7" ref={(el) => { stopRefs.current[2] = el; }} />
+            <stop offset="100%" stopColor="#7c3aed" ref={(el) => { stopRefs.current[3] = el; }} />
           </radialGradient>
         </defs>
         {count === 0 ? (

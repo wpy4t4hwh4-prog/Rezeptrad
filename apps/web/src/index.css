@@ -279,19 +279,26 @@ h3 {
 /* Gang-Filter: schlichte Text-Chips unter den Tabs */
 .filter-chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 6px 18px;
+  gap: 4px 12px;
   margin: 2px 0 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-chips button {
   border: 0;
   background: none;
   padding: 4px 2px;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   color: var(--muted);
   cursor: pointer;
   border-bottom: 1px solid transparent;
