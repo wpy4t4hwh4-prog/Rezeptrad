@@ -247,10 +247,14 @@
 
 .caption {
   align-self: center;
+  max-width: 100%;
   margin-top: 12px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--muted);
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Poster-Headline unten: große fette Grotesk, linksbündig */
@@ -447,7 +451,7 @@ textarea.field {
 .recipe-title {
   font-size: clamp(1.5rem, 7vw, 2rem);
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: -0.01em;
   line-height: 1.02;
 }
@@ -520,6 +524,7 @@ textarea.field {
 .list-item .t {
   font-size: 0.98rem;
   font-weight: 700;
+  text-transform: lowercase;
 }
 
 .list-item .c {
@@ -630,6 +635,7 @@ textarea.field {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-transform: lowercase;
 }
 
 .pick-row .c {

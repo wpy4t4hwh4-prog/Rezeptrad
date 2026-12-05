@@ -105,7 +105,7 @@ const Home = () => {
       <p className="caption">
         {spinning
           ? "Dreht …"
-          : `Zum Drehen tippen · ${pool.length} von ${filtered.length} Rezepten · ${SOURCE_LABELS[source]}`}
+          : `Zum Drehen tippen · ${pool.length}/${filtered.length} · ${SOURCE_LABELS[source]}`}
       </p>
 
       <div className="tabs-minimal tabs-under-wheel" role="tablist" aria-label="Rezeptquelle">
