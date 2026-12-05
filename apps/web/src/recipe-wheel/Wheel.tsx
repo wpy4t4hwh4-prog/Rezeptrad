@@ -149,8 +149,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             r={152}
           >
             <stop offset="0%" stopColor="#c2410c" ref={(el) => { blurStopRefs.current[0] = el; }} />
-            <stop offset="45%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[1] = el; }} />
-            <stop offset="75%" stopColor="#a855f7" ref={(el) => { blurStopRefs.current[2] = el; }} />
+            <stop offset="55%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[1] = el; }} />
+            <stop offset="82%" stopColor="#a855f7" ref={(el) => { blurStopRefs.current[2] = el; }} />
             <stop offset="100%" stopColor="#7c3aed" ref={(el) => { blurStopRefs.current[3] = el; }} />
           </radialGradient>
           <clipPath id="blobClip">
@@ -175,8 +175,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             r={152}
           >
             <stop offset="0%" stopColor="#c2410c" ref={(el) => { stopRefs.current[0] = el; }} />
-            <stop offset="45%" stopColor="#f97316" ref={(el) => { stopRefs.current[1] = el; }} />
-            <stop offset="75%" stopColor="#a855f7" ref={(el) => { stopRefs.current[2] = el; }} />
+            <stop offset="55%" stopColor="#f97316" ref={(el) => { stopRefs.current[1] = el; }} />
+            <stop offset="82%" stopColor="#a855f7" ref={(el) => { stopRefs.current[2] = el; }} />
             <stop offset="100%" stopColor="#7c3aed" ref={(el) => { stopRefs.current[3] = el; }} />
           </radialGradient>
         </defs>
