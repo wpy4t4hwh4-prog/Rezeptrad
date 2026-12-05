@@ -60,7 +60,7 @@ export function RecipeDetail({
           </>
         )}
 
-        <button type="button" onClick={onClose} className="btn-dark">
+        <button type="button" onClick={onClose} className="btn-line">
           Fertig
         </button>
       </div>

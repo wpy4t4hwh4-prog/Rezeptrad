@@ -63,12 +63,9 @@ const Home = () => {
 
   return (
     <main className="app-shell">
-      <header className="masthead">
-        <h1 className="brand">Speiserad</h1>
-        <p className="meta">
-          {filtered.length} Rezepte · {SOURCE_LABELS[source]}
-        </p>
-      </header>
+      <div className="accent-orb" aria-hidden="true" />
+
+      <p className="meta">Speiserad — Rezepte per Zufall</p>
 
       <div className="tabs-minimal" role="tablist" aria-label="Rezeptquelle">
         {(["own", "external"] as RecipeSource[]).map((option) => (
@@ -85,27 +82,36 @@ const Home = () => {
         ))}
       </div>
 
-      <div className="wheel-stage">
+      <button
+        type="button"
+        className="wheel-btn"
+        onClick={spin}
+        disabled={filtered.length === 0 || spinning}
+        aria-label="Drehen!"
+      >
         <Wheel
           items={wheelItems}
           rotation={rotation}
           spinning={spinning}
           winIndex={wonIndex}
         />
-        <div className={`win-ring${wonIndex !== null ? " show" : ""}`} aria-hidden="true" />
+      </button>
+      <p className="caption">{spinning ? "Dreht …" : "Zum Drehen tippen"}</p>
+
+      <div className="headline">
+        <div className="rules" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <h1 className="brand">Speiserad</h1>
+        <p className="count">
+          {filtered.length} Rezepte · {SOURCE_LABELS[source]}
+        </p>
       </div>
 
-      <button
-        type="button"
-        onClick={spin}
-        disabled={filtered.length === 0 || spinning}
-        className="btn-orb"
-      >
-        {spinning ? "…" : "Drehen!"}
-      </button>
-
       <div className="actions">
-        <button type="button" onClick={() => setShowList(true)} className="btn-text">
+        <button type="button" onClick={() => setShowList(true)} className="btn-line">
           Rezepte verwalten
         </button>
         <button
@@ -115,7 +121,7 @@ const Home = () => {
             setShowForm(true);
           }}
           disabled={source !== "own"}
-          className="btn-text"
+          className="btn-line"
         >
           ＋ Neues Rezept
         </button>
@@ -168,7 +174,7 @@ const Home = () => {
                 Noch keine Rezepte. Füge über „＋ Neues Rezept“ eines hinzu.
               </p>
             ) : (
-              <ul style={{ marginTop: "0.6rem" }}>
+              <ul style={{ marginTop: "0.8rem" }}>
                 {listItems.map((recipe) => (
                   <li key={recipe.id} className="list-item">
                     <span className="em">{recipe.emoji}</span>
@@ -207,7 +213,7 @@ const Home = () => {
               <button
                 type="button"
                 onClick={() => setShowList(false)}
-                className="btn-dark inverse"
+                className="btn-line"
               >
                 Schließen
               </button>

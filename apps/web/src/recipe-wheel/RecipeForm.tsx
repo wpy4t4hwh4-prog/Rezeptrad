@@ -100,14 +100,14 @@ export function RecipeForm({
         </div>
 
         <div className="btn-row">
-          <button type="button" onClick={onClose} className="btn-dark inverse">
+          <button type="button" onClick={onClose} className="btn-line">
             Abbrechen
           </button>
           <button
             type="button"
             onClick={handleSave}
             disabled={!canSave}
-            className="btn-dark"
+            className="btn-line"
           >
             Sichern
           </button>

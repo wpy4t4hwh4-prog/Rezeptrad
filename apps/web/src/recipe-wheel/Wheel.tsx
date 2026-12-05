@@ -3,7 +3,7 @@ import { segmentAngle } from "./types";
 
 const SIZE = 340;
 const RADIUS = SIZE / 2;
-const LABEL_RADIUS = RADIUS - 56;
+const LABEL_RADIUS = RADIUS - 58;
 
 function polar(angleDeg: number, radius: number): [number, number] {
   const rad = (angleDeg * Math.PI) / 180;
@@ -29,32 +29,35 @@ export interface WheelProps {
 
 export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const count = items.length;
+  const winner = winIndex !== null ? items[winIndex] : null;
 
   return (
-    <div className="relative" style={{ width: "100%", height: "100%" }}>
+    <div className="wheel-wrap">
       <svg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         width="100%"
         height="100%"
         role="img"
         aria-label="Speiserad"
+        style={{ display: "block" }}
       >
         <defs>
-          <radialGradient id="discGrad" cx="38%" cy="32%" r="85%">
-            <stop offset="0%" stopColor="#312e81" />
-            <stop offset="45%" stopColor="#1e40af" />
-            <stop offset="80%" stopColor="#3b82f6" />
-            <stop offset="100%" stopColor="#93c5fd" />
+          <radialGradient id="discGrad" cx="42%" cy="38%" r="78%">
+            <stop offset="0%" stopColor="#1e1b4b" />
+            <stop offset="45%" stopColor="#1e3a8a" />
+            <stop offset="75%" stopColor="#2563eb" />
+            <stop offset="92%" stopColor="#60a5fa" />
+            <stop offset="100%" stopColor="#ef4444" stopOpacity="0.55" />
           </radialGradient>
           <radialGradient id="softEdge" cx="50%" cy="50%" r="50%">
-            <stop offset="76%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
-            <stop offset="97%" stopOpacity="0.55" style={{ stopColor: "var(--bg)" }} />
+            <stop offset="70%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
+            <stop offset="88%" stopOpacity="0.45" style={{ stopColor: "var(--bg)" }} />
             <stop offset="100%" stopOpacity="1" style={{ stopColor: "var(--bg)" }} />
           </radialGradient>
         </defs>
 
         {count === 0 ? (
-          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 2} fill="url(#discGrad)" opacity={0.25} />
+          <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 2} fill="url(#discGrad)" opacity={0.3} />
         ) : (
           <>
             <circle cx={RADIUS} cy={RADIUS} r={RADIUS - 2} fill="url(#discGrad)" />
@@ -77,20 +80,20 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                     <path
                       d={wedgePath(index, count, RADIUS - 2)}
                       fill="#ffffff"
-                      fillOpacity={isWin ? 0.34 : index % 2 === 0 ? 0.1 : 0.2}
+                      fillOpacity={isWin ? 0.3 : index % 2 === 0 ? 0.05 : 0.1}
                       stroke="#ffffff"
-                      strokeOpacity={0.65}
+                      strokeOpacity={0.3}
                       strokeWidth={1}
-                      style={{ transition: "fill-opacity 0.4s ease" }}
+                      style={{ transition: "fill-opacity 0.5s ease" }}
                     />
                     <g transform={`translate(${tx} ${ty}) rotate(${mid + 90})`}>
                       <text
                         textAnchor="middle"
                         dominantBaseline="middle"
-                        fontSize={21}
+                        fontSize={20}
                         fill="#ffffff"
-                        fillOpacity={0.95}
-                        style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.35))" }}
+                        fillOpacity={isWin ? 1 : 0.8}
+                        style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.3))" }}
                       >
                         {item.emoji}
                       </text>
@@ -103,41 +106,35 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <circle
               cx={RADIUS}
               cy={RADIUS}
-              r={34}
-              fill="#ffffff"
-              stroke="rgba(0,0,0,0.08)"
-              strokeWidth={1}
-              style={{ filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.25))" }}
+              r={38}
+              fill="var(--bg)"
+              style={{ filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.18))" }}
             />
-            <text
-              x={RADIUS}
-              y={RADIUS}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize={24}
-              fontWeight={800}
-              fill="#ff3b30"
-            >
-              S.
-            </text>
+            {winner ? (
+              <text
+                x={RADIUS}
+                y={RADIUS}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={32}
+              >
+                {winner.emoji}
+              </text>
+            ) : (
+              <text
+                x={RADIUS}
+                y={RADIUS}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={26}
+                fontWeight={800}
+                fill="#e8321e"
+              >
+                S.
+              </text>
+            )}
           </>
         )}
-      </svg>
-
-      <svg
-        className="absolute"
-        style={{
-          top: -8,
-          left: "50%",
-          transform: "translateX(-50%)",
-          filter: "drop-shadow(0 3px 8px rgba(255,59,48,0.55))",
-        }}
-        width={26}
-        height={20}
-        viewBox="0 0 26 20"
-        aria-hidden="true"
-      >
-        <polygon points="13,20 0,0 26,0" fill="#ff3b30" />
       </svg>
 
       {count === 0 && (
