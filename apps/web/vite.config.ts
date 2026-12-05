@@ -120,6 +120,9 @@ const contributedPlugins = async (): Promise<Plugin[]> => {
 };
 
 export default defineConfig(async ({ mode }) => ({
+  // GitHub Pages serves the repo under /<repo>/, so the static export needs that base;
+  // the Mistral deployment serves from / and uses the default.
+  base: process.env.PAGES_BASE ?? "/",
   define: {
     // `src/app-name.ts` reads this, and falls back to a default name when it is empty. A variable
     // already in the environment (the web image's `APP_NAME` build arg) wins over the file.

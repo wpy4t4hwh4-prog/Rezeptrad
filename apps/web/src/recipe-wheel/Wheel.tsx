@@ -155,12 +155,12 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             height="160%"
             colorInterpolationFilters="sRGB"
           >
-            <feGaussianBlur in="SourceGraphic" stdDeviation={16} />
+            <feGaussianBlur in="SourceGraphic" stdDeviation={18} />
           </filter>
         </defs>
 
         {count === 0 ? (
-          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} stroke="#f97316" strokeWidth={20} filter="url(#discBlur)" />
+          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} stroke="#f97316" strokeWidth={24} filter="url(#discBlur)" />
         ) : (
           <>
             <g ref={tintRef}>
@@ -169,7 +169,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                 d={BLOB_A}
                 fill="url(#discGrad)"
                 stroke="#f97316"
-                strokeWidth={22}
+                strokeWidth={26}
                 filter="url(#discBlur)"
               />
               <g
