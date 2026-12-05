@@ -10,7 +10,7 @@ import { useOwnRecipes } from "../recipe-wheel/use-own-recipes";
 import { Wheel } from "../recipe-wheel/Wheel";
 
 const SPIN_DURATION_MS = 4500;
-const APP_VERSION = "2026-12-05 · bf2311c+";
+const APP_VERSION = "2026-12-05 · cc77742 (volle Blob-Füllung, Orange-Rand, Farbwechsel je Dreh, schwarzer Zeiger)";
 
 const Home = () => {
   const { ownRecipes, addRecipe, updateRecipe, deleteRecipe } = useOwnRecipes();
