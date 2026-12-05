@@ -82,8 +82,8 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       if (tintRef.current)
         tintRef.current.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
       if (gradRef.current) {
-        gradRef.current.setAttribute("cx", `${42 + w * 18}%`);
-        gradRef.current.setAttribute("cy", `${38 + w * 16}%`);
+        gradRef.current.setAttribute("cx", `${142 + w * 30}`);
+        gradRef.current.setAttribute("cy", `${130 + w * 26}`);
       }
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -102,12 +102,20 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         style={{ display: "block", overflow: "visible" }}
       >
         <defs>
-          <radialGradient ref={gradRef} id="discGrad" cx="42%" cy="38%" r="80%">
+          <radialGradient
+            ref={gradRef}
+            id="discGrad"
+            gradientUnits="userSpaceOnUse"
+            cx={142}
+            cy={130}
+            r={152}
+          >
             <stop offset="0%" stopColor="#7c2d12" />
-            <stop offset="42%" stopColor="#c2410c" />
-            <stop offset="72%" stopColor="#f97316" />
-            <stop offset="92%" stopColor="#fdba74" />
-            <stop offset="100%" stopColor="#ef4444" stopOpacity="0.5" />
+            <stop offset="40%" stopColor="#c2410c" />
+            <stop offset="68%" stopColor="#f97316" />
+            <stop offset="84%" stopColor="#fdba74" />
+            <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
+            <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
           </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />

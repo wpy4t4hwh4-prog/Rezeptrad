@@ -751,7 +751,7 @@ function morphDuringSpin() {
     if (main) main.setAttribute("d", blobPath(R, R, BASE_R, wob));
     if (tint) tint.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
     const grad = document.getElementById("discGrad");
-    if (grad) { grad.setAttribute("cx", (42 + w * 18) + "%"); grad.setAttribute("cy", (38 + w * 16) + "%"); }
+    if (grad) { grad.setAttribute("cx", 142 + w * 30); grad.setAttribute("cy", 130 + w * 26); }
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
