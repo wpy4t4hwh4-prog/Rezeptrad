@@ -94,11 +94,14 @@
 }
 
 .brand-top {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--text);
+}
+
+.brand-dot {
+  color: var(--red);
 }
 
 /* Menü-Sheet von oben (Verbund-Selektoren, damit .modal-bg/.modal nicht ueberschreiben) */
@@ -577,4 +580,9 @@ textarea.field {
   .tabs-minimal button {
     transition: none;
   }
+}
+
+.tabs-under-wheel {
+  align-self: center;
+  margin: 16px 0 0;
 }

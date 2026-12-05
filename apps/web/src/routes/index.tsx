@@ -76,7 +76,9 @@ const Home = () => {
           <i />
           <i />
         </button>
-        <h1 className="brand-top">Speiserad</h1>
+        <h1 className="brand-top">
+          speiserad<span className="brand-dot">.</span>
+        </h1>
       </div>
 
       <button
@@ -100,6 +102,21 @@ const Home = () => {
           : `Zum Drehen tippen · ${filtered.length} Rezepte · ${SOURCE_LABELS[source]}`}
       </p>
 
+      <div className="tabs-minimal tabs-under-wheel" role="tablist" aria-label="Rezeptquelle">
+        {(["own", "external"] as RecipeSource[]).map((option) => (
+          <button
+            key={option}
+            type="button"
+            role="tab"
+            aria-selected={source === option}
+            className={source === option ? "active" : ""}
+            onClick={() => setSource(option)}
+          >
+            {SOURCE_LABELS[option]}
+          </button>
+        ))}
+      </div>
+
       {showMenu && (
         <div
           className="modal-bg menu-bg"
@@ -109,20 +126,6 @@ const Home = () => {
           aria-label="Menü"
         >
           <div className="modal menu" onClick={(event) => event.stopPropagation()}>
-            {(["own", "external"] as RecipeSource[]).map((option) => (
-              <button
-                key={option}
-                type="button"
-                className="menu-item"
-                onClick={() => {
-                  setSource(option);
-                  setShowMenu(false);
-                }}
-              >
-                {SOURCE_LABELS[option]}
-                {source === option && <span className="state">aktiv</span>}
-              </button>
-            ))}
             <button
               type="button"
               className="menu-item"

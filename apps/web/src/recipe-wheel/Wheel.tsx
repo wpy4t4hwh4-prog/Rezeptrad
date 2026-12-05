@@ -9,13 +9,13 @@ const BASE_R = 146;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
-const WOB_A = [16, -10, 20, -15, 11, -20, 13, -8];
-const WOB_B = [-12, 15, -18, 12, -14, 17, -9, 19];
+const WOB_A = [8, -5, 10, -7, 6, -9, 7, -4, 9, -6, 5, -8];
+const WOB_B = [-7, 9, -9, 6, -8, 10, -5, 8, -6, 7, -9, 5];
 
 function blobPath(cx: number, cy: number, r: number, wob: number[]): string {
   const n = wob.length;
-  const rx = r * 1.04;
-  const ry = r * 0.94;
+  const rx = r * 1.03;
+  const ry = r * 0.96;
   const pts: ReadonlyArray<readonly [number, number]> = wob.map((w, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [cx + (rx + w) * Math.cos(a), cy + (ry + w * 0.8) * Math.sin(a)] as const;
@@ -53,7 +53,7 @@ function wedgePath(index: number, count: number, radius: number): string {
 }
 
 const BLOB_A = blobPath(RADIUS, RADIUS, BASE_R, WOB_A);
-const BLOB_CLIP = blobPath(RADIUS, RADIUS, BASE_R + 10, WOB_A);
+const BLOB_CLIP = blobPath(RADIUS, RADIUS, BASE_R - 6, WOB_A);
 
 export interface WheelProps {
   items: Recipe[];
@@ -115,11 +115,16 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
         </defs>
 
         {count === 0 ? (
-          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} />
+          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} style={{ filter: "blur(12px)" }} />
         ) : (
           <>
             <g ref={tintRef}>
-              <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" />
+              <path
+                ref={blobRef}
+                d={BLOB_A}
+                fill="url(#discGrad)"
+                style={{ filter: "blur(12px)" }}
+              />
               <g
                 clipPath="url(#blobClip)"
                 style={{
