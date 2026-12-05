@@ -63,8 +63,6 @@ const Home = () => {
 
   return (
     <main className="app-shell">
-      <div className="accent-orb" aria-hidden="true" />
-
       <p className="meta">Speiserad — Rezepte per Zufall</p>
 
       <div className="tabs-minimal" role="tablist" aria-label="Rezeptquelle">

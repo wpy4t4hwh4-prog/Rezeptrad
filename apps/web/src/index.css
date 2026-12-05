@@ -6,7 +6,6 @@
   --text: #0a0a0a;
   --muted: #8a8a8e;
   --red: #e8321e;
-  --orange: #f97316;
   --line: rgba(0, 0, 0, 0.85);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
@@ -41,31 +40,15 @@
   }
 }
 
-/* Poster-Komposition: weißer Raum, ein Akzent-Orb halb außerhalb */
-.accent-orb {
-  position: fixed;
-  right: -70px;
-  bottom: 12vh;
-  width: 150px;
-  height: 150px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #fdba74 0%, var(--orange) 60%, rgba(249, 115, 22, 0) 72%);
-  filter: blur(6px);
-  opacity: 0.9;
-  pointer-events: none;
-  z-index: 0;
-}
-
+/* Poster-Komposition auf reinem Grund – kein zweiter Verlauf im Hintergrund */
 .app-shell {
-  position: relative;
-  z-index: 1;
   min-height: 100%;
   width: 100%;
   max-width: 26rem;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  padding: 1.6rem 1.5rem 3rem;
+  padding: 24px 24px 48px;
 }
 
 /* kleine Meta-Zeile oben links, wie die Datumszeile im Poster */
@@ -78,8 +61,8 @@
 /* Tabs als schlichte Textlinks */
 .tabs-minimal {
   display: flex;
-  gap: 1.4rem;
-  margin: 0.9rem 0 1.6rem;
+  gap: 24px;
+  margin: 12px 0 28px;
 }
 
 .tabs-minimal button {
@@ -138,7 +121,7 @@
 
 .caption {
   align-self: center;
-  margin-top: 0.9rem;
+  margin-top: 12px;
   font-size: 0.78rem;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -146,14 +129,14 @@
 
 /* Poster-Headline unten: große fette Grotesk, linksbündig */
 .headline {
-  margin-top: 2rem;
+  margin-top: 40px;
 }
 
 .headline .rules {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-bottom: 0.9rem;
+  margin-bottom: 12px;
 }
 
 .headline .rules i {
@@ -173,15 +156,15 @@
 }
 
 .count {
-  margin-top: 0.6rem;
+  margin-top: 8px;
   font-size: 0.82rem;
   color: var(--muted);
 }
 
 .actions {
   display: flex;
-  gap: 1.8rem;
-  margin-top: 1.6rem;
+  gap: 28px;
+  margin-top: 28px;
 }
 
 /* Text-Buttons mit Unterstreichung, keine Füllungen */

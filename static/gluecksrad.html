@@ -13,7 +13,6 @@
   --text: #0a0a0a;
   --muted: #8a8a8e;
   --red: #e8321e;
-  --orange: #f97316;
   --line: rgba(0, 0, 0, 0.85);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
@@ -48,31 +47,15 @@
   }
 }
 
-/* Poster-Komposition: weißer Raum, ein Akzent-Orb halb außerhalb */
-.accent-orb {
-  position: fixed;
-  right: -70px;
-  bottom: 12vh;
-  width: 150px;
-  height: 150px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #fdba74 0%, var(--orange) 60%, rgba(249, 115, 22, 0) 72%);
-  filter: blur(6px);
-  opacity: 0.9;
-  pointer-events: none;
-  z-index: 0;
-}
-
+/* Poster-Komposition auf reinem Grund – kein zweiter Verlauf im Hintergrund */
 .app-shell {
-  position: relative;
-  z-index: 1;
   min-height: 100%;
   width: 100%;
   max-width: 26rem;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  padding: 1.6rem 1.5rem 3rem;
+  padding: 24px 24px 48px;
 }
 
 /* kleine Meta-Zeile oben links, wie die Datumszeile im Poster */
@@ -85,8 +68,8 @@
 /* Tabs als schlichte Textlinks */
 .tabs-minimal {
   display: flex;
-  gap: 1.4rem;
-  margin: 0.9rem 0 1.6rem;
+  gap: 24px;
+  margin: 12px 0 28px;
 }
 
 .tabs-minimal button {
@@ -145,7 +128,7 @@
 
 .caption {
   align-self: center;
-  margin-top: 0.9rem;
+  margin-top: 12px;
   font-size: 0.78rem;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -153,14 +136,14 @@
 
 /* Poster-Headline unten: große fette Grotesk, linksbündig */
 .headline {
-  margin-top: 2rem;
+  margin-top: 40px;
 }
 
 .headline .rules {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-bottom: 0.9rem;
+  margin-bottom: 12px;
 }
 
 .headline .rules i {
@@ -180,15 +163,15 @@
 }
 
 .count {
-  margin-top: 0.6rem;
+  margin-top: 8px;
   font-size: 0.82rem;
   color: var(--muted);
 }
 
 .actions {
   display: flex;
-  gap: 1.8rem;
-  margin-top: 1.6rem;
+  gap: 28px;
+  margin-top: 28px;
 }
 
 /* Text-Buttons mit Unterstreichung, keine Füllungen */
@@ -485,7 +468,6 @@ textarea.field {
 <body>
 <div class="bg-scene" aria-hidden="true"></div>
 <main class="app-shell">
-  <div class="accent-orb" aria-hidden="true"></div>
   <p class="meta">Speiserad — Rezepte per Zufall</p>
   <div class="tabs-minimal" role="tablist">
     <button id="tab-own" class="active" role="tab">Meine Rezepte</button>
@@ -511,7 +493,23 @@ textarea.field {
 
 <script>
 
-const R = 170, LABEL_R = R - 58, SPIN_MS = 4500;
+const R = 170, BASE_R = 146, LABEL_R = 104, SPIN_MS = 4500;
+const WOB_A = [6,-4,8,-6,4,-8,5,-3], WOB_B = [-5,7,-7,5,-6,6,-4,8];
+function blobPath(cx, cy, r, wob) {
+  const n = wob.length;
+  const pts = wob.map((w, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    return [cx + (r + w) * Math.cos(a), cy + (r + w) * Math.sin(a)];
+  });
+  let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[i], p1 = pts[(i + 1) % n];
+    d += ` Q ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} ${((p0[0]+p1[0])/2).toFixed(2)} ${((p0[1]+p1[1])/2).toFixed(2)}`;
+  }
+  return d + " Z";
+}
+const BLOB_A = blobPath(R, R, BASE_R, WOB_A);
+const BLOB_CLIP = blobPath(R, R, BASE_R + 10, WOB_A);
 const CATEGORIES = ["Hauptgericht","Suppe","Salat","Beilage","Frühstück","Dessert","Snack","Sonstiges"];
 
 const OWN_SEEDS = [
@@ -571,54 +569,62 @@ function drawWheel() {
   const svg = $("wheel");
   svg.style.transform = `rotate(${rotation}deg)`;
   svg.style.transformOrigin = `${R}px ${R}px`;
-  svg.style.transition = spinning ? "transform 4.5s cubic-bezier(.12,.8,.2,1)" : "none";
+  svg.style.transition = spinning ? `transform ${SPIN_MS}ms cubic-bezier(.12,.8,.2,1)` : "none";
   const winner = wonIndex !== null ? items[wonIndex] : null;
+  const grad = `<radialGradient id="discGrad" cx="42%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="42%" stop-color="#c2410c"/>
+      <stop offset="72%" stop-color="#f97316"/><stop offset="92%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity=".5"/></radialGradient>`;
   if (!n) {
-    svg.innerHTML = `<defs><radialGradient id="discGrad" cx="42%" cy="38%" r="78%">
-      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="45%" stop-color="#1e3a8a"/>
-      <stop offset="75%" stop-color="#2563eb"/><stop offset="92%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity=".55"/></radialGradient></defs>
-      <circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#discGrad)" opacity=".3"/>
-      <text x="${R}" y="${R-8}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--text)">Noch keine Rezepte</text>
-      <text x="${R}" y="${R+14}" text-anchor="middle" font-size="12" style="fill:var(--muted)">„＋ Neues Rezept“ tippen</text>`;
+    svg.innerHTML = `<defs>${grad}</defs><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" opacity=".3"/>`;
   } else {
-    let defs = `<defs>
-      <radialGradient id="discGrad" cx="42%" cy="38%" r="78%">
-        <stop offset="0%" stop-color="#1e1b4b"/><stop offset="45%" stop-color="#1e3a8a"/>
-        <stop offset="75%" stop-color="#2563eb"/><stop offset="92%" stop-color="#60a5fa"/>
-        <stop offset="100%" stop-color="#ef4444" stop-opacity=".55"/>
-      </radialGradient>
-      <radialGradient id="softEdge" cx="50%" cy="50%" r="50%">
-        <stop offset="70%" style="stop-color:var(--bg)" stop-opacity="0"/>
-        <stop offset="88%" style="stop-color:var(--bg)" stop-opacity=".45"/>
-        <stop offset="100%" style="stop-color:var(--bg)" stop-opacity="1"/>
-      </radialGradient></defs>`;
-    let base = `<circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#discGrad)"/>`;
-    let g = `<g>`;
+    let g = `<g clip-path="url(#blobClip)">`;
     items.forEach((item, i) => {
       const s = segAngle(n), a0 = i*s, a1 = a0+s, mid = a0+s/2;
       const large = s > 180 ? 1 : 0;
-      const [x0,y0] = polar(a0, R-2), [x1,y1] = polar(a1, R-2);
+      const [x0,y0] = polar(a0, R), [x1,y1] = polar(a1, R);
       const [tx,ty] = polar(mid, LABEL_R);
       const isWin = wonIndex === i;
       const op = isWin ? .3 : (i % 2 === 0 ? .05 : .1);
-      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R-2} ${R-2} 0 ${large} 1 ${x1} ${y1} Z" fill="#fff" fill-opacity="${op}" stroke="#fff" stroke-opacity=".3" stroke-width="1" style="transition:fill-opacity .5s ease"/>
+      g += `<path d="M ${R} ${R} L ${x0} ${y0} A ${R} ${R} 0 ${large} 1 ${x1} ${y1} Z" fill="#fff" fill-opacity="${op}" stroke="#fff" stroke-opacity=".3" stroke-width="1" style="transition:fill-opacity .5s ease"/>
         <g transform="translate(${tx} ${ty}) rotate(${mid+90})">
           <text text-anchor="middle" dominant-baseline="middle" font-size="20" fill="#fff" fill-opacity="${isWin?1:.8}" style="filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))">${item.emoji}</text>
         </g>`;
     });
-    g += `</g>`;
+    g += `<g stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9">
+        <line x1="${R}" y1="${R-13}" x2="${R}" y2="${R+13}"/><line x1="${R-13}" y1="${R}" x2="${R+13}" y2="${R}"/>
+      </g></g>`;
     const hub = winner
-      ? `<text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="32">${winner.emoji}</text>`
-      : `<text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="#e8321e">S.</text>`;
-    svg.innerHTML = defs + base + g +
-      `<circle cx="${R}" cy="${R}" r="${R-2}" fill="url(#softEdge)"/>
-       <circle cx="${R}" cy="${R}" r="38" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}`;
+      ? `<text x="${R}" y="${R}" text-anchor="middle" dominant-baseline="central" font-size="30">${winner.emoji}</text>`
+      : `<g stroke="#e8321e" stroke-width="2" stroke-linecap="round">
+          <line x1="${R}" y1="${R-11}" x2="${R}" y2="${R+11}"/><line x1="${R-11}" y1="${R}" x2="${R+11}" y2="${R}"/>
+        </g>`;
+    svg.innerHTML = `<defs>${grad}<clipPath id="blobClip"><path d="${BLOB_CLIP}"/></clipPath></defs>
+      <path id="blobGlow" d="${blobPath(R, R, BASE_R + 14, WOB_A)}" fill="url(#discGrad)" opacity=".5" style="filter:blur(18px)"/>
+      <g id="blobTint"><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)"/>${g}
+      <circle cx="${R}" cy="${R}" r="34" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}</g>`;
   }
   $("spin").disabled = n === 0 || spinning;
   $("caption").textContent = spinning ? "Dreht …" : "Zum Drehen tippen";
   $("count").textContent = `${filtered().length} Rezepte · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
   $("btn-add").disabled = source !== "own";
+}
+
+function morphDuringSpin() {
+  const start = performance.now();
+  const tick = (t) => {
+    const p = Math.min((t - start) / SPIN_MS, 1);
+    const w = Math.sin(Math.PI * p);
+    const wob = WOB_A.map((v, i) => v + (WOB_B[i] - v) * w);
+    const main = document.getElementById("blobMain");
+    const glow = document.getElementById("blobGlow");
+    const tint = document.getElementById("blobTint");
+    if (main) main.setAttribute("d", blobPath(R, R, BASE_R, wob));
+    if (glow) glow.setAttribute("d", blobPath(R, R, BASE_R + 14, wob));
+    if (tint) tint.style.filter = `hue-rotate(${(w * 16).toFixed(2)}deg) saturate(${(1 + w * 0.25).toFixed(3)})`;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 function spin() {
@@ -631,6 +637,7 @@ function spin() {
   const winner = items[winIdx];
   rotation = target;
   drawWheel();
+  morphDuringSpin();
   setTimeout(() => {
     spinning = false; wonIndex = winIdx;
     if (navigator.vibrate) navigator.vibrate(60);
