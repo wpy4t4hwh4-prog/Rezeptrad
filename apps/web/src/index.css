@@ -206,7 +206,7 @@
   position: relative;
   align-self: center;
   display: block;
-  width: min(84vw, 330px);
+  width: min(88vw, 360px);
   aspect-ratio: 1;
   border: 0;
   padding: 0;
@@ -310,15 +310,15 @@ h3 {
 /* Halo als HTML-Div hinter der SVG-Scheibe – Blur so garantiert sichtbar */
 .wheel-halo {
   position: absolute;
-  inset: -34px;
+  inset: -22px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(251, 146, 60, 0.6) 0%,
-    rgba(253, 186, 116, 0.35) 55%,
+    rgba(251, 146, 60, 0.38) 0%,
+    rgba(253, 186, 116, 0.22) 55%,
     rgba(253, 186, 116, 0) 72%
   );
-  filter: blur(28px);
+  filter: blur(26px);
   pointer-events: none;
   z-index: -1;
 }

@@ -201,12 +201,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                     </g>
                   );
                 })}
-                <circle
-                  cx={RADIUS}
-                  cy={RADIUS}
-                  r={34}
-                  style={{ fill: "var(--bg)", filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.18))" }}
-                />
                 {winner ? (
                   <text
                     x={RADIUS}
