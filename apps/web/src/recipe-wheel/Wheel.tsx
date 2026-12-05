@@ -14,8 +14,8 @@ const WOB_B = [3, -1, -1, -3, -8, -10, -7, 0, 5, 5, 5, 7, 8, 4, -4, -9, -8, -5, 
 
 const WARM_PALETTES: string[][] = [
   ["#7f1d1d", "#c2410c", "#f97316", "#ea580c"],
-  ["#7f1d1d", "#b91c1c", "#ef4444", "#dc2626"],
-  ["#78350f", "#b45309", "#f59e0b", "#d97706"],
+  ["#4c0519", "#9f1239", "#e11d48", "#be123c"],
+  ["#2e1065", "#6d28d9", "#8b5cf6", "#7c3aed"],
 ];
 
 function hexLerp(a: string, b: string, t: number): string {
@@ -206,7 +206,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                       <path
                         d={wedgePath(index, count, RADIUS)}
                         fill="#ffffff"
-                        fillOpacity={isWin ? 0.3 : index % 2 === 0 ? 0.05 : 0.1}
+                        fillOpacity={isWin ? 0.25 : 0}
                         stroke="#ffffff"
                         strokeOpacity={0.3}
                         strokeWidth={1}
