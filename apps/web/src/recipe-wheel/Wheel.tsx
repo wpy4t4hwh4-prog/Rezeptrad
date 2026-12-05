@@ -120,10 +120,20 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
+          <filter
+            id="discBlur"
+            x="-30%"
+            y="-30%"
+            width="160%"
+            height="160%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feGaussianBlur in="SourceGraphic" stdDeviation={10} />
+          </filter>
         </defs>
 
         {count === 0 ? (
-          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} style={{ filter: "blur(12px)" }} />
+          <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} filter="url(#discBlur)" />
         ) : (
           <>
             <g ref={tintRef}>
@@ -131,7 +141,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                 ref={blobRef}
                 d={BLOB_A}
                 fill="url(#discGrad)"
-                style={{ filter: "blur(12px)" }}
+                filter="url(#discBlur)"
               />
               <g
                 clipPath="url(#blobClip)"

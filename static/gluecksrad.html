@@ -708,7 +708,7 @@ function drawWheel() {
       <stop offset="100%" stop-color="#ef4444" stop-opacity=".5"/></radialGradient>
 `;
   if (!n) {
-    svg.innerHTML = `<defs>${grad}</defs><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" opacity=".3" style="filter:blur(12px)"/>`;
+    svg.innerHTML = `<defs>${grad}</defs><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" opacity=".3" filter="url(#discBlur)"/>`;
   } else {
     let g = `<g clip-path="url(#blobClip)">`;
     items.forEach((item, i) => {
@@ -732,7 +732,7 @@ function drawWheel() {
           <line x1="${R}" y1="${R-11}" x2="${R}" y2="${R+11}"/><line x1="${R-11}" y1="${R}" x2="${R+11}" y2="${R}"/>
         </g>`;
     svg.innerHTML = `<defs>${grad}<clipPath id="blobClip"><path d="${BLOB_CLIP}"/></clipPath></defs>
-      <g id="blobTint"><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" style="filter:blur(12px)"/>${g}
+      <g id="blobTint"><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" filter="url(#discBlur)"/>${g}
       <circle cx="${R}" cy="${R}" r="34" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}</g>`;
   }
   $("spin").disabled = n === 0 || spinning;
