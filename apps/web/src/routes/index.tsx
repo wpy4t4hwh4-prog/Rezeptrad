@@ -76,7 +76,7 @@ const Home = () => {
           <i />
           <i />
         </button>
-        <span className="brand-top">Speiserad</span>
+        <h1 className="brand-top">Speiserad</h1>
       </div>
 
       <button
@@ -86,6 +86,7 @@ const Home = () => {
         disabled={filtered.length === 0 || spinning}
         aria-label="Drehen!"
       >
+        <div className="wheel-halo" aria-hidden="true" />
         <Wheel
           items={wheelItems}
           rotation={rotation}
@@ -93,19 +94,11 @@ const Home = () => {
           winIndex={wonIndex}
         />
       </button>
-      <p className="caption">{spinning ? "Dreht …" : "Zum Drehen tippen"}</p>
-
-      <div className="headline">
-        <div className="rules" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-        <h1 className="brand">Speiserad</h1>
-        <p className="count">
-          {filtered.length} Rezepte · {SOURCE_LABELS[source]}
-        </p>
-      </div>
+      <p className="caption">
+        {spinning
+          ? "Dreht …"
+          : `Zum Drehen tippen · ${filtered.length} Rezepte · ${SOURCE_LABELS[source]}`}
+      </p>
 
       {showMenu && (
         <div

@@ -108,12 +108,12 @@
   color: var(--text);
 }
 
-/* Menü-Sheet von oben */
-.menu-bg {
+/* Menü-Sheet von oben (Verbund-Selektoren, damit .modal-bg/.modal nicht ueberschreiben) */
+.modal-bg.menu-bg {
   align-items: flex-start;
 }
 
-.menu {
+.modal.menu {
   border-radius: 0 0 24px 24px;
   padding: 20px 24px 24px;
   animation: sheet-down 0.4s var(--ease-spring);
@@ -231,6 +231,22 @@
   position: relative;
   width: 100%;
   height: 100%;
+}
+
+/* Halo als HTML-Div hinter der SVG-Scheibe – Blur so garantiert sichtbar */
+.wheel-halo {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, 0.6) 0%,
+    rgba(253, 186, 116, 0.35) 55%,
+    rgba(253, 186, 116, 0) 72%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .caption {
@@ -577,19 +593,15 @@ textarea.field {
 <main class="app-shell">
   <div class="topbar">
     <button id="burger" class="burger" aria-label="Menü öffnen" aria-expanded="false"><i></i><i></i><i></i></button>
-    <span class="brand-top">Speiserad</span>
+    <h1 class="brand-top">Speiserad</h1>
   </div>
   <button id="spin" class="wheel-btn" aria-label="Drehen!" disabled>
+    <div class="wheel-halo" aria-hidden="true"></div>
     <div class="wheel-wrap">
       <svg id="wheel" viewBox="0 0 340 340" width="100%" height="100%" role="img" aria-label="Speiserad" style="display:block;overflow:visible"></svg>
     </div>
   </button>
   <p class="caption" id="caption">Zum Drehen tippen</p>
-  <div class="headline">
-    <div class="rules" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h1 class="brand">Speiserad</h1>
-    <p class="count" id="count"></p>
-  </div>
 </main>
 <div id="modal-root"></div>
 
@@ -682,10 +694,7 @@ function drawWheel() {
       <stop offset="0%" stop-color="#7c2d12"/><stop offset="42%" stop-color="#c2410c"/>
       <stop offset="72%" stop-color="#f97316"/><stop offset="92%" stop-color="#fdba74"/>
       <stop offset="100%" stop-color="#ef4444" stop-opacity=".5"/></radialGradient>
-    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fb923c" stop-opacity=".85"/>
-      <stop offset="55%" stop-color="#fdba74" stop-opacity=".45"/>
-      <stop offset="100%" stop-color="#fdba74" stop-opacity="0"/></radialGradient>`;
+`;
   if (!n) {
     svg.innerHTML = `<defs>${grad}</defs><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)" opacity=".3"/>`;
   } else {
@@ -711,13 +720,11 @@ function drawWheel() {
           <line x1="${R}" y1="${R-11}" x2="${R}" y2="${R+11}"/><line x1="${R-11}" y1="${R}" x2="${R+11}" y2="${R}"/>
         </g>`;
     svg.innerHTML = `<defs>${grad}<clipPath id="blobClip"><path d="${BLOB_CLIP}"/></clipPath></defs>
-      <path id="blobGlow" d="${blobPath(R, R, BASE_R + 30, WOB_A)}" fill="url(#glowGrad)" opacity=".9" style="filter:blur(30px)"/>
       <g id="blobTint"><path id="blobMain" d="${BLOB_A}" fill="url(#discGrad)"/>${g}
       <circle cx="${R}" cy="${R}" r="34" style="fill:var(--bg);filter:drop-shadow(0 4px 14px rgba(0,0,0,.18))"/>${hub}</g>`;
   }
   $("spin").disabled = n === 0 || spinning;
-  $("caption").textContent = spinning ? "Dreht …" : "Zum Drehen tippen";
-  $("count").textContent = `${filtered().length} Rezepte · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
+  $("caption").textContent = spinning ? "Dreht …" : `Zum Drehen tippen · ${filtered().length} Rezepte · ${source==="own"?"Meine Rezepte":"Fremde Gerichte"}`;
   $("btn-add").disabled = source !== "own";
 }
 
@@ -728,10 +735,8 @@ function morphDuringSpin() {
     const w = Math.sin(Math.PI * p);
     const wob = WOB_A.map((v, i) => v + (WOB_B[i] - v) * w);
     const main = document.getElementById("blobMain");
-    const glow = document.getElementById("blobGlow");
     const tint = document.getElementById("blobTint");
     if (main) main.setAttribute("d", blobPath(R, R, BASE_R, wob));
-    if (glow) glow.setAttribute("d", blobPath(R, R, BASE_R + 30, wob));
     if (tint) tint.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
     const grad = document.getElementById("discGrad");
     if (grad) { grad.setAttribute("cx", (42 + w * 18) + "%"); grad.setAttribute("cy", (38 + w * 16) + "%"); }
@@ -837,8 +842,8 @@ function showMenu() {
     <button class="menu-item" onclick="pickSource('external')">Fremde Gerichte${source==="external"?'<span class="state">aktiv</span>':""}</button>
     <button class="menu-item" onclick="closeModal();showList()">Rezepte verwalten</button>
     <button class="menu-item" ${source!=="own"?"disabled":""} onclick="closeModal();showForm(null)">＋ Neues Rezept</button>`);
-  $(".modal").classList.add("menu");
-  $(".modal-bg").classList.add("menu-bg");
+  document.querySelector(".modal").classList.add("menu");
+  document.querySelector(".modal-bg").classList.add("menu-bg");
 }
 function pickSource(s2) { source = s2; closeModal(); drawWheel(); }
 $("burger").onclick = showMenu;

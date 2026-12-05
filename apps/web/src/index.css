@@ -101,12 +101,12 @@
   color: var(--text);
 }
 
-/* Menü-Sheet von oben */
-.menu-bg {
+/* Menü-Sheet von oben (Verbund-Selektoren, damit .modal-bg/.modal nicht ueberschreiben) */
+.modal-bg.menu-bg {
   align-items: flex-start;
 }
 
-.menu {
+.modal.menu {
   border-radius: 0 0 24px 24px;
   padding: 20px 24px 24px;
   animation: sheet-down 0.4s var(--ease-spring);
@@ -224,6 +224,22 @@
   position: relative;
   width: 100%;
   height: 100%;
+}
+
+/* Halo als HTML-Div hinter der SVG-Scheibe – Blur so garantiert sichtbar */
+.wheel-halo {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 146, 60, 0.6) 0%,
+    rgba(253, 186, 116, 0.35) 55%,
+    rgba(253, 186, 116, 0) 72%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .caption {

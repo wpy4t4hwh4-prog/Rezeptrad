@@ -67,7 +67,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
   const winner = winIndex !== null ? items[winIndex] : null;
 
   const blobRef = useRef<SVGPathElement>(null);
-  const glowRef = useRef<SVGPathElement>(null);
   const tintRef = useRef<SVGGElement>(null);
   const gradRef = useRef<SVGRadialGradientElement>(null);
 
@@ -80,8 +79,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
       const w = Math.sin(Math.PI * p);
       const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
       if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
-      if (glowRef.current)
-        glowRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R + 30, wob));
       if (tintRef.current)
         tintRef.current.style.filter = `hue-rotate(${(w * 30).toFixed(2)}deg) saturate(${(1 + w * 0.45).toFixed(3)})`;
       if (gradRef.current) {
@@ -112,11 +109,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <stop offset="92%" stopColor="#fdba74" />
             <stop offset="100%" stopColor="#ef4444" stopOpacity="0.5" />
           </radialGradient>
-          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#fb923c" stopOpacity="0.85" />
-            <stop offset="55%" stopColor="#fdba74" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#fdba74" stopOpacity="0" />
-          </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
           </clipPath>
@@ -126,13 +118,6 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
           <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" opacity={0.3} />
         ) : (
           <>
-            <path
-              ref={glowRef}
-              d={blobPath(RADIUS, RADIUS, BASE_R + 30, WOB_A)}
-              fill="url(#glowGrad)"
-              opacity={0.9}
-              style={{ filter: "blur(30px)" }}
-            />
             <g ref={tintRef}>
               <path ref={blobRef} d={BLOB_A} fill="url(#discGrad)" />
               <g
