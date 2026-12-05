@@ -153,7 +153,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <stop offset="68%" stopColor="#f97316" ref={(el) => { blurStopRefs.current[2] = el; }} />
             <stop offset="84%" stopColor="#fdba74" ref={(el) => { blurStopRefs.current[3] = el; }} />
             <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
-            <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
+            <stop offset="100%" stopOpacity="0" stopColor="#fb923c" />
           </radialGradient>
           <clipPath id="blobClip">
             <path d={BLOB_CLIP} />
@@ -181,7 +181,7 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
             <stop offset="68%" stopColor="#f97316" ref={(el) => { stopRefs.current[2] = el; }} />
             <stop offset="84%" stopColor="#fdba74" ref={(el) => { stopRefs.current[3] = el; }} />
             <stop offset="94%" stopColor="#ef4444" stopOpacity="0.45" />
-            <stop offset="100%" stopOpacity="0" style={{ stopColor: "var(--bg)" }} />
+            <stop offset="100%" stopOpacity="0" stopColor="#fb923c" />
           </radialGradient>
         </defs>
         {count === 0 ? (
