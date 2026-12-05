@@ -140,9 +140,7 @@ const Home = () => {
       </div>
 
       <ul className="pick-list" aria-label="Gerichte direkt auswählen">
-        {[...pool]
-          .sort((a, b) => a.title.localeCompare(b.title, "de"))
-          .map((recipe) => (
+        {filtered.map((recipe) => (
             <li key={recipe.id}>
               <button
                 type="button"
