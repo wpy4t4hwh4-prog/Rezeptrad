@@ -97,12 +97,13 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
 
   useEffect(() => {
     if (!spinning) return;
-    const start = performance.now();
     let raf = 0;
+    let start: number | null = null;
     const tick = (t: number) => {
+      if (start === null) start = t;
       const p = Math.min((t - start) / SPIN_MS, 1);
       const w = Math.sin(Math.PI * p);
-      const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w);
+      const wob = WOB_A.map((v, i) => v + ((WOB_B[i] ?? v) - v) * w * 1.3);
       if (blobRef.current) blobRef.current.setAttribute("d", blobPath(RADIUS, RADIUS, BASE_R, wob));
       if (gradRef.current) {
         gradRef.current.setAttribute("cx", `${RADIUS + w * 20}`);

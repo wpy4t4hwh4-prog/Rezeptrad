@@ -161,6 +161,15 @@
   outline-offset: 2px;
 }
 
+.menu-foot {
+  margin: 18px 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* kleine Meta-Zeile oben links, wie die Datumszeile im Poster */
 .meta {
   font-size: 0.78rem;

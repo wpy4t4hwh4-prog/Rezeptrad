@@ -10,6 +10,7 @@ import { useOwnRecipes } from "../recipe-wheel/use-own-recipes";
 import { Wheel } from "../recipe-wheel/Wheel";
 
 const SPIN_DURATION_MS = 4500;
+const APP_VERSION = "2026-12-05 · bf2311c+";
 
 const Home = () => {
   const { ownRecipes, addRecipe, updateRecipe, deleteRecipe } = useOwnRecipes();
@@ -172,6 +173,7 @@ const Home = () => {
             >
               ＋ Neues Rezept
             </button>
+            <p className="menu-foot">speiserad · stand {APP_VERSION}</p>
           </div>
         </div>
       )}
