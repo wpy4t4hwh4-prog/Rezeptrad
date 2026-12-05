@@ -9,8 +9,8 @@ const BASE_R = 152;
 const LABEL_RADIUS = 104;
 const SPIN_MS = 4500;
 
-const WOB_A = [10, -8, 13, -7, 8, -13, 10, -6, 13, -7, 8, -10];
-const WOB_B = [-7, 10, -9, 8, -13, 10, -8, 13, -9, 7, -13, 8];
+const WOB_A = [8, 7, 5, 5, 5, 1, -6, -11, -8, -3, -1, 0, 2, 8, 11, 7, 0, -4, -4, -5, -7, -9, -5, 3];
+const WOB_B = [3, -1, -1, -3, -8, -10, -7, 0, 5, 5, 5, 7, 8, 4, -4, -9, -8, -5, -4, -4, 0, 6, 11, 9];
 
 const WARM_PALETTES: string[][] = [
   ["#7c2d12", "#c2410c", "#f97316", "#fdba74"],
@@ -77,7 +77,7 @@ function wedgePath(index: number, count: number, radius: number): string {
 }
 
 const BLOB_A = blobPath(RADIUS, RADIUS, BASE_R, WOB_A);
-const BLOB_CLIP = blobPath(RADIUS, RADIUS, BASE_R - 6, WOB_A);
+const BLOB_CLIP = blobPath(RADIUS, RADIUS, BASE_R, WOB_A);
 
 export interface WheelProps {
   items: Recipe[];
@@ -201,6 +201,12 @@ export function Wheel({ items, rotation, spinning, winIndex }: WheelProps) {
                     </g>
                   );
                 })}
+                <circle
+                  cx={RADIUS}
+                  cy={RADIUS}
+                  r={34}
+                  style={{ fill: "var(--bg)", filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.18))" }}
+                />
                 {winner ? (
                   <text
                     x={RADIUS}
