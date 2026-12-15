@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 
 import { RecipeDetail } from "../recipe-wheel/RecipeDetail";
@@ -186,6 +186,9 @@ const Home = () => {
             >
               ＋ Neues Rezept
             </button>
+            <Link to="/v2" className="menu-item" onClick={() => setShowMenu(false)}>
+              v2 · shader-rad
+            </Link>
             <p className="menu-foot">speiserad · stand {APP_VERSION}</p>
           </div>
         </div>

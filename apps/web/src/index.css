@@ -247,6 +247,15 @@
   overflow: visible;
 }
 
+/* v2: WebGL-Canvas rendert die Scheibe, das SVG-Layer darüber nur die Emoji-Texte */
+.wheel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* Weicher Rand des Rads: eigene SVG-Ebene, per CSS geblurrt (Safari-sicher) */
 .wheel-blur {
   filter: blur(10px);
